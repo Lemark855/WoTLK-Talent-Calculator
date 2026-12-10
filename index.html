@@ -2,22 +2,23 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WotLK 3.3.5a Talent Calculator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Calculadora de Talentos 3.3.5a</h1>
+    <h1>Talentos 3.3.5a</h1>
     <div class="stats-bar">
-      <span>Puntos restantes: <strong id="points-left">71</strong></span>
-      <span>Nivel requerido: <strong id="req-level">10</strong></span>
+      <div class="stat-item">Puntos: <strong id="points-left">71</strong></div>
+      <div class="stat-item">Nivel: <strong id="req-level">10</strong></div>
+      <button id="mode-btn" class="mode-add">+ Sumar</button>
       <button id="reset-btn">Reiniciar</button>
     </div>
   </header>
 
   <main id="trees-container">
-    <!-- Aquí se generarán las 3 ramas de talentos -->
+    <!-- Aquí se generarán las ramas -->
   </main>
 
   <script src="app.js"></script>
