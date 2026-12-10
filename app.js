@@ -241,7 +241,7 @@ document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 :
 currentClass.trees.forEach((tree) => {
 const treeDiv = document.createElement("div");
 treeDiv.className = "talent-tree";
-treeDiv.innerHTML = <h3 style="color: ${currentClass.color}">${tree.name} (${tree.points})</h3>;
+treeDiv.innerHTML = `<h3 style="color: ${currentClass.color}">${tree.name} (${tree.points})</h3>`;
 const grid = document.createElement("div");
 grid.className = "tree-grid";
 const maxRow = Math.max(3, ...tree.talents.map(t => t.row));
@@ -254,7 +254,7 @@ cell.className = "talent-node";
 const canUnlock = tree.points >= talent.row * 5 && checkDependency(tree, talent);
 if (talent.current === talent.max) cell.classList.add("maxed");
 else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
-cell.innerHTML = <span>${talent.name}</span><span class="talent-points">${talent.current}/${talent.max}</span>;
+cell.innerHTML = `<span>${talent.name}</span><span class="talent-points">${talent.current}/${talent.max}</span>`;
 cell.onclick = () => {
 if (isRemoveMode) removePoint(tree, talent);
 else addPoint(tree, talent);
@@ -323,4 +323,4 @@ render();
 };
 renderClassSelector();
 render();
-}
+
