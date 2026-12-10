@@ -22,12 +22,39 @@ header {
 
 h1 {
   font-size: 1.2rem;
-  margin: 8px 0;
+  margin: 6px 0 10px 0;
+}
+
+.class-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.class-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 2px solid #333;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: 0.15s;
+}
+
+.class-btn.active {
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
 }
 
 .stats-bar {
   background: #1e1e1e;
-  padding: 10px;
+  padding: 8px;
   border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
