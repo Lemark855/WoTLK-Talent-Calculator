@@ -234,3 +234,93 @@ modeBtn.onclick = () => {
 
 function render() {
   const container = document.getElementById("trees-container");
+container.innerHTML = "";
+const currentClass = CLASSES[currentClassKey];
+document.getElementById("points-left").textContent = MAX_POINTS - pointsSpentTotal;
+document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 : pointsSpentTotal + 9;
+currentClass.trees.forEach((tree) => {
+const treeDiv = document.createElement("div");
+treeDiv.className = "talent-tree";
+treeDiv.innerHTML = <h3 style="color: ${currentClass.color}">${tree.name} (${tree.points})</h3>;
+const grid = document.createElement("div");
+grid.className = "tree-grid";
+const maxRow = Math.max(3, ...tree.talents.map(t => t.row));
+for (let r = 0; r <= maxRow; r++) {
+for (let c = 0; c < 4; c++) {
+const talent = tree.talents.find(t => t.row === r && t.col === c);
+const cell = document.createElement("div");
+if (talent) {
+cell.className = "talent-node";
+const canUnlock = tree.points >= talent.row * 5 && checkDependency(tree, talent);
+if (talent.current === talent.max) cell.classList.add("maxed");
+else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
+cell.innerHTML = <span>${talent.name}</span><span class="talent-points">${talent.current}/${talent.max}</span>;
+cell.onclick = () => {
+if (isRemoveMode) removePoint(tree, talent);
+else addPoint(tree, talent);
+};
+}
+grid.appendChild(cell);
+}
+}
+treeDiv.appendChild(grid);
+container.appendChild(treeDiv);
+});
+}
+function checkDependency(tree, talent) {
+if (!talent.reqId) return true;
+const reqTalent = tree.talents.find(t => t.id === talent.reqId);
+return reqTalent && reqTalent.current === reqTalent.max;
+}
+function addPoint(tree, talent) {
+if (pointsSpentTotal >= MAX_POINTS) return;
+if (talent.current >= talent.max) return;
+if (tree.points < talent.row * 5) return;
+if (!checkDependency(tree, talent)) return;
+talent.current++;
+tree.points++;
+pointsSpentTotal++;
+render();
+}
+function removePoint(tree, talent) {
+if (talent.current <= 0) return;
+talent.current--;
+tree.points--;
+pointsSpentTotal--;
+if (!isTreeValid(tree)) {
+talent.current++;
+tree.points++;
+pointsSpentTotal++;
+return;
+}
+render();
+}
+function isTreeValid(tree) {
+let accumulated = 0;
+for (let r = 0; r <= 10; r++) {
+const rowTalents = tree.talents.filter(t => t.row === r);
+const rowPoints = rowTalents.reduce((sum, t) => sum + t.current, 0);
+if (rowPoints > 0 && accumulated < r * 5) return false;
+for (const t of rowTalents) {
+if (t.current > 0 && !checkDependency(tree, t)) return false;
+}
+accumulated += rowPoints;
+}
+return true;
+}
+function resetTalents() {
+pointsSpentTotal = 0;
+Object.values(CLASSES).forEach(cls => {
+cls.trees.forEach(tree => {
+tree.points = 0;
+tree.talents.forEach(t => t.current = 0);
+});
+});
+}
+document.getElementById("reset-btn").onclick = () => {
+resetTalents();
+render();
+};
+renderClassSelector();
+render();
+}
