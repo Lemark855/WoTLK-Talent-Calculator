@@ -1070,8 +1070,9 @@ const CLASSES = {
           { id: "d_gift_earthmother", name: "Don de la Madre Tierra", row: 9, col: 2, max: 5, current: 0, desc: "Aumenta tu celeridad total con hechizos un 2/4/6/8/10% y reduce el tiempo de reutilización base de tu hechizo Flor de vida un 2/4/6/8/10%." },
           { id: "d_wild_growth", name: "Crecimiento Salvaje", row: 10, col: 1, max: 1, current: 0, reqId: "d_tree_of_life", desc: "Sana a hasta 5 miembros amistosos del grupo o banda en un radio de 15 m del objetivo durante 7 s. La cantidad sanada se aplica más rápido al principio y disminuye gradualmente." }
         ]
-      }
+      },
     ]
+  },
   };
 
 
