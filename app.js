@@ -324,136 +324,756 @@ const CLASSES = {
     name: "Pícaro",
     color: "#FFF569",
     trees: [
-      { name: "Asesinato", points: 0, talents: [
-        { id: "r_evisc", name: "Eviscerar Mej.", row: 0, col: 0, max: 3, current: 0 },
-        { id: "r_rem", name: "Ataques Despiad.", row: 0, col: 1, max: 2, current: 0 },
-        { id: "r_malice", name: "Malicia", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Combate", points: 0, talents: [
-        { id: "r_gouge", name: "Gubia Mej.", row: 0, col: 0, max: 3, current: 0 },
-        { id: "r_ss", name: "Golpe Sinies. Mej.", row: 0, col: 1, max: 2, current: 0 },
-        { id: "r_dual", name: "Especializ. Doble", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Sutileza", points: 0, talents: [
-        { id: "r_rel", name: "Golpes Implacab.", row: 0, col: 0, max: 5, current: 0 },
-        { id: "r_dec", name: "Maestro Engaño", row: 0, col: 1, max: 3, current: 0 }
-      ]}
+      {
+        name: "Asesinato",
+        points: 0,
+        talents: [
+          { id: "r_imp_evisc", name: "Eviscerar Mej.", row: 0, col: 0, max: 3, current: 0, desc: "Aumenta el daño infligido por tu facultad Eviscerar un 7/14/20%." },
+          { id: "r_remorseless", name: "Ataques Despiad.", row: 0, col: 1, max: 2, current: 0, desc: "Tras matar a un oponente que otorgue experiencia u honor, aumenta un 20/40% la probabilidad de golpe crítico de tu siguiente Golpe siniestro, Hemorragia, Puñalada, Mutilar, Emboscada o Golpe fantasma durante 20 s." },
+          { id: "r_malice", name: "Malicia", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta tu probabilidad de golpe crítico un 1/2/3/4/5%." },
+          { id: "r_ruthlessness", name: "Crueldad", row: 1, col: 0, max: 3, current: 0, desc: "Otorga a tus remates cuerpo a cuerpo un 20/40/60% de probabilidad de añadir un punto de combo a tu objetivo." },
+          { id: "r_blood_spatter", name: "Salpicadura Sangre", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta el daño infligido por tus facultades Garrote y Ruptura un 15/30%." },
+          { id: "r_punct_wounds", name: "Heridas Punzantes", row: 1, col: 3, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tu facultad Puñalada un 10/20/30% y la de tu facultad Mutilar un 5/10/15%." },
+          { id: "r_vigor", name: "Vigor", row: 2, col: 0, max: 1, current: 0, desc: "Aumenta tu energía máxima en 10 p." },
+          { id: "r_imp_ea", name: "Exponer Armadura Mej.", row: 2, col: 1, max: 2, current: 0, desc: "Reduce el coste de energía de tu facultad Exponer armadura 5/10 p." },
+          { id: "r_lethality", name: "Letalidad", row: 2, col: 2, max: 5, current: 0, reqId: "r_malice", desc: "Aumenta el bonus de daño de golpe crítico de tus facultades que no requieren Sigilo y generan puntos de combo un 6/12/18/24/30%." },
+          { id: "r_vile_poisons", name: "Venenos Viles", row: 3, col: 1, max: 3, current: 0, desc: "Aumenta el daño infligido por tus venenos y tu facultad Envenenar un 7/14/20% y otorga a tus venenos sobre el objetivo un 10/20/30% extra de resistencia a ser disipados." },
+          { id: "r_imp_poisons", name: "Venenos Mej.", row: 3, col: 2, max: 5, current: 0, desc: "Aumenta la probabilidad de aplicar Veneno mortal a tu objetivo un 4/8/12/16/20% y aumenta la frecuencia de aplicación de Veneno instantáneo un 10/20/30/40/50%." },
+          { id: "r_fleet_footed", name: "Pies Ligeros", row: 4, col: 0, max: 2, current: 0, desc: "Reduce la duración de todos los efectos de reducción de movimiento un 15/30% y aumenta tu velocidad de movimiento un 8/15%." },
+          { id: "r_cold_blood", name: "Sangre Fría", row: 4, col: 1, max: 1, current: 0, desc: "Cuando se activa, aumenta un 100% la probabilidad de golpe crítico de tu siguiente facultad ofensiva." },
+          { id: "r_imp_ks", name: "Golpe Riñones Mej.", row: 4, col: 2, max: 3, current: 0, desc: "Mientras el objetivo está afectado por tu Golpe en los riñones, recibe un 3/6/9% de daño adicional de todas las fuentes." },
+          { id: "r_quick_recov", name: "Recuperación Rápida", row: 4, col: 3, max: 2, current: 0, desc: "Todos los efectos de sanación recibidos por ti aumentan un 10/20%. Además, tus remates reembolsan un 40/80% de su coste de energía cuando fallan." },
+          { id: "r_seal_fate", name: "Sellar Destino", row: 5, col: 1, max: 5, current: 0, reqId: "r_cold_blood", desc: "Tus golpes críticos con facultades que añaden puntos de combo tienen un 20/40/60/80/100% de probabilidad de añadir un punto de combo adicional." },
+          { id: "r_murder", name: "Asesinar", row: 5, col: 2, max: 2, current: 0, desc: "Aumenta todo el daño infligido un 2/4%." },
+          { id: "r_deadly_brew", name: "Brebaje Mortal", row: 6, col: 0, max: 2, current: 0, desc: "Cuando aplicas Veneno instantáneo, hiriente o de aturdimiento mental a un objetivo, tienes un 50/100% de probabilidad de aplicar también Veneno entorpecedor." },
+          { id: "r_overkill", name: "Exterminar", row: 6, col: 1, max: 1, current: 0, desc: "Mientras estás en Sigilo y durante 20 s después de romperlo, regeneras un 30% más de energía." },
+          { id: "r_deadened_nerves", name: "Nervios Insensibles", row: 6, col: 2, max: 3, current: 0, desc: "Reduce todo el daño recibido un 2/4/6%." },
+          { id: "r_focused_attacks", name: "Ataques Enfocados", row: 7, col: 0, max: 3, current: 0, desc: "Tus golpes críticos cuerpo a cuerpo tienen un 33/66/100% de probabilidad de otorgarte 2 p. de energía." },
+          { id: "r_find_weakness", name: "Encontrar Debilidad", row: 7, col: 2, max: 3, current: 0, desc: "El daño de tus facultades ofensivas aumenta un 2/4/6%." },
+          { id: "r_master_poisoner", name: "Maestro Envenenador", row: 8, col: 0, max: 3, current: 0, desc: "Aumenta un 1/2/3% la probabilidad de golpe crítico de todos los ataques contra objetivos envenenados por ti, reduce la duración de venenos sobre ti un 17/34/50% y otorga a Envenenar un 33/66/100% de probabilidad de no consumir Veneno mortal." },
+          { id: "r_mutilate", name: "Mutilar", row: 8, col: 1, max: 1, current: 0, reqId: "r_overkill", desc: "Ataca al instante con ambas armas infligiendo un 100% de daño con arma más 181 p. con cada una. El daño aumenta un 20% contra objetivos envenenados. Otorga 2 puntos de combo." },
+          { id: "r_turn_tables", name: "Cambiar las Tornas", row: 8, col: 2, max: 3, current: 0, desc: "Siempre que alguien en tu grupo o banda bloquea, esquiva o para un ataque, tienes un 33/66/100% de probabilidad de aumentar un 2/4/6% el crítico de todas tus facultades que generan combo durante 8 s." },
+          { id: "r_cut_to_chase", name: "Al Grano", row: 9, col: 1, max: 5, current: 0, desc: "Tus facultades Eviscerar y Envenenar tienen un 20/40/60/80/100% de probabilidad de reiniciar la duración de Hacer picadillo a su máximo de 5 puntos de combo." },
+          { id: "r_hunger_blood", name: "Ansia de Sangre", row: 10, col: 1, max: 1, current: 0, desc: "Te enfureces aumentando todo el daño infligido un 5% durante 1 min. Requiere que haya un efecto de sangrado en el objetivo." }
+        ]
+      },
+      {
+        name: "Combate",
+        points: 0,
+        talents: [
+          { id: "r_imp_gouge", name: "Gubia Mej.", row: 0, col: 0, max: 3, current: 0, desc: "Aumenta la duración del efecto de incapacitación de tu facultad Gubia 0.5/1/1.5 s." },
+          { id: "r_imp_ss", name: "Golpe Sinies. Mej.", row: 0, col: 1, max: 2, current: 0, desc: "Reduce el coste de energía de tu facultad Golpe siniestro 3/5 p." },
+          { id: "r_dual_wield", name: "Espec. 2 Armas", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta el daño infligido por tu arma secundaria un 10/20/30/40/50%." },
+          { id: "r_imp_snd", name: "Hacer Picadillo Mej.", row: 1, col: 0, max: 2, current: 0, desc: "Aumenta la duración de tu facultad Hacer picadillo un 25/50%." },
+          { id: "r_deflection_r", name: "Desvío", row: 1, col: 1, max: 3, current: 0, desc: "Aumenta tu probabilidad de parar un 2/4/6%." },
+          { id: "r_precision_r", name: "Precisión", row: 1, col: 3, max: 5, current: 0, desc: "Aumenta tu probabilidad de golpear con ataques de arma y veneno un 1/2/3/4/5%." },
+          { id: "r_endurance", name: "Aguante", row: 2, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tus facultades Sprint y Evasión 30/60 s." },
+          { id: "r_riposte", name: "Contestación", row: 2, col: 1, max: 1, current: 0, reqId: "r_deflection_r", desc: "Un golpe que se activa tras parar el ataque de un oponente. Inflige un 150% de daño con arma y ralentiza la velocidad de ataque cuerpo a cuerpo del objetivo un 20% durante 30 s." },
+          { id: "r_close_quart", name: "Combate Cercano", row: 2, col: 2, max: 5, current: 0, reqId: "r_dual_wield", desc: "Aumenta tu probabilidad de golpe crítico con dagas y armas de puño un 1/2/3/4/5%." },
+          { id: "r_imp_kick", name: "Patada Mej.", row: 3, col: 0, max: 2, current: 0, desc: "Otorga a tu facultad Patada un 50/100% de probabilidad de silenciar al objetivo durante 2 s." },
+          { id: "r_imp_sprint", name: "Sprint Mej.", row: 3, col: 1, max: 2, current: 0, desc: "Otorga un 50/100% de probabilidad de eliminar todos los efectos de reducción de movimiento cuando activas tu facultad Sprint." },
+          { id: "r_lightning_ref", name: "Reflejos Relámpago", row: 3, col: 2, max: 3, current: 0, desc: "Aumenta tu probabilidad de esquivar un 2/4/6% y aumenta tu celeridad cuerpo a cuerpo un 4/7/10%." },
+          { id: "r_aggression", name: "Agresión", row: 3, col: 3, max: 5, current: 0, desc: "Aumenta el daño de tus facultades Golpe siniestro, Puñalada y Eviscerar un 3/6/9/12/15%." },
+          { id: "r_mace_spec_r", name: "Espec. Mazas", row: 4, col: 0, max: 5, current: 0, desc: "Tus ataques con mazas ignoran hasta un 3/6/9/12/15% de la armadura de tu oponente." },
+          { id: "r_blade_flurry", name: "Aluvión de Acero", row: 4, col: 1, max: 1, current: 0, desc: "Aumenta tu velocidad de ataque un 20%. Además, los ataques golpean a un oponente cercano adicional. Dura 15 s." },
+          { id: "r_hack_slash", name: "Tajar y Rebanar", row: 4, col: 2, max: 5, current: 0, desc: "Otorga un 1/2/3/4/5% de probabilidad de conseguir un ataque extra sobre el mismo objetivo tras golpear con una espada o un hacha." },
+          { id: "r_weapon_exp", name: "Pericia con Armas", row: 5, col: 1, max: 2, current: 0, reqId: "r_blade_flurry", desc: "Aumenta tu pericia en 5/10." },
+          { id: "r_blade_twisting", name: "Giro de Hoja", row: 5, col: 2, max: 2, current: 0, desc: "Aumenta el daño infligido por Golpe siniestro y Puñalada un 5/10% y tus ataques dañinos tienen un 10% de probabilidad de atontar al objetivo durante 4/8 s." },
+          { id: "r_vitality_r", name: "Vitalidad", row: 6, col: 0, max: 3, current: 0, desc: "Aumenta tu índice de regeneración de energía un 8/16/25% y tu aguante total un 2/4/6%." },
+          { id: "r_adrenaline_rush", name: "Subidón Adrenalina", row: 6, col: 1, max: 1, current: 0, desc: "Aumenta tu índice de regeneración de energía un 100% durante 15 s." },
+          { id: "r_nerves_steel", name: "Nervios de Acero", row: 6, col: 2, max: 2, current: 0, desc: "Reduce el daño recibido mientras estás aturdido o asustado un 15/30%." },
+          { id: "r_throw_spec", name: "Espec. Lanzamiento", row: 7, col: 0, max: 2, current: 0, desc: "Aumenta el alcance de Lanzar y Lanzamiento mortal 2/4 m y otorga a Lanzamiento mortal y Abanico de cuchillos un 50/100% de probabilidad de interrumpir el lanzamiento de hechizos durante 3 s." },
+          { id: "r_combat_potency", name: "Potencia Combate", row: 7, col: 2, max: 5, current: 0, desc: "Otorga a tus ataques cuerpo a cuerpo exitosos con la mano izquierda un 20% de probabilidad de generar 3/6/9/12/15 p. de energía." },
+          { id: "r_unfair_adv", name: "Ventaja Injusta", row: 8, col: 0, max: 2, current: 0, desc: "Siempre que esquivas un ataque, ganas un contraataque que inflige el 50/100% del daño de tu arma principal (no ocurre más de una vez por segundo)." },
+          { id: "r_surprise_att", name: "Ataques Sorpresa", row: 8, col: 1, max: 1, current: 0, reqId: "r_adrenaline_rush", desc: "Tus remates ya no pueden ser esquivados y el daño infligido por Golpe siniestro, Puñalada, Puya y Hemorragia aumenta un 10%." },
+          { id: "r_savage_combat", name: "Combate Salvaje", row: 8, col: 2, max: 2, current: 0, desc: "Aumenta tu poder de ataque total un 2/4% y todos los enemigos envenenados por ti reciben un 2/4% más de daño físico." },
+          { id: "r_prey_weak", name: "Atacar al Débil", row: 9, col: 1, max: 5, current: 0, desc: "Tu daño de golpe crítico aumenta un 4/8/12/16/20% cuando el objetivo tiene menos porcentaje de salud que tú." },
+          { id: "r_killing_spree", name: "Asesinato Múltiple", row: 10, col: 1, max: 1, current: 0, desc: "Te desplazas entre las sombras de enemigo en enemigo en un radio de 10 m, atacando con ambas armas cada 0.5 s hasta lograr 5 golpes e infligiendo un 20% más de daño durante la facultad." }
+        ]
+      },
+      {
+        name: "Sutileza",
+        points: 0,
+        talents: [
+          { id: "r_relentless_str", name: "Golpes Implacab.", row: 0, col: 0, max: 5, current: 0, desc: "Tus remates tienen un 4/8/12/16/20% de probabilidad por punto de combo de restaurar 25 p. de energía." },
+          { id: "r_master_decep", name: "Maestro Engaño", row: 0, col: 1, max: 3, current: 0, desc: "Reduce la probabilidad de que los enemigos te detecten mientras estás en modo Sigilo." },
+          { id: "r_opportunity", name: "Oportunidad", row: 0, col: 2, max: 2, current: 0, desc: "Aumenta el daño infligido con tus facultades Puñalada, Mutilar, Garrote y Emboscada un 10/20%." },
+          { id: "r_sleight_hand", name: "Prestidigitación", row: 1, col: 0, max: 2, current: 0, desc: "Reduce la probabilidad de recibir un golpe crítico de ataques cuerpo a cuerpo y a distancia un 1/2% y aumenta la reducción de amenaza de Amago un 10/20%." },
+          { id: "r_dirty_tricks", name: "Juego Sucio", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta el alcance de tus facultades Ceguera y Porrazo 2/5 m y reduce el coste de energía de Ceguera y Porrazo un 25/50%." },
+          { id: "r_camouflage", name: "Camuflaje", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta tu velocidad mientras estás en Sigilo un 5/10/15% y reduce el tiempo de reutilización de Sigilo 2/4/6 s." },
+          { id: "r_elusiveness", name: "Elusión", row: 2, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de Esfumarse y Ceguera 30/60 s y el de Capa de las Sombras 15/30 s." },
+          { id: "r_ghostly_strike", name: "Golpe Fantasma", row: 2, col: 1, max: 1, current: 0, desc: "Un ataque que inflige un 125% de daño con arma (180% con daga) y aumenta tu probabilidad de esquivar un 15% durante 7 s. Otorga 1 punto de combo." },
+          { id: "r_serrated_blades", name: "Espadas Dentadas", row: 2, col: 2, max: 3, current: 0, desc: "Hace que tus ataques ignoren hasta un 3/6/9% de la armadura del objetivo y aumenta el daño infligido por tu facultad Ruptura un 10/20/30%." },
+          { id: "r_setup", name: "Preparación Táctica", row: 3, col: 0, max: 3, current: 0, desc: "Otorga un 33/66/100% de probabilidad de añadir un punto de combo a tu objetivo tras esquivar su ataque o resistir completamente uno de sus hechizos." },
+          { id: "r_initiative", name: "Iniciativa", row: 3, col: 1, max: 3, current: 0, desc: "Otorga un 33/66/100% de probabilidad de añadir un punto de combo extra a tu objetivo cuando usas Emboscada, Garrote o Golpe bajo." },
+          { id: "r_imp_ambush", name: "Emboscada Mej.", row: 3, col: 2, max: 2, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tu facultad Emboscada un 25/50%." },
+          { id: "r_heightened_sens", name: "Sentidos Agudiz.", row: 4, col: 0, max: 2, current: 0, desc: "Aumenta tu detección de Sigilo y reduce la probabilidad de que te alcancen los hechizos y ataques a distancia un 2/4%." },
+          { id: "r_preparation", name: "Preparación", row: 4, col: 1, max: 1, current: 0, desc: "Cuando se activa, esta facultad termina inmediatamente el tiempo de reutilización de Evasión, Sprint, Esfumarse, Sangre fría y Paso de las Sombras." },
+          { id: "r_dirty_deeds", name: "Fechorías", row: 4, col: 2, max: 2, current: 0, desc: "Reduce el coste de energía de Golpe bajo y Garrote 10/20 p. Además, tus facultades especiales infligen un 10/20% más de daño contra objetivos con menos del 35% de salud." },
+          { id: "r_hemorrhage", name: "Hemorragia", row: 4, col: 3, max: 1, current: 0, reqId: "r_serrated_blades", desc: "Un golpe instantáneo que inflige un 110% de daño con arma (160% con daga) y hace que el objetivo reciba daño físico extra en los siguientes 10 ataques. Otorga 1 punto de combo." },
+          { id: "r_master_subtlety", name: "Maestro Sutileza", row: 5, col: 0, max: 3, current: 0, desc: "Los ataques realizados en Sigilo y durante 6 s después de romperlo infligen un 4/7/10% adicional de daño." },
+          { id: "r_deadliness", name: "Mortandad", row: 5, col: 2, max: 5, current: 0, desc: "Aumenta tu poder de ataque un 2/4/6/8/10%." },
+          { id: "r_envelop_shadows", name: "Sombras Envolventes", row: 6, col: 0, max: 3, current: 0, desc: "Reduce el daño recibido de ataques de área de efecto un 10/20/30%." },
+          { id: "r_premeditation", name: "Premeditación", row: 6, col: 1, max: 1, current: 0, reqId: "r_preparation", desc: "Cuando se usa, añade 2 puntos de combo a tu objetivo. Debes añadir o consumir estos puntos en 20 s o se perderán." },
+          { id: "r_cheat_death", name: "Burlar a la Muerte", row: 6, col: 2, max: 3, current: 0, desc: "Tienes un 33/66/100% de probabilidad de que un ataque que normalmente te mataría reduzca tu salud al 10% de tu máximo y reduzca todo el daño recibido hasta un 90% durante 3 s (1 min CD)." },
+          { id: "r_sinister_calling", name: "Llamada Siniestra", row: 7, col: 1, max: 5, current: 0, reqId: "r_premeditation", desc: "Aumenta tu agilidad total un 3/6/9/12/15% y aumenta el bonus de daño porcentual de Puñalada y Hemorragia un 2/4/6/8/10% adicional." },
+          { id: "r_waylay", name: "Emboscar", row: 7, col: 2, max: 2, current: 0, desc: "Tus golpes críticos con Emboscada y Puñalada tienen un 50/100% de probabilidad de reducir la velocidad de ataque cuerpo a cuerpo y a distancia del objetivo un 20% y su movimiento un 50% durante 8 s." },
+          { id: "r_honor_thieves", name: "Honor entre Ladrones", row: 8, col: 0, max: 3, current: 0, desc: "Cuando cualquier jugador de tu grupo asesta un golpe crítico con un hechizo o facultad, tienes un 33/66/100% de probabilidad de ganar un punto de combo en tu objetivo actual (máx. una vez por segundo)." },
+          { id: "r_shadowstep", name: "Paso de las Sombras", row: 8, col: 1, max: 1, current: 0, desc: "Intentas dar un paso a través de las sombras y reaparecer detrás de tu enemigo, aumentando tu velocidad de movimiento un 70% durante 3 s. El daño de tu siguiente facultad aumenta un 20%." },
+          { id: "r_filthy_tricks", name: "Trucos Sucios", row: 8, col: 2, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tus facultades Secretos del oficio, Distracción y Paso de las Sombras 5/10 s y el de Preparación 1.5/3 min, además de reducir su coste de energía." },
+          { id: "r_slaughter_shad", name: "Matanza Sombras", row: 9, col: 1, max: 5, current: 0, desc: "Reduce el coste de energía de tus facultades Puñalada y Emboscada 4/8/12/16/20 p. y el coste de energía de Hemorragia 1/2/3/4/5 p., aumentando todo el daño infligido un 1/2/3/4/5%." },
+          { id: "r_shadow_dance", name: "Danza de las Sombras", row: 10, col: 1, max: 1, current: 0, desc: "Entras en Danza de las Sombras durante 6 s, lo que permite usar Porrazo, Garrote, Emboscada, Golpe bajo, Premeditación, Robar y Desarmar trampa sin importar si estás en Sigilo." }
+        ]
+      }
     ]
   },
-  priest: {
+   priest: {
     name: "Sacerdote",
     color: "#FFFFFF",
     trees: [
-      { name: "Disciplina", points: 0, talents: [
-        { id: "pr_unb", name: "Voluntad Inqueb.", row: 0, col: 1, max: 5, current: 0 },
-        { id: "pr_twin", name: "Disciplinas Gem.", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Sagrado", points: 0, talents: [
-        { id: "pr_focus", name: "Enfoque Sanación", row: 0, col: 0, max: 2, current: 0 },
-        { id: "pr_renew", name: "Renovar Mej.", row: 0, col: 1, max: 3, current: 0 }
-      ]},
-      { name: "Sombras", points: 0, talents: [
-        { id: "pr_tap", name: "Transfusión Espíritu", row: 0, col: 0, max: 3, current: 0 },
-        { id: "pr_dark", name: "Oscuridad", row: 0, col: 2, max: 5, current: 0 }
-      ]}
+      {
+        name: "Disciplina",
+        points: 0,
+        talents: [
+          { id: "pr_unbreak_will", name: "Voluntad Inqueb.", row: 0, col: 1, max: 5, current: 0, desc: "Reduce la duración de los efectos de Aturdimiento, Miedo y Silencio usados contra ti un 6/12/18/24/30%." },
+          { id: "pr_twin_disc", name: "Disciplinas Gem.", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta el daño y la sanación infligidos por tus hechizos instantáneos un 1/2/3/4/5%." },
+          { id: "pr_silent_res", name: "Resolución Silenc.", row: 1, col: 0, max: 3, current: 0, desc: "Reduce la amenaza generada por tus hechizos Sagrados y de Disciplina un 7/14/20% y reduce la probabilidad de que tus hechizos sean disipados un 10/20/30%." },
+          { id: "pr_imp_inner_fire", name: "Fuego Interno Mej.", row: 1, col: 1, max: 3, current: 0, desc: "Aumenta el efecto de tu hechizo Fuego interno un 15/30/45% y aumenta el número total de cargas en 4/8/12." },
+          { id: "pr_imp_pws", name: "Palabra Escudo Mej.", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta el daño absorbido por tu Palabra de poder: escudo un 5/10/15%." },
+          { id: "pr_martyrdom", name: "Martirio", row: 1, col: 3, max: 2, current: 0, desc: "Te otorga un 50/100% de probabilidad de ganar el efecto Lanzamiento enfocado que dura 6 s tras recibir un golpe crítico cuerpo a cuerpo o a distancia, evitando perder tiempo de lanzamiento." },
+          { id: "pr_meditation", name: "Meditación", row: 2, col: 0, max: 3, current: 0, desc: "Permite que un 17/33/50% de tu regeneración de maná continúe mientras lanzas hechizos." },
+          { id: "pr_inner_focus", name: "Enfoque Interno", row: 2, col: 1, max: 1, current: 0, desc: "Cuando se activa, reduce el coste de maná de tu siguiente hechizo un 100% y aumenta su probabilidad de efecto crítico un 25% si es capaz de tener efecto crítico." },
+          { id: "pr_imp_pwf", name: "Entereza Mej.", row: 2, col: 2, max: 2, current: 0, desc: "Aumenta el efecto de tus hechizos Palabra de poder: entereza y Rezo de entereza un 15/30% y aumenta tu aguante total un 2/4%." },
+          { id: "pr_absolution", name: "Absolución", row: 3, col: 0, max: 3, current: 0, desc: "Reduce el coste de maná de tus hechizos Disipar magia, Curar enfermedad, Suprimir enfermedad y Disipación en masa un 5/10/15%." },
+          { id: "pr_mental_agil", name: "Agilidad Mental", row: 3, col: 1, max: 3, current: 0, desc: "Reduce el coste de maná de tus hechizos instantáneos un 4/7/10%." },
+          { id: "pr_imp_mana_burn", name: "Quemadura Maná Mej.", row: 3, col: 3, max: 2, current: 0, desc: "Reduce el tiempo de lanzamiento de tu hechizo Quemadura de maná 0.5/1 s." },
+          { id: "pr_reflect_shield", name: "Escudo Reflectante", row: 4, col: 0, max: 2, current: 0, desc: "Hace que un 22/45% del daño que absorbes con Palabra de poder: escudo se refleje de vuelta al atacante. Este daño no genera amenaza." },
+          { id: "pr_mental_strength", name: "Fuerza Mental", row: 4, col: 1, max: 5, current: 0, desc: "Aumenta tu intelecto total un 3/6/9/12/15%." },
+          { id: "pr_soul_warding", name: "Resguardo del Alma", row: 4, col: 2, max: 1, current: 0, reqId: "pr_imp_pws", desc: "Reduce el tiempo de reutilización de tu facultad Palabra de poder: escudo 4 s y reduce el coste de maná de Palabra de poder: escudo un 15%." },
+          { id: "pr_focused_power", name: "Poder Enfocado", row: 5, col: 0, max: 2, current: 0, desc: "Aumenta el daño y la sanación realizados por tus hechizos un 2/4% y reduce el tiempo de lanzamiento de tu Disipación en masa 0.5/1 s." },
+          { id: "pr_enlightenment", name: "Iluminación", row: 5, col: 2, max: 3, current: 0, desc: "Aumenta tu espíritu total un 2/4/6% y aumenta tu celeridad con hechizos un 2/4/6%." },
+          { id: "pr_focused_will", name: "Voluntad Enfocada", row: 6, col: 0, max: 3, current: 0, desc: "Tras recibir un golpe crítico, ganas el efecto Voluntad enfocada, que reduce todo el daño recibido un 2/3/4% y aumenta los efectos de sanación sobre ti un 3/4/5% durante 8 s (se acumula 3 veces)." },
+          { id: "pr_power_infusion", name: "Infusión de Poder", row: 6, col: 1, max: 1, current: 0, reqId: "pr_mental_strength", desc: "Infunde poder al objetivo, aumentando la velocidad de lanzamiento de hechizos un 20% y reduciendo el coste de maná de todos los hechizos un 20% durante 15 s." },
+          { id: "pr_improved_flash", name: "Sanación Relámp. Mej.", row: 6, col: 2, max: 3, current: 0, desc: "Reduce el coste de maná de Sanación relámpago un 5/10/15% y aumenta su probabilidad de efecto crítico un 4/7/10% en objetivos con menos del 50% de salud." },
+          { id: "pr_renewed_hope", name: "Esperanza Renovada", row: 7, col: 0, max: 2, current: 0, desc: "Aumenta la probabilidad de efecto crítico de tus hechizos Sanación relámpago, Sanación superior y Penitencia un 2/4% en objetivos con Alma debilitada, y reduce el daño recibido por banda un 3%." },
+          { id: "pr_rapture", name: "Éxtasis", row: 7, col: 1, max: 3, current: 0, desc: "Cuando tu Palabra de poder: escudo es completamente absorbida o disipada, recibes al instante un 1.5/2/2.5% de tu maná total y el objetivo recibe energía/maná/ira/poder rúnico." },
+          { id: "pr_aspiration", name: "Aspiración", row: 7, col: 2, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tus facultades Enfoque interno, Infusión de poder, Supresión de dolor y Penitencia un 10/20%." },
+          { id: "pr_divine_aegis", name: "Égida Divina", row: 8, col: 0, max: 3, current: 0, desc: "Las sanaciones críticas crean un escudo protector sobre el objetivo que absorbe el 10/20/30% de la cantidad sanada durante 12 s." },
+          { id: "pr_pain_supp", name: "Supresión de Dolor", row: 8, col: 1, max: 1, current: 0, desc: "Reduce al instante la amenaza de un objetivo amistoso un 5%, reduce todo el daño recibido un 40% y aumenta la resistencia a mecánicas de disipación un 65% durante 8 s." },
+          { id: "pr_grace", name: "Gracia", row: 8, col: 2, max: 2, current: 0, desc: "Tus hechizos Sanación relámpago, Sanación superior y Penitencia tienen un 50/100% de probabilidad de bendecir al objetivo con Gracia, aumentando toda la sanación recibida de ti un 3% (se acumula 3 veces)." },
+          { id: "pr_borrowed_time", name: "Tiempo Prestado", row: 9, col: 1, max: 5, current: 0, desc: "Otorga un 5/10/15/20/25% de celeridad con hechizos para tu siguiente hechizo tras lanzar Palabra de poder: escudo y aumenta la absorción de tu escudo en un 8/16/24/32/40% de tu poder con hechizos." },
+          { id: "pr_penance", name: "Penitencia", row: 10, col: 1, max: 1, current: 0, desc: "Lanza una salva de luz Sagrada al objetivo, infligiendo daño Sagrado a un enemigo o sanando a un aliado al instante y cada 1 s durante 2 s." }
+        ]
+      },
+      {
+        name: "Sagrado",
+        points: 0,
+        talents: [
+          { id: "pr_healing_focus", name: "Enfoque Sanación", row: 0, col: 0, max: 2, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas cualquier hechizo de sanación un 35/70%." },
+          { id: "pr_imp_renew", name: "Renovar Mej.", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta la cantidad sanada por tu hechizo Renovar un 5/10/15%." },
+          { id: "pr_holy_spec", name: "Espec. Sagrada", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta la probabilidad de efecto crítico de tus hechizos Sagrados un 1/2/3/4/5%." },
+          { id: "pr_spell_warding", name: "Resguardo Hechizos", row: 1, col: 1, max: 5, current: 0, desc: "Reduce todo el daño con hechizos recibido un 2/4/6/8/10%." },
+          { id: "pr_divine_fury", name: "Furia Divina", row: 1, col: 2, max: 5, current: 0, desc: "Reduce el tiempo de lanzamiento de tus hechizos Punición, Fuego Sagrado, Sanar y Sanación superior 0.1/0.2/0.3/0.4/0.5 s." },
+          { id: "pr_desperate_prayer", name: "Rezo Desesperado", row: 2, col: 0, max: 1, current: 0, desc: "Sana al instante al taumaturgo una gran cantidad de salud sin coste de maná." },
+          { id: "pr_blessed_recov", name: "Recuperación Bendita", row: 2, col: 1, max: 3, current: 0, desc: "Tras recibir un golpe crítico cuerpo a cuerpo o a distancia, sana un 5/10/15% del daño recibido durante 6 s." },
+          { id: "pr_inspiration", name: "Inspiración", row: 2, col: 3, max: 3, current: 0, desc: "Reduce el daño físico recibido por tu objetivo un 3/7/10% durante 15 s tras recibir un efecto crítico de tus hechizos de sanación." },
+          { id: "pr_holy_reach", name: "Alcance Sagrado", row: 3, col: 0, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos Punición y Fuego Sagrado y el radio de Rezo de sanación, Nova Sagrada y Himno divino un 10/20%." },
+          { id: "pr_imp_healing", name: "Sanación Mej.", row: 3, col: 1, max: 3, current: 0, desc: "Reduce el coste de maná de tus hechizos Sanar inferior, Sanar, Sanación superior, Himno divino y Penitencia un 5/10/15%." },
+          { id: "pr_searing_light", name: "Luz Abrasadora", row: 3, col: 2, max: 2, current: 0, reqId: "pr_divine_fury", desc: "Aumenta el daño de tus hechizos Punición, Fuego Sagrado, Nova Sagrada y Penitencia un 5/10%." },
+          { id: "pr_healing_prayers", name: "Rezos de Sanación", row: 4, col: 0, max: 2, current: 0, desc: "Reduce el coste de maná de tus hechizos Rezo de sanación y Rezo de alivio un 10/20%." },
+          { id: "pr_spirit_redemp", name: "Espíritu Redentor", row: 4, col: 1, max: 1, current: 0, desc: "Aumenta tu espíritu total un 5% y al morir te conviertes en un Espíritu de redención durante 15 s, pudiendo sanar sin coste." },
+          { id: "pr_spiritual_guid", name: "Guía Espiritual", row: 4, col: 2, max: 5, current: 0, desc: "Aumenta tu poder con hechizos en una cantidad igual al 5/10/15/20/25% de tu espíritu total." },
+          { id: "pr_surge_light", name: "Oleada de Luz", row: 5, col: 0, max: 2, current: 0, desc: "Tus golpes críticos con hechizos tienen un 25/50% de probabilidad de hacer que tu siguiente Punición o Sanación relámpago sea instantáneo y gratuito, pero no pueda ser crítico." },
+          { id: "pr_spiritual_heal", name: "Sanación Espiritual", row: 5, col: 2, max: 5, current: 0, desc: "Aumenta la cantidad sanada por tus hechizos de sanación un 2/4/6/8/10%." },
+          { id: "pr_holy_conc", name: "Concentración Sagrada", row: 6, col: 0, max: 3, current: 0, desc: "Aumenta la regeneración de maná por espíritu un 16/32/50% durante 8 s tras sanar críticamente con Sanación relámpago, Sanación superior o Renovar potenciado." },
+          { id: "pr_lightwell", name: "Pozo de Luz", row: 6, col: 1, max: 1, current: 0, reqId: "pr_spirit_redemp", desc: "Crea un Pozo de Luz Sagrada. Los miembros del grupo o banda pueden hacer clic en él para recibir sanación durante 6 s (10 cargas)." },
+          { id: "pr_blessed_resil", name: "Temple Bendito", row: 6, col: 2, max: 3, current: 0, desc: "Aumenta la efectividad de tus hechizos de sanación un 1/2/3% y los golpes críticos contra ti tienen un 20/40/60% de probabilidad de evitar que recibas otro crítico durante 6 s." },
+          { id: "pr_body_and_soul", name: "Cuerpo y Alma", row: 7, col: 0, max: 2, current: 0, desc: "Cuando lanzas Palabra de poder: escudo, aumentas la velocidad de movimiento del objetivo un 30/60% durante 4 s, y tienes un 50/100% de probabilidad de curarte efectos de veneno con Suprimir enfermedad." },
+          { id: "pr_emp_healing", name: "Sanación Potenciada", row: 7, col: 1, max: 5, current: 0, desc: "Tu hechizo Sanación superior gana un 8/16/24/32/40% adicional y tus hechizos Sanación relámpago y Sanación conjunta ganan un 4/8/12/16/20% adicional de tus efectos de bonus de sanación." },
+          { id: "pr_serendipity", name: "Serendipia", row: 7, col: 2, max: 3, current: 0, desc: "Cuando sanas con Sanación conjunta o Sanación relámpago, el tiempo de lanzamiento de tu siguiente Sanación superior o Rezo de sanación se reduce un 4/8/12% (se acumula 3 veces)." },
+          { id: "pr_emp_renew", name: "Renovar Potenciado", row: 8, col: 0, max: 3, current: 0, desc: "Tu hechizo Renovar gana un 5/10/15% adicional de tus efectos de bonus de sanación, y tu Renovar sanará al instante al objetivo por un 5/10/15% del efecto periódico total." },
+          { id: "pr_circle_healing", name: "Círculo de Sanación", row: 8, col: 1, max: 1, current: 0, desc: "Sana al instante al objetivo amistoso y hasta a 4 miembros del grupo o banda en un radio de 15 m." },
+          { id: "pr_test_of_faith", name: "Prueba de Fe", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta la sanación un 4/8/12% en objetivos amistosos cuya salud esté por debajo del 50%." },
+          { id: "pr_divine_prov", name: "Divina Providencia", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta la cantidad sanada por Círculo de sanación, Sanación conjunta, Nova Sagrada, Rezo de sanación, Himno divino y Rezo de alivio un 2/4/6/8/10% y reduce el CD de Rezo de alivio un 6/12/18/24/30%." },
+          { id: "pr_guardian_spirit", name: "Espíritu Guardián", row: 10, col: 1, max: 1, current: 0, desc: "Invoca un espíritu guardián sobre el objetivo amistoso durante 10 s, aumentando la sanación recibida un 40%. Si el objetivo fuera a morir, el espíritu se sacrifica para salvarlo y restaurarle un 50% de salud." }
+        ]
+      },
+      {
+        name: "Sombras",
+        points: 0,
+        talents: [
+          { id: "pr_spirit_tap", name: "Transfusión Espíritu", row: 0, col: 0, max: 3, current: 0, desc: "Te otorga un 33/66/100% de probabilidad de ganar un 100% de bonus de espíritu tras matar a un objetivo que dé experiencia u honor, permitiendo regenerar un 83% de maná lanzando hechizos durante 15 s." },
+          { id: "pr_imp_spirit_tap", name: "Transf. Espíritu Mej.", row: 0, col: 1, max: 2, current: 0, reqId: "pr_spirit_tap", desc: "Tus golpes críticos con Explosión mental y Palabra de las Sombras: muerte otorgan un 5/10% de espíritu total y te permiten regenerar un 17/33% de maná lanzando hechizos durante 8 s." },
+          { id: "pr_darkness", name: "Oscuridad", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta tu daño de hechizos de las Sombras un 2/4/6/8/10%." },
+          { id: "pr_shadow_affinity", name: "Afinidad Sombras", row: 1, col: 0, max: 3, current: 0, desc: "Reduce la amenaza generada por tus hechizos de las Sombras un 8/16/25% y recibes un 5/10/15% de tu maná base cuando disipan tu Toque vampírico o Palabra de las Sombras: dolor." },
+          { id: "pr_imp_swp", name: "Palabra Sombras: Dolor Mej.", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta el daño de tu hechizo Palabra de las Sombras: dolor un 3/6%." },
+          { id: "pr_shadow_focus", name: "Enfoque de Sombras", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpear con tus hechizos de las Sombras un 1/2/3% y reduce el coste de maná de tus hechizos de las Sombras un 2/4/6%." },
+          { id: "pr_imp_psychic_scr", name: "Alarido Psíquico Mej.", row: 2, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tu hechizo Alarido psíquico 2/4 s." },
+          { id: "pr_imp_mind_blast", name: "Explosión Mental Mej.", row: 2, col: 1, max: 5, current: 0, desc: "Reduce el tiempo de reutilización de tu hechizo Explosión mental 0.5/1/1.5/2/2.5 s y aumenta su probabilidad de infligir efecto de aturdimiento/mortal en Forma de las Sombras." },
+          { id: "pr_mind_flay", name: "Tortura Mental", row: 2, col: 2, max: 1, current: 0, desc: "Ataca la mente del objetivo con energía de las Sombras, infligiendo daño de las Sombras durante 3 s y ralentizando su velocidad de movimiento un 50%." },
+          { id: "pr_veiled_shadows", name: "Sombras Veladas", row: 3, col: 1, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tu facultad Desvanecerse 3/6 s y reduce el tiempo de reutilización de tu facultad Maligno de las Sombras 1/2 min." },
+          { id: "pr_shadow_reach", name: "Alcance de Sombras", row: 3, col: 2, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos dañinos de las Sombras un 10/20%." },
+          { id: "pr_shadow_weaving", name: "Tejido de Sombras", row: 3, col: 3, max: 3, current: 0, desc: "Tus hechizos dañinos de las Sombras tienen un 33/66/100% de probabilidad de aumentar el daño de las Sombras que infliges un 2% durante 15 s (se acumula hasta 5 veces)." },
+          { id: "pr_silence", name: "Silencio", row: 4, col: 0, max: 1, current: 0, reqId: "pr_imp_psychic_scr", desc: "Silencia al objetivo, impidiendo que lance hechizos durante 5 s." },
+          { id: "pr_vampiric_embrace", name: "Abrazo Vampírico", row: 4, col: 1, max: 1, current: 0, desc: "Te llena de energía de las Sombras durante 30 min, haciendo que sanes por un 15% y los miembros del grupo por un 3% de cualquier daño de hechizos de las Sombras de un solo objetivo que inflijas." },
+          { id: "pr_imp_ve", name: "Abrazo Vampírico Mej.", row: 4, col: 2, max: 2, current: 0, reqId: "pr_vampiric_embrace", desc: "Aumenta la sanación recibida por Abrazo vampírico un 33/67%." },
+          { id: "pr_focused_mind", name: "Mente Enfocada", row: 4, col: 3, max: 3, current: 0, desc: "Reduce el coste de maná de tus hechizos Explosión mental, Control mental, Tortura mental y Abrasamiento mental un 5/10/15%." },
+          { id: "pr_mind_melt", name: "Fusión Mental", row: 5, col: 0, max: 2, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus hechizos Explosión mental, Tortura mental y Abrasamiento mental un 2/4%, y el crítico periódico de Toque vampírico, Peste devoradora y Palabra de las Sombras: dolor un 3/6%." },
+          { id: "pr_imp_dev_plague", name: "Peste Devoradora Mej.", row: 5, col: 2, max: 3, current: 0, desc: "Aumenta el daño infligido por tu Peste devoradora un 5/10/15%, y cuando lanzas Peste devoradora infliges al instante un 10/20/30% de su efecto periódico total." },
+          { id: "pr_shadowform", name: "Forma de las Sombras", row: 6, col: 1, max: 1, current: 0, reqId: "pr_vampiric_embrace", desc: "Adoptas una Forma de las Sombras, aumentando el daño de las Sombras que infliges un 15%, reduciendo todo el daño recibido un 15% y permitiendo que tus DoTs hagan daño crítico." },
+          { id: "pr_shadow_power", name: "Poder de las Sombras", row: 6, col: 2, max: 5, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus hechizos Explosión mental, Tortura mental y Palabra de las Sombras: muerte un 20/40/60/80/100%." },
+          { id: "pr_imp_shadowform", name: "Forma Sombras Mej.", row: 7, col: 0, max: 2, current: 0, reqId: "pr_shadowform", desc: "Tu facultad Desvanecerse ahora tiene un 50/100% de probabilidad de eliminar todos los efectos de reducción de movimiento cuando se usa en Forma de las Sombras, y reduce el retraso por daño un 35/70%." },
+          { id: "pr_misery", name: "Infortunio", row: 7, col: 2, max: 3, current: 0, desc: "Tus hechizos Palabra de las Sombras: dolor, Tortura mental y Toque vampírico también aumentan la probabilidad de golpear con hechizos contra el objetivo un 1/2/3% y aumentan el beneficio de poder con hechizos de tus ataques un 5/10/15%." },
+          { id: "pr_psychic_horror", name: "Horror Psíquico", row: 8, col: 0, max: 1, current: 0, desc: "Aterroriza al objetivo, haciéndolo temblar de horror durante 3 s y provocando que suelte su arma principal y a distancia durante 10 s." },
+          { id: "pr_vampiric_touch", name: "Toque Vampírico", row: 8, col: 1, max: 1, current: 0, reqId: "pr_shadowform", desc: "Causa daño de las Sombras durante 15 s al objetivo y hace que hasta 10 miembros del grupo o banda ganen un 1% de su maná máximo cada 5 s cuando infliges daño con Explosión mental." },
+          { id: "pr_pain_suffering", name: "Dolor y Sufrimiento", row: 8, col: 2, max: 3, current: 0, desc: "Tu Tortura mental tiene un 33/66/100% de probabilidad de reiniciar la duración de tu Palabra de las Sombras: dolor en el objetivo, y reduce el daño recibido de tu propia Palabra de las Sombras: muerte un 10/20/30%." },
+          { id: "pr_twisted_faith", name: "Fe Retorcida", row: 9, col: 2, max: 5, current: 0, desc: "Aumenta tu poder con hechizos en una cantidad igual al 4/8/12/16/20% de tu espíritu total, y el daño infligido por Tortura mental y Explosión mental aumenta un 2/4/6/8/10% si el objetivo está afectado por Palabra de las Sombras: dolor." },
+          { id: "pr_dispersion", name: "Dispersión", row: 10, col: 1, max: 1, current: 0, reqId: "pr_vampiric_touch", desc: "Te dispersas en energía de las Sombras pura, reduciendo todo el daño recibido un 90%, eliminando efectos de inmovilización y regenerando un 6% de maná cada 1 s durante 6 s (no puedes atacar ni lanzar hechizos)." }
+        ]
+      }
     ]
   },
   dk: {
     name: "Caballero de la Muerte",
     color: "#C41F3B",
     trees: [
-      { name: "Sangre", points: 0, talents: [
-        { id: "dk_butch", name: "Carnicería", row: 0, col: 0, max: 2, current: 0 },
-        { id: "dk_subv", name: "Subversión", row: 0, col: 1, max: 3, current: 0 },
-        { id: "dk_blade", name: "Barrera de Filos", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Escarcha", points: 0, talents: [
-        { id: "dk_imp", name: "Toque Helado Mej.", row: 0, col: 0, max: 3, current: 0 },
-        { id: "dk_runic", name: "Maestría Poder", row: 0, col: 1, max: 2, current: 0 },
-        { id: "dk_tough", name: "Consistencia", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Profano", points: 0, talents: [
-        { id: "dk_vir", name: "Golpes Virulentos", row: 0, col: 0, max: 2, current: 0 },
-        { id: "dk_vic", name: "Golpes Sañosos", row: 0, col: 1, max: 2, current: 0 },
-        { id: "dk_virul", name: "Virulencia", row: 0, col: 2, max: 3, current: 0 }
-      ]}
+      {
+        name: "Sangre",
+        points: 0,
+        talents: [
+          { id: "dk_butchery", name: "Carnicería", row: 0, col: 0, max: 2, current: 0, desc: "Cada vez que matas a un enemigo que otorga experiencia u honor, generas hasta 10/20 p. de poder rúnico. Además, generas 1/2 p. de poder rúnico cada 5 s mientras estás en combate." },
+          { id: "dk_subversion", name: "Subversión", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de Golpe sangriento, Golpe en el corazón, Asolar y Golpe de la Plaga un 3/6/9%, y reduce la amenaza generada en Presencia de sangre o Profana un 8/16/25%." },
+          { id: "dk_blade_barrier", name: "Barrera de Filos", row: 0, col: 2, max: 5, current: 0, desc: "Siempre que tus runas de sangre estén en reutilización, ganas el efecto Barrera de filos, que reduce todo el daño recibido un 1/2/3/4/5% durante 10 s." },
+          { id: "dk_bladed_armor", name: "Armadura Filos", row: 1, col: 0, max: 5, current: 0, desc: "Aumenta tu poder de ataque en 1/2/3/4/5 por cada 180 p. de tu valor de armadura." },
+          { id: "dk_scent_blood", name: "Olor a Sangre", row: 1, col: 1, max: 3, current: 0, desc: "Tienes un 15% de probabilidad tras esquivar, parar o recibir daño directo de ganar el efecto Olor a sangre, haciendo que tus próximos 1/2/3 golpes cuerpo a cuerpo generen 10 p. de poder rúnico." },
+          { id: "dk_two_hand_spec", name: "Espec. 2 Manos", row: 1, col: 2, max: 2, current: 0, desc: "Aumenta el daño que infliges con armas cuerpo a cuerpo de dos manos un 2/4%." },
+          { id: "dk_rune_tap", name: "Transfusión Runa", row: 2, col: 0, max: 1, current: 0, desc: "Convierte 1 runa de sangre en un 10% de tu salud máxima." },
+          { id: "dk_dark_conv", name: "Convicción Oscura", row: 2, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de lograr un golpe crítico con armas, hechizos y facultades un 1/2/3/4/5%." },
+          { id: "dk_death_rune_m", name: "Maestría Runas Muerte", row: 2, col: 2, max: 3, current: 0, desc: "Siempre que golpeas con Golpe letal o Asolar, hay un 33/66/100% de probabilidad de que las runas de Escarcha y Profanas se conviertan en runas de muerte al activarse." },
+          { id: "dk_imp_rune_tap", name: "Transf. Runa Mej.", row: 3, col: 0, max: 3, current: 0, reqId: "dk_rune_tap", desc: "Aumenta la salud otorgada por Transfusión de runa un 33/66/100% y reduce su tiempo de reutilización 10/20/30 s." },
+          { id: "dk_spell_deflect", name: "Desvío Hechizos", row: 3, col: 2, max: 3, current: 0, desc: "Tienes una probabilidad igual a tu probabilidad de parar de recibir un 15/30/45% menos de daño de un hechizo de daño directo." },
+          { id: "dk_vendetta", name: "Vendetta", row: 3, col: 3, max: 3, current: 0, desc: "Te sana hasta un 2/4/6% de tu salud máxima cuando matas a un objetivo que otorga experiencia u honor." },
+          { id: "dk_bloody_strikes", name: "Golpes Sangrientos", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta el daño infligido por Golpe sangriento un 5/10/15%, Golpe en el corazón un 15/30/45% y Hervor de sangre un 10/20/30%." },
+          { id: "dk_vet_third_war", name: "Veterano Tercera Guerra", row: 4, col: 2, max: 3, current: 0, desc: "Aumenta tu fuerza total un 2/4/6%, tu aguante total un 1/2/3% y tu pericia en 2/4/6." },
+          { id: "dk_mark_blood", name: "Marca de Sangre", row: 4, col: 3, max: 1, current: 0, desc: "Coloca una Marca de sangre sobre un enemigo. Siempre que el enemigo marcado inflija daño a un objetivo, ese objetivo se sanará un 4% de su salud máxima (dura 20 s o 20 golpes)." },
+          { id: "dk_bloody_veng", name: "Venganza Sangrienta", row: 5, col: 1, max: 3, current: 0, reqId: "dk_dark_conv", desc: "Otorga un 1/2/3% de bonus de daño físico durante 30 s tras lograr un golpe crítico con un ataque con arma, hechizo o facultad (se acumula hasta 3 veces)." },
+          { id: "dk_abom_might", name: "Poderío Abominación", row: 5, col: 2, max: 2, current: 0, desc: "Aumenta un 5/10% el poder de ataque de los miembros del grupo y banda en un radio de 100 m. También aumenta tu propia fuerza un 1/2%." },
+          { id: "dk_bloodworms", name: "Gusanos de Sangre", row: 6, col: 0, max: 3, current: 0, desc: "Tus golpes con arma tienen un 3/6/9% de probabilidad de hacer que el objetivo genere 2-4 gusanos de sangre que atacan a tus enemigos y te sanan." },
+          { id: "dk_hysteria", name: "Histeria", row: 6, col: 1, max: 1, current: 0, desc: "Induce a una unidad amistosa a un frenesí asesino durante 30 s, aumentando el daño físico infligido un 20%, pero provocando que pierda un 1% de su salud máxima cada segundo." },
+          { id: "dk_imp_blood_pres", name: "Presencia Sangre Mej.", row: 6, col: 2, max: 2, current: 0, desc: "Mientras estás en Presencia de Escarcha o Profana, conservas un 2/4% de sanación por daño infligido de Presencia de sangre, y la sanación recibida en Presencia de sangre aumenta un 5/10%." },
+          { id: "dk_imp_death_strike", name: "Golpe Letal Mej.", row: 7, col: 0, max: 2, current: 0, desc: "Aumenta el daño infligido por Golpe letal un 15/30%, su probabilidad de golpe crítico un 3/6% y la sanación otorgada por Golpe letal un 25/50%." },
+          { id: "dk_sudden_doom", name: "Fatalidad Súbita", row: 7, col: 1, max: 3, current: 0, desc: "Tus golpes con Golpe sangriento y Golpe en el corazón tienen un 5/10/15% de probabilidad de lanzar un Espiral de la muerte gratuito al objetivo." },
+          { id: "dk_vampiric_blood", name: "Sangre Vampírica", row: 7, col: 2, max: 1, current: 0, desc: "Otorga temporalmente al caballero de la Muerte un 15% de salud máxima y aumenta la cantidad de salud generada por hechizos y efectos un 35% durante 10 s." },
+          { id: "dk_will_necropolis", name: "Voluntad Necrópolis", row: 8, col: 0, max: 3, current: 0, desc: "El daño que te deje por debajo del 35% de salud o cualquier daño recibido mientras tienes menos del 35% de salud se reduce un 5/10/15%." },
+          { id: "dk_heart_strike", name: "Golpe en el Corazón", row: 8, col: 1, max: 1, current: 0, desc: "Golpea al instante al objetivo y a su aliado más cercano, infligiendo un 50% de daño con arma más daño base, aumentado un 10% por cada una de tus enfermedades en el objetivo." },
+          { id: "dk_might_mograine", name: "Poderío de Mograine", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus facultades Hervor de sangre, Golpe sangriento, Golpe letal y Golpe en el corazón un 15/30/45%." },
+          { id: "dk_blood_gorged", name: "Atracón de Sangre", row: 9, col: 1, max: 5, current: 0, desc: "Cuando estás por encima del 75% de salud, infliges un 2/4/6/8/10% más de daño. Además, tus ataques ignoran hasta un 2/4/6/8/10% de la armadura de tu oponente en todo momento." },
+          { id: "dk_dancing_rune", name: "Arma Runa Danzante", row: 10, col: 1, max: 1, current: 0, desc: "Invoca una segunda arma rúnica durante 12 s que lucha por sí sola, realizando los mismos ataques que el caballero de la Muerte pero infligiendo un 50% menos de daño." }
+        ]
+      },
+      {
+        name: "Escarcha",
+        points: 0,
+        talents: [
+          { id: "dk_imp_icy_touch", name: "Toque Helado Mej.", row: 0, col: 0, max: 3, current: 0, desc: "Tu Toque helado inflige un 5/10/15% de daño adicional y tu Fiebre de Escarcha reduce la velocidad de ataque cuerpo a cuerpo y a distancia un 2/4/6% adicional." },
+          { id: "dk_runic_power_m", name: "Maestría Poder Rúnico", row: 0, col: 1, max: 2, current: 0, desc: "Aumenta tu poder rúnico máximo en 15/30 p." },
+          { id: "dk_toughness_dk", name: "Consistencia", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta el valor de armadura de los objetos un 2/4/6/8/10% y reduce la duración de todos los efectos de reducción de movimiento un 6/12/18/24/30%." },
+          { id: "dk_icy_reach", name: "Alcance Helado", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta el alcance de tu Toque helado, Cadenas de hielo y Explosión aullante 5/10 m." },
+          { id: "dk_black_ice", name: "Hielo Negro", row: 1, col: 2, max: 5, current: 0, desc: "Aumenta tu daño de Escarcha y de las Sombras un 2/4/6/8/10%." },
+          { id: "dk_nerves_cold", name: "Nervios Acero Helado", row: 1, col: 3, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpear con armas cuerpo a cuerpo de una mano un 1/2/3% y aumenta el daño infligido por tu arma secundaria un 8/16/25%." },
+          { id: "dk_icy_talons", name: "Garras Heladas", row: 2, col: 0, max: 5, current: 0, reqId: "dk_imp_icy_touch", desc: "Absorbes el calor de las víctimas de tu Fiebre de Escarcha, de modo que cuando su velocidad de ataque cuerpo a cuerpo se reduce, la tuya aumenta un 4/8/12/16/20% durante los próximos 20 s." },
+          { id: "dk_lichborne", name: "Exánime Nato", row: 2, col: 1, max: 1, current: 0, desc: "Invocas energía profana para convertirte en no-muerto durante 10 s. Mientras eres no-muerto, eres inmune a Embelesamiento, Miedo y Sueño." },
+          { id: "dk_annihilation", name: "Aniquilación", row: 2, col: 2, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus facultades cuerpo a cuerpo un 1/2/3%. Además, hay un 33/66/100% de probabilidad de que tu Asolar inflija su daño sin consumir enfermedades." },
+          { id: "dk_killing_machine", name: "Máquina de Matar", row: 3, col: 1, max: 5, current: 0, desc: "Tus ataques cuerpo a cuerpo tienen probabilidad de hacer que tu siguiente Toque helado, Explosión aullante o Golpe de Escarcha sea un golpe crítico." },
+          { id: "dk_chill_grave", name: "Escalofrío Tumba", row: 3, col: 2, max: 2, current: 0, desc: "Tus Cadenas de hielo, Explosión aullante, Toque helado y Asolar generan 2.5/5 p. de poder rúnico extra." },
+          { id: "dk_endless_winter", name: "Invierno Interminable", row: 3, col: 3, max: 2, current: 0, desc: "Aumenta tu fuerza total un 2/4% y elimina el coste de poder rúnico de tu facultad Helada mental." },
+          { id: "dk_frigid_dread", name: "Aterrador Gélido", row: 4, col: 1, max: 3, current: 0, desc: "Reduce la probabilidad de que los ataques cuerpo a cuerpo te alcancen un 1/2/3%." },
+          { id: "dk_glacier_rot", name: "Putrefacción Glaciar", row: 4, col: 2, max: 3, current: 0, desc: "Los enemigos enfermos reciben un 7/13/20% más de daño de tu Toque helado, Explosión aullante y Golpe de Escarcha." },
+          { id: "dk_deathchill", name: "Escalofrío Muerte", row: 4, col: 3, max: 1, current: 0, desc: "Cuando se activa, hace que tu siguiente Toque helado, Explosión aullante, Golpe de Escarcha o Asolar aseste un golpe crítico si es capaz de ello." },
+          { id: "dk_imp_icy_talons", name: "Garras Heladas Mej.", row: 5, col: 0, max: 1, current: 0, reqId: "dk_icy_talons", desc: "Aumenta la celeridad cuerpo a cuerpo de todos los miembros del grupo y banda en un radio de 100 m un 20% y aumenta la tuya un 5% en todo momento." },
+          { id: "dk_merciless_comb", name: "Combate Despiadado", row: 5, col: 1, max: 2, current: 0, desc: "Tus facultades Toque helado, Explosión aullante, Asolar y Golpe de Escarcha infligen un 6/12% de daño adicional contra objetivos con menos del 35% de salud." },
+          { id: "dk_rime", name: "Helada Blanca", row: 5, col: 2, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tu Toque helado y Asolar un 5/10/15%, y lanzar Asolar tiene un 5/10/15% de probabilidad de reiniciar el CD de Explosión aullante y hacerla gratuita." },
+          { id: "dk_chilblains", name: "Sabañones", row: 6, col: 0, max: 3, current: 0, desc: "Las víctimas de tu Fiebre de Escarcha quedan congeladas, lo que reduce su velocidad de movimiento un 15/30/50% durante 10 s." },
+          { id: "dk_hungering_cold", name: "Frío Hambriento", row: 6, col: 1, max: 1, current: 0, desc: "Purga la tierra alrededor del caballero de la Muerte con un frío glacial, congelando en hielo a todos los enemigos en un radio de 10 m durante 10 s e infectándolos con Fiebre de Escarcha." },
+          { id: "dk_imp_frost_pres", name: "Presencia Escarcha Mej.", row: 6, col: 2, max: 2, current: 0, desc: "Mientras estás en Presencia de sangre o Profana, conservas un 4/8% de bonus de aguante de Presencia de Escarcha, y el daño recibido en Presencia de Escarcha se reduce un 1/2% adicional." },
+          { id: "dk_threat_thass", name: "Amenaza Thassarian", row: 7, col: 0, max: 3, current: 0, desc: "Cuando empuñas dos armas de una mano, tus facultades Golpe letal, Asolar, Golpe de peste, Golpe sangriento, Golpe de Escarcha y Golpe con runa tienen un 30/60/100% de probabilidad de golpear también con tu arma secundaria." },
+          { id: "dk_blood_north", name: "Sangre del Norte", row: 7, col: 1, max: 3, current: 0, desc: "Aumenta el daño de Golpe sangriento y Golpe de Escarcha un 3/6/10%. Además, siempre que golpeas con Golpe sangriento o Pestilencia, hay un 33/66/100% de probabilidad de que la runa de sangre se convierta en runa de muerte." },
+          { id: "dk_unbreak_armor", name: "Armadura Inquebrant.", row: 7, col: 2, max: 1, current: 0, desc: "Refuerza tu armadura con una gruesa capa de hielo, aumentando tu armadura un 25% y tu fuerza un 20% durante 20 s." },
+          { id: "dk_acclimation", name: "Aclimatación", row: 8, col: 0, max: 3, current: 0, desc: "Cuando recibes daño de un hechizo, tienes un 10/20/30% de probabilidad de aumentar tu resistencia a ese tipo de magia durante 18 s (se acumula hasta 3 veces)." },
+          { id: "dk_frost_strike", name: "Golpe de Escarcha", row: 8, col: 1, max: 1, current: 0, desc: "Enfría al instante tu arma con energía helada y golpea al enemigo infligiendo un 55% de daño con arma como daño de Escarcha más daño base." },
+          { id: "dk_guile_gorefiend", name: "Astucia Sanguino", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus facultades Golpe sangriento, Golpe de Escarcha, Explosión aullante y Asolar un 15/30/45%, y aumenta la duración de tu Entereza ligada al hielo 2/4/6 s." },
+          { id: "dk_tundra_stalker", name: "Acechador Tundra", row: 9, col: 1, max: 5, current: 0, desc: "Tus hechizos y facultades infligen un 3/6/9/12/15% más de daño a objetivos afectados por Fiebre de Escarcha, y aumenta tu pericia en 1/2/3/4/5." },
+          { id: "dk_howling_blast", name: "Explosión Aullante", row: 10, col: 1, max: 1, current: 0, desc: "Azota al objetivo con un viento gélido que inflige daño de Escarcha a todos los enemigos en un radio de 10 m." }
+        ]
+      },
+      {
+        name: "Profano",
+        points: 0,
+        talents: [
+          { id: "dk_vicious_strikes", name: "Golpes Sañosos", row: 0, col: 0, max: 2, current: 0, desc: "Aumenta la probabilidad de golpe crítico de Golpe de peste y Golpe de la Plaga un 3/6%, y aumenta su bonus de daño de golpe crítico un 15/30%." },
+          { id: "dk_virulence", name: "Virulencia", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpear con tus hechizos un 1/2/3% y reduce la probabilidad de que tus enfermedades sean curadas un 10/20/30%." },
+          { id: "dk_anticipation_dk", name: "Anticipación", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta tu probabilidad de esquivar un 1/2/3/4/5%." },
+          { id: "dk_epidemic", name: "Epidemia", row: 1, col: 0, max: 2, current: 0, desc: "Aumenta la duración de Peste de sangre y Fiebre de Escarcha 3/6 s." },
+          { id: "dk_morbidity", name: "Morbosidad", row: 1, col: 1, max: 3, current: 0, desc: "Aumenta el daño y la sanación de Espiral de la muerte un 5/10/15% y reduce el tiempo de reutilización de Muerte y descomposición 5/10/15 s." },
+          { id: "dk_unholy_command", name: "Orden Profana", row: 1, col: 2, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tu facultad Atracción letal 5/10 s." },
+          { id: "dk_ravenous_dead", name: "Muertos Voraces", row: 1, col: 3, max: 3, current: 0, desc: "Aumenta tu fuerza total un 1/2/3% y la contribución de fuerza y aguante a tu necrófago un 20/40/60%." },
+          { id: "dk_outbreak", name: "Brote", row: 2, col: 0, max: 3, current: 0, desc: "Aumenta el daño de Golpe de peste un 10/20/30% y el daño de Golpe de la Plaga un 7/13/20%." },
+          { id: "dk_necrosis", name: "Necrosis", row: 2, col: 1, max: 5, current: 0, desc: "Tus ataques automáticos infligen un 4/8/12/16/20% de daño adicional de las Sombras." },
+          { id: "dk_corpse_explosion", name: "Explosión Cadáver", row: 2, col: 2, max: 1, current: 0, desc: "Hace explotar un cadáver, infligiendo daño de las Sombras a todos los enemigos en un radio de 10 m. También puede detonar a tu necrófago." },
+          { id: "dk_on_pale_horse", name: "Sobre Caballo Pálido", row: 3, col: 1, max: 2, current: 0, desc: "Te vuelves tan difícil de detener como la muerte misma. La duración de todos los efectos de Aturdimiento y Miedo usados contra ti se reduce un 10/20%, y tu velocidad de montura aumenta un 10/20%." },
+          { id: "dk_blood_caked_bl", name: "Hoja Caked Sangre", row: 3, col: 2, max: 3, current: 0, desc: "Tus ataques automáticos tienen un 10/20/30% de probabilidad de causar un Golpe de hoja cubierta de sangre, infligiendo un 25% de daño con arma más un 12.5% por cada una de tus enfermedades en el objetivo." },
+          { id: "dk_night_dead", name: "Noche de los Muertos", row: 3, col: 3, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de Levantar muerto 45/90 s y el de Ejército de muertos 2/4 min. Además, tu mascota recibe un 45/90% menos de daño de ataques de área de efecto." },
+          { id: "dk_unholy_blight", name: "Añublo Profano", row: 4, col: 0, max: 1, current: 0, desc: "Hace que las víctimas de tu Espiral de la muerte queden rodeadas de un enjambre de insectos profanos que infligen un 10% del daño de Espiral de la muerte durante 10 s y evitan que sus enfermedades sean disipadas." },
+          { id: "dk_impurity", name: "Impureza", row: 4, col: 1, max: 5, current: 0, desc: "El beneficio de poder de ataque de tus hechizos aumenta un 4/8/12/16/20%." },
+          { id: "dk_dirge", name: "Endecha", row: 4, col: 2, max: 2, current: 0, desc: "Tus facultades Golpe letal, Golpe de peste y Golpe de la Plaga generan 2.5/5 p. de poder rúnico extra." },
+          { id: "dk_desecration", name: "Profanación", row: 5, col: 0, max: 2, current: 0, desc: "Tus golpes con Golpe de peste y Golpe de la Plaga tienen un 50/100% de probabilidad de causar Tierra profanada, ralentizando el movimiento de los enemigos un 25/50% durante 20 s." },
+          { id: "dk_magic_suppress", name: "Supresión Mágica", row: 5, col: 1, max: 3, current: 0, desc: "Recibes un 2/4/6% menos de daño de toda la magia. Además, tu Caparazón antimagia absorbe un 8/16/25% adicional de daño con hechizos." },
+          { id: "dk_reaping", name: "Siega", row: 5, col: 2, max: 3, current: 0, desc: "Siempre que golpeas con Golpe sangriento o Hervor de sangre, hay un 33/66/100% de probabilidad de que la runa de sangre se convierta en una runa de muerte al activarse." },
+          { id: "dk_master_ghouls", name: "Maestro de Necrófagos", row: 5, col: 3, max: 1, current: 0, reqId: "dk_night_dead", desc: "Reduce el tiempo de reutilización de Levantar muerto 60 s, y el necrófago invocado por Levantar muerto se considera una mascota bajo tu control permanente." },
+          { id: "dk_desolation", name: "Desolación", row: 6, col: 0, max: 5, current: 0, desc: "Tus golpes con Golpe sangriento hacen que inflijas un 1/2/3/4/5% de daño adicional con todos tus ataques durante 20 s." },
+          { id: "dk_anti_magic_zone", name: "Zona Antimagia", row: 6, col: 1, max: 1, current: 0, reqId: "dk_magic_suppress", desc: "Coloca una Zona antimagia grande e inmóvil que reduce el daño con hechizos recibido por los miembros del grupo o banda en su interior un 75% (dura 10 s o hasta absorber cierta cantidad)." },
+          { id: "dk_imp_unholy_pres", name: "Presencia Profana Mej.", row: 6, col: 2, max: 2, current: 0, desc: "Mientras estás en Presencia de sangre o Escarcha, conservas un 8/15% de bonus de velocidad de movimiento de Presencia profana, y tus runas terminan su CD un 5/10% más rápido en Presencia profana." },
+          { id: "dk_ghoul_frenzy", name: "Frenesí de Necrófago", row: 7, col: 0, max: 1, current: 0, desc: "Otorga a tu mascota un 25% de celeridad durante 30 s y la sana un 60% de su salud durante 6 s." },
+          { id: "dk_crypt_fever", name: "Fiebre de la Cripta", row: 7, col: 1, max: 3, current: 0, desc: "Tus enfermedades también infligen Fiebre de la cripta, que aumenta el daño de enfermedad recibido por el objetivo un 10/20/30%." },
+          { id: "dk_bone_shield", name: "Escudo Óseo", row: 7, col: 2, max: 1, current: 0, desc: "El caballero de la Muerte queda rodeado por 3 huesos giratorios. Mientras al menos 1 hueso permanezca, recibe un 20% menos de daño de todas las fuentes e inflige un 2% más de daño (dura 5 min)." },
+          { id: "dk_wandering_plague", name: "Peste Errante", row: 8, col: 0, max: 3, current: 0, desc: "Cuando tus enfermedades infligen daño a un enemigo, hay una probabilidad igual a tu probabilidad de golpe crítico cuerpo a cuerpo de que inflijan un 33/66/100% de daño extra a todos los enemigos en un radio de 8 m." },
+          { id: "dk_ebon_plaguebringer", name: "Pesteador de Ébano", row: 8, col: 1, max: 3, current: 0, reqId: "dk_crypt_fever", desc: "Tu Fiebre de la cripta se transforma en Peste de ébano, que aumenta el daño mágico recibido por el objetivo un 13% además de aumentar el daño de enfermedad. También aumenta tu crítico un 1/2/3%." },
+          { id: "dk_scourge_strike", name: "Golpe de la Plaga", row: 8, col: 2, max: 1, current: 0, desc: "Un golpe profano que inflige un 70% de daño con arma como daño físico más daño base, y además inflige un 12% adicional de ese daño como daño de las Sombras por cada enfermedad en el objetivo." },
+          { id: "dk_rage_rivendare", name: "Ira de Rivendare", row: 9, col: 1, max: 5, current: 0, desc: "Tus hechizos y facultades infligen un 2/4/6/8/10% más de daño a objetivos afectados por Peste de sangre, y aumenta tu pericia en 1/2/3/4/5." },
+          { id: "dk_summon_gargoyle", name: "Invocar Gárgola", row: 10, col: 1, max: 1, current: 0, desc: "Una gárgola vuela hacia el área y bombardea al objetivo con daño de Naturaleza modificado por el poder de ataque del caballero de la Muerte durante 30 s." }
+        ]
+      }
     ]
   },
-  shaman: {
+   shaman: {
     name: "Chamán",
     color: "#0070DE",
     trees: [
-      { name: "Elemental", points: 0, talents: [
-        { id: "s_conv", name: "Convección", row: 0, col: 1, max: 5, current: 0 },
-        { id: "s_conc", name: "Conmoción", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Mejora", points: 0, talents: [
-        { id: "s_know", name: "Conoc. Ancestral", row: 0, col: 1, max: 5, current: 0 },
-        { id: "s_thund", name: "Golpes Atronad.", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Restauración", points: 0, talents: [
-        { id: "s_hw", name: "Ola Sanación Mej.", row: 0, col: 1, max: 5, current: 0 },
-        { id: "s_tot", name: "Enfoque Totémico", row: 0, col: 2, max: 5, current: 0 }
-      ]}
+      {
+        name: "Elemental",
+        points: 0,
+        talents: [
+          { id: "s_convection", name: "Convección", row: 0, col: 1, max: 5, current: 0, desc: "Reduce el coste de maná de tus hechizos Choque, Descarga de relámpagos, Cadena de relámpagos, Ráfaga de lava y Tormenta de truenos un 2/4/6/8/10%." },
+          { id: "s_concussion", name: "Conmoción", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta el daño infligido por tus hechizos Descarga de relámpagos, Cadena de relámpagos, Tormenta de truenos, Ráfaga de lava y Choque un 1/2/3/4/5%." },
+          { id: "s_call_flame", name: "Llamada de Llamas", row: 1, col: 0, max: 3, current: 0, desc: "Aumenta el daño infligido por tus tótems de Fuego y Nova de Fuego un 5/10/15%, y aumenta el daño de tu Ráfaga de lava un 2/4/6%." },
+          { id: "s_elem_warding", name: "Resguardo Elemental", row: 1, col: 1, max: 3, current: 0, desc: "Reduce todo el daño recibido un 2/4/6%." },
+          { id: "s_elem_devast", name: "Devastación Elemental", row: 1, col: 2, max: 3, current: 0, desc: "Tus golpes críticos con hechizos ofensivos aumentarán tu probabilidad de golpe crítico con ataques cuerpo a cuerpo un 3/6/9% durante 10 s." },
+          { id: "s_reverberation", name: "Reverberación", row: 2, col: 0, max: 5, current: 0, desc: "Reduce el tiempo de reutilización de tus hechizos de Choque y Corte de viento 0.2/0.4/0.6/0.8/1 s." },
+          { id: "s_elem_focus", name: "Enfoque Elemental", row: 2, col: 1, max: 1, current: 0, desc: "Tras asestar un golpe crítico con un hechizo de daño de Fuego, Escarcha o Naturaleza, entras en estado Lanzamiento libre, reduciendo el coste de maná de tus próximos 2 hechizos de daño o sanación un 40%." },
+          { id: "s_elem_fury", name: "Furia Elemental", row: 2, col: 2, max: 5, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus tótems abrasador, de magma y de tus hechizos de Fuego, Escarcha y Naturaleza un 20/40/60/80/100%." },
+          { id: "s_imp_nova", name: "Nova de Fuego Mej.", row: 3, col: 0, max: 2, current: 0, desc: "Aumenta el daño infligido por tu Nova de Fuego un 10/20% y reduce su tiempo de reutilización 2/4 s." },
+          { id: "s_eye_storm", name: "Ojo de la Tormenta", row: 3, col: 3, max: 3, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas Descarga de relámpagos, Cadena de relámpagos, Ráfaga de lava y Maleficio un 23/46/70%." },
+          { id: "s_elem_reach", name: "Alcance Elemental", row: 4, col: 0, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos Descarga de relámpagos, Cadena de relámpagos, Ráfaga de lava y Choque de llamas 3/6 m y el radio de Tormenta de truenos un 10/20%." },
+          { id: "s_call_thunder", name: "Llamada del Trueno", row: 4, col: 1, max: 1, current: 0, reqId: "s_elem_focus", desc: "Aumenta la probabilidad de golpe crítico de tus hechizos Descarga de relámpagos, Cadena de relámpagos y Tormenta de truenos un 5% adicional." },
+          { id: "s_unrel_storm", name: "Tormenta Implacable", row: 4, col: 3, max: 3, current: 0, desc: "Regenera maná igual al 4/8/12% de tu intelecto cada 5 s, incluso mientras lanzas hechizos." },
+          { id: "s_elem_precision", name: "Precisión Elemental", row: 5, col: 0, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpear con hechizos de Fuego, Escarcha y Naturaleza un 1/2/3% y reduce la amenaza generada por estos hechizos un 10/20/30%." },
+          { id: "s_lightning_mast", name: "Maestría Relámpagos", row: 5, col: 2, max: 5, current: 0, reqId: "s_elem_fury", desc: "Reduce el tiempo de lanzamiento de tus hechizos Descarga de relámpagos, Cadena de relámpagos y Ráfaga de lava 0.1/0.2/0.3/0.4/0.5 s." },
+          { id: "s_elem_mastery", name: "Maestría Elemental", row: 6, col: 1, max: 1, current: 0, reqId: "s_call_thunder", desc: "Cuando se activa, tu siguiente hechizo de Descarga de relámpagos, Cadena de relámpagos o Ráfaga de lava se vuelve instantáneo y ganas un 15% de celeridad con hechizos durante 15 s." },
+          { id: "s_storm_earth_fire", name: "Tormenta, Tierra, Fuego", row: 6, col: 2, max: 3, current: 0, desc: "Reduce el CD de Cadena de relámpagos 0.75/1.5/2.5 s, tu Tótem Nexo terrestre enraíza enemigos 5 s al colocarse y aumenta el daño periódico de Choque de llamas un 20/40/60%." },
+          { id: "s_booming_echoes", name: "Ecos Retumbantes", row: 7, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tus hechizos Choque de llamas y Choque de Escarcha 1/2 s adicionales y aumenta su daño directo un 10/20%." },
+          { id: "s_elem_oath", name: "Juramento Elemental", row: 7, col: 1, max: 2, current: 0, reqId: "s_elem_mastery", desc: "Mientras Lanzamiento libre de Enfoque elemental está activo, infliges un 5/10% más de daño con hechizos y aumentas el crítico con hechizos de banda un 3/5%." },
+          { id: "s_lightning_over", name: "Sobrecarga Relámpagos", row: 7, col: 2, max: 3, current: 0, desc: "Otorga a tus hechizos Descarga de relámpagos y Cadena de relámpagos un 11/22/33% de probabilidad de lanzar un segundo hechizo similar sobre el mismo objetivo sin coste ni amenaza, infligiendo un 50% de daño." },
+          { id: "s_astral_shift", name: "Cambio Astral", row: 8, col: 0, max: 3, current: 0, desc: "Cuando estás aturdido, asustado o silenciado, cambias al Plano Astral, reduciendo todo el daño recibido un 10/20/30% durante la duración del efecto." },
+          { id: "s_totem_wrath", name: "Tótem de Cólera", row: 8, col: 1, max: 1, current: 0, desc: "Invoca un Tótem de cólera con 5 p. de salud a los pies del taumaturgo que aumenta el poder con hechizos de todos los miembros del grupo y banda en 280 p. y aumenta un 3% el crítico contra enemigos en un radio de 40 m." },
+          { id: "s_lava_flows", name: "Flujos de Lava", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tu hechizo Ráfaga de lava un 6/12/24% adicional, y cuando disipan tu Choque de llamas ganas un 10/20/30% de celeridad durante 6 s." },
+          { id: "s_shamanism", name: "Chamanismo", row: 9, col: 1, max: 5, current: 0, desc: "Tu hechizo Descarga de relámpagos gana un 4/8/12/16/20% adicional y tu Ráfaga de lava gana un 5/10/15/20/25% adicional de tus efectos de bonus de poder con hechizos." },
+          { id: "s_thunderstorm", name: "Tormenta de Truenos", row: 10, col: 1, max: 1, current: 0, desc: "Invocas un rayo que te energiza e inflige daño de Naturaleza a todos los enemigos cercanos en un radio de 10 m, restaurándote un 8% de maná y repeliendo a los enemigos 20 m." }
+        ]
+      },
+      {
+        name: "Mejora",
+        points: 0,
+        talents: [
+          { id: "s_enhancing_totems", name: "Tótems Mejorados", row: 0, col: 0, max: 3, current: 0, desc: "Aumenta el efecto de tus tótems Fuerza de la tierra y Viento furioso un 5/10/15%." },
+          { id: "s_earths_grasp", name: "Garra de la Tierra", row: 0, col: 1, max: 2, current: 0, desc: "Aumenta la salud de tu Tótem Garra de piedra un 25/50% y el radio de tu Tótem Nexo terrestre un 10/20%, y reduce el CD de ambos tótems 15/30 s." },
+          { id: "s_ancestral_know", name: "Conoc. Ancestral", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta tu intelecto total un 2/4/6/8/10%." },
+          { id: "s_guardian_totems", name: "Tótems Guardianes", row: 1, col: 0, max: 2, current: 0, desc: "Aumenta la cantidad de daño absorbido por tu Tótem Garra de piedra y el bonus de armadura de Piel de piedra un 10/20%, y reduce el CD de Tótem Derribador 1/2 s." },
+          { id: "s_thundering_str", name: "Golpes Atronad.", row: 1, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de lograr un golpe crítico con todos los hechizos y ataques un 1/2/3/4/5%." },
+          { id: "s_imp_ghost_wolf", name: "Lobo Fantasmal Mej.", row: 1, col: 2, max: 2, current: 0, desc: "Reduce el tiempo de lanzamiento de tu hechizo Lobo fantasmal 1/2 s." },
+          { id: "s_imp_shields", name: "Escudos Mej.", row: 1, col: 3, max: 3, current: 0, desc: "Aumenta el daño de las orbes de Escudo de relámpagos un 5/10/15%, el maná ganado por Escudo de agua un 5/10/15% y la sanación de Escudo de tierra un 5/10/15%." },
+          { id: "s_elem_weapons", name: "Armas Elementales", row: 2, col: 0, max: 3, current: 0, desc: "Aumenta el daño causado por tu arma Viento furioso un 13/27/40%, aumenta el poder con hechizos de Arma Lengua de fuego un 10/20/30% y la sanación de Arma Vida terrestre un 10/20/30%." },
+          { id: "s_shamanistic_foc", name: "Enfoque Chamanístico", row: 2, col: 2, max: 1, current: 0, desc: "Tras asestar un golpe crítico cuerpo a cuerpo, entras en estado enfocado, reduciendo el coste de maná de tu siguiente hechizo de Choque un 60%." },
+          { id: "s_anticipation_s", name: "Anticipación", row: 2, col: 3, max: 3, current: 0, desc: "Aumenta tu probabilidad de esquivar un 1/2/3% adicional y reduce la duración de todos los efectos de Desarmar usados contra ti un 16/25/50%." },
+          { id: "s_flurry_s", name: "Aluvión", row: 3, col: 1, max: 5, current: 0, reqId: "s_thundering_str", desc: "Aumenta tu velocidad de ataque cuerpo a cuerpo un 6/12/18/24/30% para tus próximos 3 golpes tras lograr un golpe crítico." },
+          { id: "s_toughness_s", name: "Consistencia", row: 3, col: 2, max: 5, current: 0, desc: "Aumenta tu valor de armadura de los objetos un 2/4/6/8/10% y reduce la duración de los efectos de reducción de movimiento sobre ti un 6/12/18/24/30%." },
+          { id: "s_imp_wf_totem", name: "Tótem Viento Fur. Mej.", row: 4, col: 0, max: 2, current: 0, desc: "Aumenta la celeridad cuerpo a cuerpo otorgada por tu Tótem Viento furioso un 2/4%." },
+          { id: "s_spirit_weapons", name: "Armas Espíritu", row: 4, col: 1, max: 1, current: 0, desc: "Otorga probabilidad de parar ataques cuerpo a cuerpo enemigos y reduce la amenaza generada por tus ataques cuerpo a cuerpo un 30%." },
+          { id: "s_mental_dexterity", name: "Destreza Mental", row: 4, col: 2, max: 3, current: 0, desc: "Aumenta tu poder de ataque en una cantidad igual al 33/66/100% de tu intelecto." },
+          { id: "s_unleashed_rage", name: "Ira Desatada", row: 5, col: 0, max: 3, current: 0, desc: "Aumenta tu pericia en 3/6/9 y aumenta el poder de ataque de todos los miembros del grupo y banda en un radio de 100 m un 4/7/10%." },
+          { id: "s_weapon_mastery", name: "Maestría Armas", row: 5, col: 2, max: 3, current: 0, desc: "Aumenta el daño que infliges con todas las armas un 4/7/10%." },
+          { id: "s_frozen_power", name: "Poder Congelado", row: 5, col: 3, max: 2, current: 0, desc: "Aumenta el daño de Descarga de relámpagos, Cadena de relámpagos, Latigazo de lava y Choque un 5/10% en objetivos afectados por tu Arma Estigma de Escarcha, y Choque de Escarcha inmoviliza objetivos a más de 15 m." },
+          { id: "s_dual_wield_spec", name: "Espec. 2 Armas", row: 6, col: 0, max: 3, current: 0, reqId: "s_dual_wield_s", desc: "Aumenta tu probabilidad de golpear mientras empuñas dos armas un 2/4/6% adicional." },
+          { id: "s_dual_wield_s", name: "Doble Empuñadura", row: 6, col: 1, max: 1, current: 0, reqId: "s_spirit_weapons", desc: "Permite equipar armas de una mano y de mano izquierda en la mano izquierda." },
+          { id: "s_stormstrike", name: "Golpe de Tormenta", row: 6, col: 2, max: 1, current: 0, desc: "Ataca al instante con ambas armas. Además, las siguientes 4 fuentes de daño de Naturaleza infligidas al objetivo aumentan un 20% durante 12 s." },
+          { id: "s_static_shock", name: "Choque Estático", row: 7, col: 0, max: 3, current: 0, desc: "Tienes un 2/4/6% de probabilidad de golpear a tu objetivo con una carga de Escudo de relámpagos al infligir daño con ataques y facultades cuerpo a cuerpo, y aumenta sus cargas en 2/4/6." },
+          { id: "s_lava_lash", name: "Latigazo de Lava", row: 7, col: 1, max: 1, current: 0, reqId: "s_dual_wield_s", desc: "Cargas tu arma secundaria con lava, infligiendo al instante un 100% de daño con arma secundaria como daño de Fuego (un 25% más si está encantada con Lengua de fuego)." },
+          { id: "s_imp_stormstrike", name: "Golpe Tormenta Mej.", row: 7, col: 2, max: 2, current: 0, reqId: "s_stormstrike", desc: "Cuando usas Golpe de tormenta, tienes un 50/100% de probabilidad de restaurar al instante un 20% de tu maná base." },
+          { id: "s_mental_quickness", name: "Presteza Mental", row: 8, col: 0, max: 3, current: 0, desc: "Reduce el coste de maná de tus hechizos instantáneos de chamán un 2/4/6% y aumenta tu poder con hechizos en una cantidad igual al 10/20/30% de tu poder de ataque." },
+          { id: "s_shamanistic_rage", name: "Ira del Chamán", row: 8, col: 1, max: 1, current: 0, desc: "Reduce todo el daño recibido un 30% y otorga a tus ataques cuerpo a cuerpo exitosos la probabilidad de regenerar maná igual al 15% de tu poder de ataque durante 15 s." },
+          { id: "s_earthen_power", name: "Poder Terráneo", row: 8, col: 2, max: 2, current: 0, desc: "Tu Tótem Nexo terrestre tiene un 50/100% de probabilidad de eliminar todos los efectos de reducción de movimiento de ti y tus aliados cercanos cada pulso, y tus Choques de tierra reducen la velocidad de ataque un 10/20% extra." },
+          { id: "s_maelstrom_weap", name: "Arma Vorágine", row: 9, col: 1, max: 5, current: 0, desc: "Cuando infliges daño con un arma cuerpo a cuerpo, tienes probabilidad de reducir el tiempo de lanzamiento de tu siguiente Descarga de relámpagos, Cadena de relámpagos, Ola de sanación inferior, Ola de sanación, Sanación en cadena o Maleficio un 20% (se acumula 5 veces)." },
+          { id: "s_feral_spirit", name: "Espíritu Feral", row: 10, col: 1, max: 1, current: 0, desc: "Invoca dos lobos espirituales bajo el mando del chamán durante 45 s." }
+        ]
+      },
+      {
+        name: "Restauración",
+        points: 0,
+        talents: [
+          { id: "s_imp_hw", name: "Ola Sanación Mej.", row: 0, col: 1, max: 5, current: 0, desc: "Reduce el tiempo de lanzamiento de tu hechizo Ola de sanación 0.1/0.2/0.3/0.4/0.5 s." },
+          { id: "s_totemic_focus", name: "Enfoque Totémico", row: 0, col: 2, max: 5, current: 0, desc: "Reduce el coste de maná de tus tótems un 5/10/15/20/25%." },
+          { id: "s_imp_reinc", name: "Reencarnación Mej.", row: 1, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tu hechizo Reencarnación 7/15 min y aumenta la salud y el maná con los que reencarnas un 10/20% adicional." },
+          { id: "s_healing_grace", name: "Gracia de Sanación", row: 1, col: 1, max: 3, current: 0, desc: "Reduce la amenaza generada por tus hechizos de sanación un 5/10/15% y reduce la probabilidad de que tus hechizos sean disipados un 10/20/30%." },
+          { id: "s_tidal_focus", name: "Enfoque Mareal", row: 1, col: 2, max: 5, current: 0, desc: "Reduce el coste de maná de tus hechizos de sanación un 1/2/3/4/5%." },
+          { id: "s_imp_water_sh", name: "Escudo Agua Mej.", row: 2, col: 0, max: 3, current: 0, desc: "Tienes un 33/66/100% de probabilidad de consumir al instante un orbe de Escudo de agua cuando asestas un golpe crítico con Ola de sanación o Mareas vivas, y un 20/40/60% con Ola de sanación inferior y un 10/20/30% con Sanación en cadena." },
+          { id: "s_healing_focus_s", name: "Enfoque Sanación", row: 2, col: 1, max: 3, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas cualquier hechizo de sanación de chamán un 23/46/70%." },
+          { id: "s_tidal_force", name: "Fuerza Mareal", row: 2, col: 2, max: 1, current: 0, desc: "Aumenta la probabilidad de efecto crítico de tus hechizos Ola de sanación, Ola de sanación inferior y Sanación en cadena un 60%. Cada sanación crítica reduce la probabilidad un 20%. Dura 20 s." },
+          { id: "s_ancestral_heal", name: "Sanación Ancestral", row: 2, col: 3, max: 3, current: 0, desc: "Reduce el daño físico recibido por tu objetivo un 3/7/10% durante 15 s tras recibir un efecto crítico de uno de tus hechizos de sanación." },
+          { id: "s_restor_totems", name: "Tótems Restauración", row: 3, col: 1, max: 3, current: 0, desc: "Aumenta el efecto de tu Tótem Fuente de maná y Tótem Corriente de sanación un 15/30/45%." },
+          { id: "s_tidal_mastery", name: "Maestría Mareal", row: 3, col: 2, max: 5, current: 0, desc: "Aumenta la probabilidad de efecto crítico de tus hechizos de sanación y de relámpagos un 1/2/3/4/5%." },
+          { id: "s_healing_way", name: "Camino de Sanación", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta la cantidad sanada por tu hechizo Ola de sanación un 8/16/25%." },
+          { id: "s_natures_swift", name: "Presteza Naturaleza", row: 4, col: 2, max: 1, current: 0, desc: "Cuando se activa, tu siguiente hechizo de Naturaleza con un tiempo de lanzamiento base inferior a 10 s se convierte en un hechizo instantáneo." },
+          { id: "s_focused_mind_s", name: "Mente Enfocada", row: 4, col: 3, max: 3, current: 0, desc: "Reduce la duración de cualquier efecto de Silencio o Interrupción usado contra el chamán un 10/20/30%." },
+          { id: "s_purification", name: "Purificación", row: 5, col: 2, max: 5, current: 0, desc: "Aumenta la efectividad de tus hechizos de sanación un 2/4/6/8/10%." },
+          { id: "s_natures_guard", name: "Guardián Naturaleza", row: 6, col: 0, max: 5, current: 0, desc: "Siempre que un ataque dañino te deje por debajo del 30% de salud, tu nivel de amenaza con ese objetivo se reduce y te sanas un 3/6/9/12/15% de tu salud total (30 s CD)." },
+          { id: "s_mana_tide", name: "Tótem Marea Maná", row: 6, col: 1, max: 1, current: 0, reqId: "s_restor_totems", desc: "Invoca un Tótem Marea de maná con un 10% de la salud del taumaturgo durante 12 s que restaura un 6% del maná total cada 3 s a los miembros del grupo en un radio de 30 m." },
+          { id: "s_cleanse_spirit", name: "Limpiar Espíritu", row: 6, col: 2, max: 1, current: 0, reqId: "s_purification", desc: "Limpia el espíritu de un objetivo amistoso, eliminando 1 efecto de veneno, 1 efecto de enfermedad y 1 efecto de maldición." },
+          { id: "s_blessing_etern", name: "Bendición Eternos", row: 7, col: 0, max: 2, current: 0, desc: "Aumenta la probabilidad de efecto crítico de tus hechizos un 2/4% y aumenta la probabilidad de aplicar el efecto de sanación en el tiempo de Arma Vida terrestre en objetivos con menos del 35% de salud un 40/80%." },
+          { id: "s_imp_chain_heal", name: "Sanación Cadena Mej.", row: 7, col: 1, max: 2, current: 0, desc: "Aumenta la cantidad sanada por tu hechizo Sanación en cadena un 10/20%." },
+          { id: "s_natures_bless", name: "Bendición Naturaleza", row: 7, col: 2, max: 3, current: 0, desc: "Aumenta tu sanación en una cantidad igual al 5/10/15% de tu intelecto." },
+          { id: "s_ancestral_awak", name: "Despertar Ancestral", row: 8, col: 0, max: 3, current: 0, desc: "Cuando sanas críticamente con Ola de sanación, Ola de sanación inferior o Mareas vivas, invocas un espíritu ancestral que sana al objetivo amistoso con menos porcentaje de salud en un radio de 40 m por el 10/20/30% de la cantidad sanada." },
+          { id: "s_earth_shield", name: "Escudo de Tierra", row: 8, col: 1, max: 1, current: 0, desc: "Protege al objetivo con un escudo térreo, haciendo que los ataques cuerpo a cuerpo tengan un 30% menos de retraso al lanzar hechizos y sanando al objetivo protegido cuando recibe daño (6 cargas, dura 10 min)." },
+          { id: "s_imp_earth_sh", name: "Escudo Tierra Mej.", row: 8, col: 2, max: 2, current: 0, reqId: "s_earth_shield", desc: "Aumenta las cargas de tu Escudo de tierra en 1/2 y aumenta la sanación realizada por Escudo de tierra un 5/10%." },
+          { id: "s_tidal_waves", name: "Maremotos", row: 9, col: 1, max: 5, current: 0, desc: "Cuando lanzas Sanación en cadena o Mareas vivas, ganas 2 cargas de Maremotos, que reducen el tiempo de lanzamiento de Ola de sanación un 30% o aumentan el crítico de Ola de sanación inferior un 25%. Además, tus hechizos de sanación ganan un 4/8/12/16/20% más de bonus de poder con hechizos." },
+          { id: "s_riptide", name: "Mareas Vivas", row: 10, col: 1, max: 1, current: 0, desc: "Sana a un objetivo amistoso al instante y luego le sana otra cantidad durante 15 s. Tu siguiente Sanación en cadena sobre ese objetivo consumirá el efecto periódico para aumentar su sanación un 25%." }
+        ]
+      }
     ]
   },
-  mage: {
+   mage: {
     name: "Mago",
     color: "#69CCF0",
     trees: [
-      { name: "Arcano", points: 0, talents: [
-        { id: "m_sub", name: "Sutileza Arcana", row: 0, col: 0, max: 2, current: 0 },
-        { id: "m_focus", name: "Enfoque Arcano", row: 0, col: 1, max: 3, current: 0 },
-        { id: "m_stab", name: "Estabilidad Arcana", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Fuego", points: 0, talents: [
-        { id: "m_fb", name: "Bola Fuego Mej.", row: 0, col: 0, max: 5, current: 0 },
-        { id: "m_inc", name: "Incineración", row: 0, col: 1, max: 3, current: 0 }
-      ]},
-      { name: "Escarcha", points: 0, talents: [
-        { id: "m_bite", name: "Mordedura Escarcha", row: 0, col: 0, max: 3, current: 0 },
-        { id: "m_frb", name: "Descarga Esc. Mej.", row: 0, col: 1, max: 5, current: 0 }
-      ]}
+      {
+        name: "Arcano",
+        points: 0,
+        talents: [
+          { id: "m_arc_subtlety", name: "Sutileza Arcana", row: 0, col: 0, max: 2, current: 0, desc: "Reduce la probabilidad de que tus hechizos sean disipados un 15/30% y reduce la amenaza generada por tus hechizos Arcanos un 20/40%." },
+          { id: "m_arc_focus", name: "Enfoque Arcano", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpear y reduce el coste de maná de tus hechizos Arcanos un 1/2/3%." },
+          { id: "m_arc_stability", name: "Estabilidad Arcana", row: 0, col: 2, max: 5, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas Misiles Arcanos y Explosión Arcana un 20/40/60/80/100%." },
+          { id: "m_arc_fortitude", name: "Entereza Arcana", row: 1, col: 0, max: 3, current: 0, desc: "Aumenta tu armadura en una cantidad igual al 50/100/150% de tu intelecto." },
+          { id: "m_magic_absorp", name: "Absorción Mágica", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta todas tus resistencias 0.5/1 p. por nivel y provoca que cada vez que resistes completamente un hechizo restaures un 1/2% de tu maná total." },
+          { id: "m_arc_conc", name: "Concentración Arcana", row: 1, col: 2, max: 5, current: 0, desc: "Te otorga un 2/4/6/8/10% de probabilidad de entrar en estado Lanzamiento libre tras infligir daño con cualquier hechizo, reduciendo el coste de maná de tu siguiente hechizo de daño un 100%." },
+          { id: "m_magic_attun", name: "Armonización Mágica", row: 2, col: 0, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos Arcanos 3/6 m y aumenta el efecto de tus hechizos Amplificar magia y Atenuar magia un 25/50%." },
+          { id: "m_spell_impact", name: "Impacto de Hechizo", row: 2, col: 1, max: 3, current: 0, desc: "Aumenta el daño de tus hechizos Deflagración Arcana, Explosión Arcana, Tromba Arcana, Ola explosiva, Cono de frío, Bola de Fuego, Lanza de hielo y Chispazo un 2/4/6%." },
+          { id: "m_student_mind", name: "Estudiante Mente", row: 2, col: 2, max: 3, current: 0, desc: "Aumenta tu espíritu total un 4/7/10%." },
+          { id: "m_focus_magic", name: "Enfocar Magia", row: 2, col: 3, max: 1, current: 0, desc: "Aumenta la probabilidad de golpe crítico con hechizos del objetivo un 3%. Cuando el objetivo asesta un golpe crítico, tu probabilidad de crítico aumenta un 3% durante 10 s." },
+          { id: "m_arc_shielding", name: "Escudo Arcano", row: 3, col: 0, max: 2, current: 0, desc: "Disminuye el maná perdido por cada punto de daño recibido cuando Escudo de maná está activo un 17/33% y aumenta las resistencias de Armadura de mago un 25/50%." },
+          { id: "m_imp_cs", name: "Contrahechizo Mej.", row: 3, col: 1, max: 2, current: 0, desc: "Tu Contrahechizo también silencia al objetivo durante 2/4 s." },
+          { id: "m_arc_meditation", name: "Meditación Arcana", row: 3, col: 2, max: 3, current: 0, desc: "Permite que un 17/33/50% de tu regeneración de maná continúe mientras lanzas hechizos." },
+          { id: "m_torment_weak", name: "Tormento de los Débiles", row: 3, col: 3, max: 3, current: 0, desc: "Tus hechizos Descarga de Escarcha, Bola de Fuego, Piroexplosión, Pirofrío, Tromba Arcana, Deflagración Arcana y Misiles Arcanos infligen un 4/8/12% más de daño a objetivos ralentizados." },
+          { id: "m_imp_blink", name: "Traslación Mej.", row: 4, col: 0, max: 2, current: 0, desc: "Reduce el coste de maná de Traslación un 25/50% y tras lanzar Traslación reduce la probabilidad de que te alcancen todos los ataques y hechizos un 15/30% durante 4 s." },
+          { id: "m_presence_mind", name: "Presencia Mental", row: 4, col: 1, max: 1, current: 0, desc: "Cuando se activa, tu siguiente hechizo de mago con un tiempo de lanzamiento inferior a 10 s se convierte en un hechizo instantáneo." },
+          { id: "m_arc_mind", name: "Mente Arcana", row: 4, col: 3, max: 5, current: 0, desc: "Aumenta tu intelecto total un 3/6/9/12/15%." },
+          { id: "m_prismatic_cloak", name: "Capa Prismática", row: 5, col: 0, max: 3, current: 0, desc: "Reduce todo el daño recibido un 2/4/6% y reduce el tiempo de atenuación de tu hechizo Invisibilidad 1/2/3 s." },
+          { id: "m_arc_instability", name: "Inestabilidad Arcana", row: 5, col: 1, max: 3, current: 0, reqId: "m_presence_mind", desc: "Aumenta el daño de tus hechizos y su probabilidad de golpe crítico un 1/2/3%." },
+          { id: "m_arc_potency", name: "Potencia Arcana", row: 5, col: 2, max: 2, current: 0, reqId: "m_presence_mind", desc: "Aumenta la probabilidad de golpe crítico de tus hechizos un 15/30% mientras estás bajo los efectos de Lanzamiento libre o Presencia mental." },
+          { id: "m_arc_empower", name: "Empoderamiento Arcano", row: 6, col: 0, max: 3, current: 0, desc: "Aumenta el daño de tus Misiles Arcanos un 15/30/45% y el de Deflagración Arcana un 3/6/9% de tu poder con hechizos, y aumenta el daño de todos los miembros del grupo y banda en 100 m un 1/2/3%." },
+          { id: "m_arcane_power", name: "Poder Arcano", row: 6, col: 1, max: 1, current: 0, reqId: "m_arc_instability", desc: "Cuando se activa, tus hechizos infligen un 20% más de daño mientras cuestan un 20% más de maná. Dura 15 s." },
+          { id: "m_incanters_abs", name: "Absorción Encantador", row: 6, col: 2, max: 3, current: 0, desc: "Cuando absorbes daño con Resguardo contra el Fuego, Resguardo contra la Escarcha, Barrera de hielo o Escudo de maná, ganas poder con hechizos igual al 5/10/15% del daño absorbido durante 10 s." },
+          { id: "m_arc_flows", name: "Flujos Arcanos", row: 7, col: 1, max: 2, current: 0, reqId: "m_arcane_power", desc: "Reduce el tiempo de reutilización de tus facultades Presencia mental, Poder Arcano e Invisibilidad un 15/30% y reduce el tiempo de reutilización de tu Evocación 1/2 min." },
+          { id: "m_mind_mastery", name: "Maestría Mental", row: 7, col: 2, max: 5, current: 0, desc: "Aumenta tu poder con hechizos en una cantidad igual al 3/6/9/12/15% de tu intelecto total." },
+          { id: "m_slow", name: "Ralentizar", row: 8, col: 1, max: 1, current: 0, desc: "Reduce la velocidad de movimiento del objetivo un 60%, aumenta el tiempo entre ataques a distancia un 60% y aumenta el tiempo de lanzamiento un 30%. Dura 15 s." },
+          { id: "m_missile_barr", name: "Tromba de Misiles", row: 8, col: 2, max: 5, current: 0, desc: "Otorga a tus hechizos Deflagración Arcana un 8/16/24/32/40% y a Bola de Fuego, Descarga de Escarcha y Pirofrío un 4/8/12/16/20% de probabilidad de reducir a la mitad el tiempo canalizado de tus próximos Misiles Arcanos y hacerlos gratuitos." },
+          { id: "m_netherwind_pres", name: "Presencia Viento Abisal", row: 9, col: 1, max: 3, current: 0, desc: "Aumenta tu celeridad con hechizos un 2/4/6%." },
+          { id: "m_spell_power", name: "Poder con Hechizos", row: 9, col: 2, max: 2, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de todos los hechizos un 25/50%." },
+          { id: "m_arcane_barrage", name: "Tromba Arcana", row: 10, col: 1, max: 1, current: 0, desc: "Lanza varios proyectiles al objetivo enemigo, infligiendo daño Arcano instantáneo (3 s CD)." }
+        ]
+      },
+      {
+        name: "Fuego",
+        points: 0,
+        talents: [
+          { id: "m_imp_fire_blast", name: "Explosión Fuego Mej.", row: 0, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tu hechizo Explosión de Fuego 1/2 s." },
+          { id: "m_incineration", name: "Incineración", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus hechizos Explosión de Fuego, Agostar, Deflagración Arcana y Cono de frío un 2/4/6%." },
+          { id: "m_imp_fireball", name: "Bola de Fuego Mej.", row: 0, col: 2, max: 5, current: 0, desc: "Reduce el tiempo de lanzamiento de tu hechizo Bola de Fuego 0.1/0.2/0.3/0.4/0.5 s." },
+          { id: "m_ignite", name: "Ignición", row: 1, col: 0, max: 5, current: 0, desc: "Tus golpes críticos con hechizos de daño de Fuego hacen que el objetivo arda por un 8/16/24/32/40% adicional del daño infligido por tu hechizo durante 4 s." },
+          { id: "m_burning_det", name: "Determinación Ardiente", row: 1, col: 1, max: 2, current: 0, desc: "Cuando te interrumpen o silencian, tienes un 50/100% de probabilidad de volverte inmune a ambos durante 20 s." },
+          { id: "m_world_flames", name: "Mundo en Llamas", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus hechizos Fogonazo, Piroexplosión, Ola explosiva, Aliento de dragón, Bomba viva, Ventisca y Explosión Arcana un 2/4/6%." },
+          { id: "m_flame_throwing", name: "Lanzallamas", row: 2, col: 0, max: 2, current: 0, desc: "Aumenta el alcance de todos tus hechizos de Fuego 3/6 m." },
+          { id: "m_impact", name: "Impacto", row: 2, col: 1, max: 3, current: 0, desc: "Otorga a tus hechizos dañinos un 4/7/10% de probabilidad de hacer que tu siguiente Explosión de Fuego aturda al objetivo durante 2 s." },
+          { id: "m_pyroblast", name: "Piroexplosión", row: 2, col: 2, max: 1, current: 0, desc: "Lanza una inmensa roca ígnea que causa gran daño de Fuego y daño de Fuego adicional durante 12 s." },
+          { id: "m_burning_soul", name: "Alma Ardiente", row: 2, col: 3, max: 2, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas hechizos de Fuego un 35/70% y reduce la amenaza generada por tus hechizos de Fuego un 10/20%." },
+          { id: "m_imp_scorch", name: "Agostar Mej.", row: 3, col: 0, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus hechizos Agostar, Bola de Fuego y Pirofrío un 1/2/3%, y tus hechizos de Agostar tienen un 33/66/100% de probabilidad de aumentar un 5% el crítico con hechizos contra el objetivo durante 30 s." },
+          { id: "m_molten_shields", name: "Escudos de Arrabio", row: 3, col: 1, max: 2, current: 0, desc: "Hace que tu Resguardo contra el Fuego tenga un 15/30% de probabilidad de reflejar los hechizos de Fuego mientras está activo. Además, tu Armadura de arrabio tiene un 50/100% de probabilidad de afectar a los ataques a distancia y con hechizos." },
+          { id: "m_master_elements", name: "Maestro Elementos", row: 3, col: 3, max: 3, current: 0, desc: "Tus golpes críticos con hechizos de Fuego y Escarcha te reembolsarán un 10/20/30% de su coste de maná base." },
+          { id: "m_playing_fire", name: "Jugando con Fuego", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta todo el daño con hechizos infligido un 1/2/3% y todo el daño con hechizos recibido un 1/2/3%." },
+          { id: "m_critical_mass", name: "Masa Crítica", row: 4, col: 1, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus hechizos de Fuego un 2/4/6%." },
+          { id: "m_blast_wave", name: "Ola Explosiva", row: 4, col: 2, max: 1, current: 0, reqId: "m_pyroblast", desc: "Una ola de llamas irradia desde el taumaturgo, infligiendo daño de Fuego a todos los enemigos cercanos, repeliéndolos y atontándolos durante 3 s." },
+          { id: "m_blazing_speed", name: "Velocidad Llameante", row: 5, col: 0, max: 2, current: 0, desc: "Te otorga un 5/10% de probabilidad tras recibir un ataque cuerpo a cuerpo o a distancia de aumentar tu velocidad de movimiento un 50% y eliminar efectos de reducción de movimiento durante 8 s." },
+          { id: "m_fire_power", name: "Poder de Fuego", row: 5, col: 2, max: 5, current: 0, desc: "Aumenta el daño infligido por tus hechizos de Fuego un 2/4/6/8/10%." },
+          { id: "m_pyromaniac", name: "Pirómano", row: 6, col: 0, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico y reduce el coste de maná de todos tus hechizos de Fuego un 1/2/3%." },
+          { id: "m_combustion", name: "Combustión", row: 6, col: 1, max: 1, current: 0, reqId: "m_critical_mass", desc: "Cuando se activa, este hechizo aumenta tu probabilidad de golpe crítico con hechizos de daño de Fuego un 10% cada vez que lanzas un hechizo de Fuego no crítico. Dura hasta lograr 3 golpes críticos." },
+          { id: "m_molten_fury", name: "Furia de Arrabio", row: 6, col: 2, max: 2, current: 0, desc: "Aumenta el daño de todos los hechizos contra objetivos con menos del 35% de salud un 6/12%." },
+          { id: "m_fiery_payback", name: "Revancha Ígnea", row: 7, col: 0, max: 2, current: 0, desc: "Cuando tienes menos del 35% de salud, todo el daño recibido se reduce un 10/20% y el tiempo de lanzamiento de tu Piroexplosión se reduce 1.75/3.5 s (pero tiene 6 s de CD)." },
+          { id: "m_emp_fire", name: "Fuego Potenciado", row: 7, col: 2, max: 3, current: 0, desc: "Aumenta el daño de tus hechizos Bola de Fuego, Pirofrío y Piroexplosión en una cantidad igual al 5/10/15% de tu poder con hechizos, y cada vez que tu Ignición inflige daño tienes un 33/67/100% de probabilidad de recuperar un 2% de tu maná base." },
+          { id: "m_firestarter", name: "Pirómano Iniciador", row: 8, col: 0, max: 2, current: 0, desc: "Tus hechizos Ola explosiva y Aliento de dragón dañinos tienen un 50/100% de probabilidad de hacer que tu siguiente Fogonazo sea instantáneo y sin coste de maná durante 10 s." },
+          { id: "m_dragons_breath", name: "Aliento de Dragón", row: 8, col: 1, max: 1, current: 0, reqId: "m_combustion", desc: "Los objetivos en un cono frente al taumaturgo reciben daño de Fuego y quedan desorientados durante 5 s. Cualquier ataque directo dañino despertará a los objetivos." },
+          { id: "m_hot_streak", name: "Buena Racha", row: 8, col: 2, max: 3, current: 0, desc: "Siempre que asestas 2 golpes críticos seguidos con hechizos de Bola de Fuego, Pirofrío, Agostar, Explosión de Fuego o Bomba viva, tienes un 33/66/100% de probabilidad de que tu siguiente Piroexplosión sea instantánea." },
+          { id: "m_burnout", name: "Consunción", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus hechizos de Fuego un 10/20/30/40/50%, pero tus golpes críticos con hechizos cuestan un 1/2/3/4/5% adicional del coste base de maná del hechizo." },
+          { id: "m_living_bomb", name: "Bomba Viva", row: 10, col: 1, max: 1, current: 0, desc: "El objetivo se convierte en una Bomba viva, recibiendo daño de Fuego durante 12 s. Al terminar o cuando el efecto se disipa, el objetivo explota infligiendo daño de Fuego a todos los enemigos en un radio de 10 m." }
+        ]
+      },
+      {
+        name: "Escarcha",
+        points: 0,
+        talents: [
+          { id: "m_frostbite", name: "Mordedura Escarcha", row: 0, col: 0, max: 3, current: 0, desc: "Otorga a tus efectos de congelación un 5/10/15% de probabilidad de congelar al objetivo durante 5 s." },
+          { id: "m_imp_frostbolt", name: "Descarga Esc. Mej.", row: 0, col: 1, max: 5, current: 0, desc: "Reduce el tiempo de lanzamiento de tu hechizo Descarga de Escarcha 0.1/0.2/0.3/0.4/0.5 s." },
+          { id: "m_ice_floes", name: "Témpanos de Hielo", row: 0, col: 2, max: 3, current: 0, desc: "Reduce el tiempo de reutilización de tus hechizos Cono de frío, Ola de frío, Bloque de hielo y Venas heladas un 7/14/20%." },
+          { id: "m_ice_shards", name: "Fragmentos de Hielo", row: 1, col: 0, max: 3, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus hechizos de Escarcha un 33/66/100%." },
+          { id: "m_frost_warding", name: "Resguardo Escarcha", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta la armadura y resistencias otorgadas por tus hechizos Armadura de Escarcha y Armadura de hielo un 25/50%, y otorga a tus resguardos un 15/30% de probabilidad de anular el daño y restaurar maná igual al daño absorbido." },
+          { id: "m_precision_m", name: "Precisión", row: 1, col: 2, max: 3, current: 0, desc: "Reduce el coste de maná y aumenta la probabilidad de golpear con tus hechizos un 1/2/3%." },
+          { id: "m_permafrost", name: "Escarcha Permanente", row: 1, col: 3, max: 3, current: 0, desc: "Aumenta la duración de tus efectos de congelación 1/2/3 s, reduce la velocidad del objetivo un 4/7/10% adicional y reduce la sanación recibida por el objetivo un 7/13/20%." },
+          { id: "m_piercing_ice", name: "Hielo Perforante", row: 2, col: 0, max: 3, current: 0, desc: "Aumenta el daño infligido por tus hechizos de Escarcha un 2/4/6%." },
+          { id: "m_icy_veins", name: "Venas Heladas", row: 2, col: 1, max: 1, current: 0, desc: "Acelera tus lanzamientos de hechizos, aumentando la velocidad de lanzamiento un 20% y reduciendo el retraso por daño un 100%. Dura 20 s." },
+          { id: "m_imp_blizzard", name: "Ventisca Mej.", row: 2, col: 2, max: 3, current: 0, desc: "Añade un efecto de congelación a tu hechizo Ventisca que ralentiza la velocidad de movimiento del objetivo un 25/40/50% durante 1.5 s." },
+          { id: "m_arctic_reach", name: "Alcance Ártico", row: 3, col: 0, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos Descarga de Escarcha, Lanza de hielo, Descarga de Pirofrío y Ventisca y el radio de Nova de Escarcha y Cono de frío un 10/20%." },
+          { id: "m_frost_channeling", name: "Canalización Escarcha", row: 3, col: 1, max: 3, current: 0, desc: "Reduce el coste de maná de todos los hechizos un 4/7/10% y reduce la amenaza generada por tus hechizos de Escarcha un 4/7/10%." },
+          { id: "m_shatter", name: "Trizar", row: 3, col: 2, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de todos tus hechizos contra objetivos congelados un 17/34/50%." },
+          { id: "m_cold_snap", name: "Mordedura de Frío", row: 4, col: 1, max: 1, current: 0, desc: "Cuando se activa, este hechizo termina inmediatamente el tiempo de reutilización de todos tus hechizos de Escarcha." },
+          { id: "m_imp_coc", name: "Cono de Frío Mej.", row: 4, col: 2, max: 3, current: 0, desc: "Aumenta el daño infligido por tu hechizo Cono de frío un 15/25/35%." },
+          { id: "m_frozen_core", name: "Núcleo Congelado", row: 4, col: 3, max: 3, current: 0, desc: "Reduce todo el daño recibido un 2/4/6%." },
+          { id: "m_cold_as_ice", name: "Frío como el Hielo", row: 5, col: 0, max: 2, current: 0, reqId: "m_cold_snap", desc: "Reduce el tiempo de reutilización de tus facultades Mordedura de frío, Barrera de hielo, Invocar elemental de agua y Congelación profunda un 10/20%." },
+          { id: "m_winters_chill", name: "Escalofrío Invernal", row: 5, col: 2, max: 3, current: 0, desc: "Otorga a tus hechizos de daño de Escarcha un 33/66/100% de probabilidad de aplicar el efecto Escalofrío invernal, que aumenta la probabilidad de que los hechizos asesten un golpe crítico contra el objetivo un 1% durante 15 s (se acumula 5 veces)." },
+          { id: "m_shattered_barr", name: "Barrera Destrozada", row: 6, col: 0, max: 2, current: 0, reqId: "m_ice_barrier", desc: "Otorga a tu Barrera de hielo un 50/100% de probabilidad de congelar a todos los enemigos en un radio de 10 m durante 8 s cuando es destruida." },
+          { id: "m_ice_barrier", name: "Barrera de Hielo", row: 6, col: 1, max: 1, current: 0, reqId: "m_cold_snap", desc: "Te protege al instante con un escudo mágico que absorbe daño durante 1 min. Mientras el escudo aguanta, los hechizos no se interrumpen al recibir daño." },
+          { id: "m_arctic_winds", name: "Vientos Árticos", row: 6, col: 2, max: 5, current: 0, desc: "Aumenta todo el daño de Escarcha que infliges un 1/2/3/4/5% y reduce la probabilidad de que los ataques cuerpo a cuerpo y a distancia te alcancen un 1/2/3/4/5%." },
+          { id: "m_emp_frostbolt", name: "Descarga Esc. Potenc.", row: 7, col: 1, max: 2, current: 0, desc: "Aumenta el daño de tu Descarga de Escarcha en una cantidad igual al 5/10% de tu poder con hechizos y reduce su tiempo de lanzamiento 0.1/0.2 s." },
+          { id: "m_fingers_frost", name: "Dedos de Escarcha", row: 7, col: 2, max: 2, current: 0, desc: "Otorga a tus efectos de congelación un 7/15% de probabilidad de otorgarte el efecto Dedos de Escarcha, lo que hace que tus próximos 2 hechizos traten al objetivo como si estuviera congelado (dura 15 s)." },
+          { id: "m_brain_freeze", name: "Congelación Cerebral", row: 8, col: 0, max: 3, current: 0, desc: "Tus hechizos de daño de Escarcha con efectos de congelación tienen un 5/10/15% de probabilidad de hacer que tu siguiente hechizo Bola de Fuego o Descarga de Pirofrío sea instantáneo y sin coste de maná." },
+          { id: "m_summon_water_el", name: "Invocar Elemental Agua", row: 8, col: 1, max: 1, current: 0, desc: "Invoca un Elemental de agua para que luche por el taumaturgo durante 45 s." },
+          { id: "m_enduring_winter", name: "Invierno Duradero", row: 8, col: 2, max: 3, current: 0, reqId: "m_summon_water_el", desc: "Aumenta la duración de tu Invocar elemental de agua 5/10/15 s y tu Descarga de Escarcha tiene un 33/66/100% de probabilidad de otorgar el efecto Reabastecimiento a hasta 10 miembros de banda." },
+          { id: "m_chilled_bone", name: "Helado hasta los Huesos", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta el daño infligido por tus hechizos Descarga de Escarcha, Descarga de Pirofrío y Lanza de hielo un 1/2/3/4/5% y reduce la velocidad de movimiento de todos los objetivos congelados un 2/4/6/8/10% adicional." },
+          { id: "m_deep_freeze", name: "Congelación Profunda", row: 10, col: 1, max: 1, current: 0, desc: "Aturde al objetivo durante 5 s. Solo se puede usar en objetivos congelados. Inflige gran daño a objetivos permanentemente inmunes a aturdimientos." }
+        ]
+      }
     ]
   },
-  warlock: {
+    warlock: {
     name: "Brujo",
     color: "#9482C9",
     trees: [
-      { name: "Aflicción", points: 0, talents: [
-        { id: "wl_supp", name: "Supresión", row: 0, col: 1, max: 3, current: 0 },
-        { id: "wl_corr", name: "Corrupción Mej.", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Demonología", points: 0, talents: [
-        { id: "wl_hs", name: "Piedra Salud Mej.", row: 0, col: 0, max: 2, current: 0 },
-        { id: "wl_imp", name: "Diablillo Mej.", row: 0, col: 1, max: 3, current: 0 },
-        { id: "wl_hug", name: "Abrazo Demoníaco", row: 0, col: 2, max: 3, current: 0 }
-      ]},
-      { name: "Destrucción", points: 0, talents: [
-        { id: "wl_sb", name: "Descarga Somb. Mej.", row: 0, col: 1, max: 5, current: 0 },
-        { id: "wl_bane", name: "Aterrar", row: 0, col: 2, max: 5, current: 0 }
-      ]}
+      {
+        name: "Aflicción",
+        points: 0,
+        talents: [
+          { id: "wl_imp_coa", name: "Maldición Agonía Mej.", row: 0, col: 0, max: 2, current: 0, desc: "Aumenta el daño infligido por tu Maldición de agonía un 5/10%." },
+          { id: "wl_suppression", name: "Supresión", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpear con tus hechizos un 1/2/3% y reduce el coste de maná de tus hechizos de Aflicción un 2/4/6%." },
+          { id: "wl_imp_corr", name: "Corrupción Mej.", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta el daño infligido por tu hechizo Corrupción un 2/4/6/8/10% y aumenta la probabilidad de golpe crítico de tu Semilla de corrupción un 1/2/3/4/5%." },
+          { id: "wl_imp_weak", name: "Mald. Debilidad Mej.", row: 1, col: 0, max: 2, current: 0, desc: "Aumenta la reducción de poder de ataque de tu Maldición de debilidad un 10/20%." },
+          { id: "wl_imp_drain_soul", name: "Drenar Alma Mej.", row: 1, col: 1, max: 2, current: 0, desc: "Devuelve un 7/15% de tu maná máximo si el objetivo muere mientras drenas su alma. Además, tus hechizos de Aflicción generan un 10/20% menos de amenaza." },
+          { id: "wl_imp_life_tap", name: "Transfusión Vida Mej.", row: 1, col: 2, max: 2, current: 0, desc: "Aumenta la cantidad de maná otorgada por tu hechizo Transfusión de vida un 10/20%." },
+          { id: "wl_soul_siphon", name: "Succión de Alma", row: 1, col: 3, max: 2, current: 0, desc: "Aumenta la cantidad drenada por tus hechizos Drenar vida y Drenar alma un 3/6% adicional por cada efecto de Aflicción lanzado por ti sobre el objetivo, hasta un máximo de 9/18%." },
+          { id: "wl_imp_fear", name: "Miedo Mej.", row: 2, col: 0, max: 2, current: 0, desc: "Hace que tu hechizo Miedo infunda pánico en el objetivo, reduciendo su velocidad de movimiento un 15/30% durante 5 s tras finalizar el efecto de Miedo." },
+          { id: "wl_fel_conc", name: "Concentración Vil", row: 2, col: 1, max: 3, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas Drenar vida, Drenar maná, Drenar alma, Aflicción inestable y Poseer un 23/46/70%." },
+          { id: "wl_amplify_curse", name: "Amplificar Maldición", row: 2, col: 2, max: 1, current: 0, desc: "Reduce el tiempo de reutilización global de tus Maldiciones 0.5 s." },
+          { id: "wl_grim_reach", name: "Alcance Macabro", row: 3, col: 0, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos de Aflicción un 10/20%." },
+          { id: "wl_nightfall", name: "Ocaso", row: 3, col: 1, max: 2, current: 0, desc: "Otorga a tus hechizos Corrupción y Drenar vida un 2/4% de probabilidad de hacerte entrar en estado Trance de las Sombras, reduciendo el tiempo de lanzamiento de tu siguiente Descarga de las Sombras un 100%." },
+          { id: "wl_emp_corr", name: "Corrupción Potenc.", row: 3, col: 3, max: 3, current: 0, desc: "Aumenta el daño de tu Corrupción en una cantidad igual al 12/24/36% de tu poder con hechizos." },
+          { id: "wl_shadow_embrace", name: "Abrazo de las Sombras", row: 4, col: 0, max: 5, current: 0, desc: "Tus hechizos Descarga de las Sombras y Poseer aplican el efecto Abrazo de las Sombras, aumentando todo el daño periódico de las Sombras infligido al objetivo por ti un 1/2/3/4/5% y reduciendo toda la sanación periódica recibida un 2/4/6/8/10% (se acumula 2 veces)." },
+          { id: "wl_siphon_life", name: "Succionar Vida", row: 4, col: 1, max: 1, current: 0, desc: "Cuando tu Corrupción inflige daño, te sana al instante por un 40% del daño infligido. Además, aumenta el daño de tu Corrupción, Semilla de corrupción y Aflicción inestable un 5%." },
+          { id: "wl_curse_exhaust", name: "Maldición Agotamiento", row: 4, col: 2, max: 1, current: 0, reqId: "wl_amplify_curse", desc: "Reduce la velocidad de movimiento del objetivo un 30% durante 12 s. Solo se puede tener una maldición por brujo en cada objetivo." },
+          { id: "wl_imp_felhunter", name: "Manáfago Mej.", row: 5, col: 0, max: 2, current: 0, desc: "Tu Manáfago recupera un 4/8% de su maná máximo cada vez que golpea con Mordedura de las Sombras, reduce el CD de las facultades del Manáfago 2/4 s y aumenta el efecto de Inteligencia vil un 5/10%." },
+          { id: "wl_shadow_mastery", name: "Maestría Sombras", row: 5, col: 1, max: 5, current: 0, reqId: "wl_siphon_life", desc: "Aumenta el daño infligido o la vida drenada por tus hechizos de las Sombras y tu mascota Manáfago un 3/6/9/12/15%." },
+          { id: "wl_eradication", name: "Erradicación", row: 6, col: 0, max: 3, current: 0, desc: "Cuando infliges daño con Corrupción, tienes un 6% de probabilidad de aumentar tu velocidad de lanzamiento de hechizos un 6/12/20% durante 10 s." },
+          { id: "wl_contagion", name: "Contagio", row: 6, col: 1, max: 5, current: 0, desc: "Aumenta el daño de Maldición de agonía, Corrupción y Semilla de corrupción un 1/2/3/4/5% y reduce la probabilidad de que tus hechizos de Aflicción sean disipados un 6/12/18/24/30%." },
+          { id: "wl_dark_pact", name: "Pacto Oscuro", row: 6, col: 2, max: 1, current: 0, desc: "Drena 1200 p. de maná de tu mascota, devolviéndote el 100%." },
+          { id: "wl_imp_howl", name: "Aullido Terror Mej.", row: 7, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de lanzamiento de tu hechizo Aullido de terror 0.8/1.5 s." },
+          { id: "wl_malediction", name: "Imprecación", row: 7, col: 2, max: 3, current: 0, desc: "Aumenta tu daño con hechizos un 1/2/3% y aumenta la probabilidad de golpe crítico de tus hechizos Corrupción y Aflicción inestable un 3/6/9%." },
+          { id: "wl_deaths_embrace", name: "Abrazo de la Muerte", row: 8, col: 0, max: 3, current: 0, desc: "Aumenta la cantidad drenada por tu Drenar vida un 10/20/30% mientras estás en o por debajo del 20% de salud, y aumenta el daño infligido por tus hechizos de las Sombras un 4/8/12% cuando tu objetivo está en o por debajo del 35% de salud." },
+          { id: "wl_unstable_aff", name: "Aflicción Inestable", row: 8, col: 1, max: 1, current: 0, reqId: "wl_contagion", desc: "La energía de las Sombras destruye lentamente al objetivo, infligiendo daño durante 15 s. Además, si alguien disipa Aflicción inestable, recibirá gran daño de las Sombras y quedará silenciado durante 5 s." },
+          { id: "wl_pandemic", name: "Pandemia", row: 8, col: 2, max: 1, current: 0, reqId: "wl_unstable_aff", desc: "Otorga al daño periódico de tus hechizos Corrupción y Aflicción inestable la capacidad de asestar golpes críticos por un 100% de daño adicional, y aumenta el bonus de daño crítico de Poseer un 100%." },
+          { id: "wl_everlasting_aff", name: "Aflicción Eterna", row: 9, col: 1, max: 5, current: 0, desc: "Tus hechizos Corrupción y Aflicción inestable ganan un 1/2/3/4/5% adicional de tu poder con hechizos, y tus hechizos Drenar vida, Drenar alma, Descarga de las Sombras y Poseer tienen un 20/40/60/80/100% de probabilidad de reiniciar la duración de Corrupción." },
+          { id: "wl_haunt", name: "Poseer", row: 10, col: 1, max: 1, current: 0, reqId: "wl_everlasting_aff", desc: "Envías un alma fantasmal hacia el objetivo, infligiendo daño de las Sombras y aumentando todo el daño de las Sombras periódico que infliges al objetivo un 20% durante 12 s. Cuando Poseer termina o se disipa, el alma vuelve a ti y te sana un 100% del daño infligido." }
+        ]
+      },
+      {
+        name: "Demonología",
+        points: 0,
+        talents: [
+          { id: "wl_imp_healthstone", name: "Piedra Salud Mej.", row: 0, col: 0, max: 2, current: 0, desc: "Aumenta la cantidad de salud restaurada por tu Piedra de salud un 10/20%." },
+          { id: "wl_imp_imp", name: "Diablillo Mej.", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta el efecto de las facultades Descarga de Fuego, Escudo de Fuego y Pacto de sangre de tu diablillo un 10/20/30%." },
+          { id: "wl_demonic_embrace", name: "Abrazo Demoníaco", row: 0, col: 2, max: 3, current: 0, desc: "Aumenta tu aguante total un 4/7/10%." },
+          { id: "wl_fel_synergy", name: "Sinergia Vil", row: 1, col: 0, max: 2, current: 0, desc: "Tienes un 50/100% de probabilidad de sanar a tu mascota por un 15% de la cantidad de daño con hechizos que inflijas." },
+          { id: "wl_imp_health_fun", name: "Cauce Salud Mej.", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta la cantidad de salud transferida por tu hechizo Cauce de salud un 10/20% y reduce la salud inicial perdida un 10/20%. Además, tu mascota invocada recibe un 15/30% menos de daño mientras canalizas." },
+          { id: "wl_demonic_brut", name: "Brutalidad Demon.", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta la efectividad de las facultades de tu abisario y aumenta el bonus de poder de ataque de tu guardia apocalíptico un 10/20/30%." },
+          { id: "wl_fel_vitality", name: "Vitalidad Vil", row: 1, col: 3, max: 3, current: 0, desc: "Aumenta el aguante y el intelecto de tu diablillo, abisario, súcubo, manáfago y guardia vil un 5/10/15% y aumenta tu salud y maná máximos un 1/2/3%." },
+          { id: "wl_imp_succubus", name: "Súcubo Mej.", row: 2, col: 0, max: 3, current: 0, desc: "Reduce el tiempo de lanzamiento de la Seducción de tu súcubo un 22/44/66% y aumenta la duración de Seducción y Beso calmante un 10/20/30%." },
+          { id: "wl_soul_link", name: "Enlace de Alma", row: 2, col: 1, max: 1, current: 0, desc: "Cuando está activo, un 20% de todo el daño recibido por el taumaturgo es recibido por su demonio en su lugar. Ese daño no se puede evitar. Dura mientras el demonio esté activo y controlado." },
+          { id: "wl_fel_domination", name: "Dominación Vil", row: 2, col: 2, max: 1, current: 0, desc: "Tu siguiente hechizo Invocar diablillo, abisario, súcubo, manáfago o guardia vil tiene su tiempo de lanzamiento reducido 5.5 s y su coste de maná reducido un 50%." },
+          { id: "wl_demonic_aegis", name: "Égida Demoníaca", row: 2, col: 3, max: 3, current: 0, desc: "Aumenta la efectividad de tus hechizos Armadura demoníaca y Armadura vil un 10/20/30%." },
+          { id: "wl_unholy_power", name: "Poder Profano", row: 3, col: 1, max: 5, current: 0, reqId: "wl_soul_link", desc: "Aumenta el daño infligido por tu abisario, súcubo, manáfago y guardia vil un 4/8/12/16/20% y la probabilidad de golpe crítico de la Descarga de Fuego de tu diablillo un 4/8/12/16/20%." },
+          { id: "wl_master_summoner", name: "Maestro Invocador", row: 3, col: 2, max: 2, current: 0, reqId: "wl_fel_domination", desc: "Reduce el tiempo de lanzamiento de tu Invocar diablillo, abisario, súcubo, manáfago y guardia vil 2/4 s y el coste de maná un 20/40%." },
+          { id: "wl_mana_feed", name: "Alimentar Maná", row: 4, col: 0, max: 1, current: 0, reqId: "wl_unholy_power", desc: "Cuando ganas maná por Drenar maná o Transfusión de vida, tu mascota gana un 100% del maná que ganaste." },
+          { id: "wl_master_conjur", name: "Maestro Conjurador", row: 4, col: 2, max: 2, current: 0, desc: "Aumenta los atributos de combate otorgados por tus piedras de fuego y piedras de hechizo creadas un 150/300%." },
+          { id: "wl_master_demon", name: "Maestro Demonólogo", row: 5, col: 1, max: 5, current: 0, reqId: "wl_unholy_power", desc: "Otorga tanto al brujo como al demonio invocado un efecto mientras el demonio está activo: Diablillo (+1/2/3/4/5% daño Fuego y crítico), Abisario (-2/4/6/8/10% daño físico), Súcubo (+1/2/3/4/5% daño Sombras y crítico), Manáfago (-2/4/6/8/10% daño mágico), Guardia vil (+1/2/3/4/5% todo daño y -1/2/3/4/5% todo daño recibido)." },
+          { id: "wl_molten_core", name: "Núcleo de Arrabio", row: 5, col: 2, max: 3, current: 0, desc: "Aumenta la duración de tu Inmolar 3/6/9 s y tienes un 4/8/12% de probabilidad de ganar Núcleo de arrabio durante 15 s cuando tu Corrupción inflige daño, potenciando tus próximos 3 Incinerar o Fuego de alma." },
+          { id: "wl_demonic_resil", name: "Temple Demoníaco", row: 6, col: 0, max: 3, current: 0, desc: "Reduce la probabilidad de que te asesten un golpe crítico con hechizos y ataques un 1/2/3% y reduce todo el daño recibido por tu demonio invocado un 5/10/15%." },
+          { id: "wl_demonic_empower", name: "Empoderamiento Demon.", row: 6, col: 1, max: 1, current: 0, reqId: "wl_master_demon", desc: "Otorga poder al demonio invocado: Diablillo (+20% crítico), Abisario (+20% salud y amenaza), Súcubo (invisibilidad instantánea), Manáfago (disipa efectos mágicos) y Guardia vil (+20% velocidad ataque e inmunidad a control)." },
+          { id: "wl_demonic_know", name: "Conocimiento Demon.", row: 6, col: 2, max: 3, current: 0, desc: "Aumenta tu daño con hechizos en una cantidad igual al 4/8/12% del aguante más el intelecto totales de tu demonio activo." },
+          { id: "wl_demonic_tact", name: "Tácticas Demoníacas", row: 7, col: 1, max: 5, current: 0, desc: "Aumenta la probabilidad de golpe crítico con hechizos y cuerpo a cuerpo de ti y tu demonio invocado un 2/4/6/8/10%." },
+          { id: "wl_decimation", name: "Exterminación", row: 7, col: 2, max: 2, current: 0, desc: "Cuando lanzas Descarga de las Sombras, Incinerar o Fuego de alma a un objetivo con o por debajo del 35% de salud, el tiempo de lanzamiento de Fuego de alma se reduce un 20/40% durante 10 s y no cuesta fragmentos de alma." },
+          { id: "wl_imp_demonic_tact", name: "Tácticas Demon. Mej.", row: 8, col: 0, max: 3, current: 0, reqId: "wl_demonic_tact", desc: "Aumenta la probabilidad de golpe crítico de tu demonio invocado un 10/20/30% de tu propia probabilidad de golpe crítico." },
+          { id: "wl_summon_felguard", name: "Invocar Guardia Vil", row: 8, col: 1, max: 1, current: 0, desc: "Invoca un Guardia vil bajo el mando del brujo." },
+          { id: "wl_nemesis", name: "Némesis", row: 8, col: 2, max: 3, current: 0, desc: "Reduce el tiempo de reutilización de tus facultades Dominación vil, Empoderamiento demoníaco y Metamorfosis un 10/20/30%." },
+          { id: "wl_demonic_pact", name: "Pacto Demoníaco", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta tu daño con hechizos un 2/4/6/8/10%, y los golpes críticos de tu mascota aplican Pacto demoníaco a los miembros del grupo y banda, aumentando el poder con hechizos un 2/4/6/8/10% de tu daño con hechizos durante 45 s." },
+          { id: "wl_metamorphosis", name: "Metamorfosis", row: 10, col: 1, max: 1, current: 0, desc: "Te transformas en un demonio durante 30 s, aumentando tu armadura un 600%, tu daño un 20%, reduciendo la probabilidad de recibir golpes críticos cuerpo a cuerpo un 6% y reduciendo la duración de aturdimientos y frenados un 50%. Otorga facultades demoníacas únicas." }
+        ]
+      },
+      {
+        name: "Destrucción",
+        points: 0,
+        talents: [
+          { id: "wl_imp_sb", name: "Descarga Somb. Mej.", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta el daño infligido por tu hechizo Descarga de las Sombras un 2/4/6/8/10%, y tu Descarga de las Sombras tiene un 20/40/60/80/100% de probabilidad de hacer al objetivo vulnerable al daño con hechizos, aumentando un 5% el crítico contra él durante 30 s." },
+          { id: "wl_bane", name: "Aterrar", row: 0, col: 2, max: 5, current: 0, desc: "Reduce el tiempo de lanzamiento de tus hechizos Descarga de las Sombras e Inmolar 0.1/0.2/0.3/0.4/0.5 s y el de tu hechizo Fuego de alma 0.4/0.8/1.2/1.6/2 s." },
+          { id: "wl_aftermath", name: "Secuelas", row: 1, col: 0, max: 2, current: 0, desc: "Aumenta el daño periódico de tu Inmolar un 3/6% y otorga a tu Conflagrar un 50/100% de probabilidad de atontar al objetivo durante 5 s." },
+          { id: "wl_molten_skin", name: "Piel de Arrabio", row: 1, col: 1, max: 3, current: 0, desc: "Reduce todo el daño recibido un 2/4/6%." },
+          { id: "wl_cataclysm", name: "Cataclismo", row: 1, col: 2, max: 3, current: 0, desc: "Reduce el coste de maná de tus hechizos de Destrucción un 4/7/10%." },
+          { id: "wl_demonic_power", name: "Poder Demoníaco", row: 2, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización del Latigazo de dolor de tu súcubo 3/6 s y reduce el tiempo de lanzamiento de la Descarga de Fuego de tu diablillo 0.25/0.5 s." },
+          { id: "wl_shadowburn", name: "Quemadura de las Sombras", row: 2, col: 1, max: 1, current: 0, desc: "Golpea al instante al objetivo con energía oscura que inflige daño de las Sombras. Si el objetivo muere en los siguientes 5 s y otorga experiencia u honor, el taumaturgo gana un fragmento de alma." },
+          { id: "wl_ruin", name: "Ruina", row: 2, col: 2, max: 5, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus hechizos de Destrucción y la Descarga de Fuego de tu diablillo un 20/40/60/80/100%." },
+          { id: "wl_intensity", name: "Intensidad", row: 3, col: 0, max: 2, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas o canalizas cualquier hechizo de Destrucción un 35/70%." },
+          { id: "wl_dest_reach", name: "Alcance Destrucción", row: 3, col: 1, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos de Destrucción un 10/20% y reduce la amenaza generada por tus hechizos de Destrucción un 10/20%." },
+          { id: "wl_imp_searing_pain", name: "Dolor Abrasador Mej.", row: 3, col: 3, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tu hechizo Dolor abrasador un 4/7/10%." },
+          { id: "wl_backlash", name: "Contragolpe", row: 4, col: 0, max: 3, current: 0, reqId: "wl_intensity", desc: "Aumenta tu probabilidad de golpe crítico con hechizos un 1/2/3% adicional y te otorga un 8/16/25% de probabilidad tras recibir un golpe físico de reducir el tiempo de lanzamiento de tu siguiente Descarga de las Sombras o Incinerar un 100%." },
+          { id: "wl_imp_immolate", name: "Inmolar Mej.", row: 4, col: 1, max: 3, current: 0, desc: "Aumenta el daño infligido por tu hechizo Inmolar un 10/20/30%." },
+          { id: "wl_devastation", name: "Devastación", row: 4, col: 2, max: 1, current: 0, reqId: "wl_ruin", desc: "Aumenta la probabilidad de golpe crítico de tus hechizos de Destrucción un 5%." },
+          { id: "wl_nether_protect", name: "Protección Abisal", row: 5, col: 0, max: 3, current: 0, desc: "Tras recibir daño de un hechizo, tienes un 10/20/30% de probabilidad de ganar Protección abisal, reduciendo todo el daño de esa escuela de magia un 30% durante 8 s." },
+          { id: "wl_emberstorm", name: "Tormenta de Ascuas", row: 5, col: 2, max: 5, current: 0, desc: "Aumenta el daño infligido por tus hechizos de Fuego un 3/6/9/12/15% y reduce el tiempo de lanzamiento de tu hechizo Incinerar 0.05/0.1/0.15/0.2/0.25 s." },
+          { id: "wl_conflagrate", name: "Conflagrar", row: 6, col: 1, max: 1, current: 0, reqId: "wl_imp_immolate", desc: "Consume un efecto de Inmolar o Llama de las Sombras en el objetivo enemigo para infligir al instante daño igual a 9 s de tu Inmolar y causa daño adicional durante 3 s." },
+          { id: "wl_soul_leech", name: "Succión de Alma", row: 6, col: 2, max: 3, current: 0, desc: "Otorga a tus hechizos Descarga de las Sombras, Llama de las Sombras, Fuego de alma, Quemadura de las Sombras, Incinerar, Conflagrar y Descarga de caos un 10/20/30% de probabilidad de devolverte salud igual al 20% del daño infligido." },
+          { id: "wl_pyroclasm", name: "Piroclasma", row: 6, col: 3, max: 3, current: 0, desc: "Cuando asestas un golpe crítico con Dolor abrasador o Conflagrar, tu daño de Fuego y de las Sombras aumenta un 2/4/6% durante 10 s." },
+          { id: "wl_shadow_and_flame", name: "Sombra y Llama", row: 7, col: 1, max: 5, current: 0, desc: "Tus hechizos Descarga de las Sombras, Llama de las Sombras, Descarga de caos e Incinerar ganan un 4/8/12/16/20% adicional de tus efectos de bonus de daño con hechizos." },
+          { id: "wl_imp_soul_leech", name: "Succión Alma Mej.", row: 7, col: 2, max: 2, current: 0, reqId: "wl_soul_leech", desc: "Tu efecto Succión de alma también restaura maná a ti y a tu mascota invocada igual al 1/2% de vuestro maná máximo, y tiene un 50/100% de probabilidad de otorgar Reabastecimiento a hasta 10 miembros de banda." },
+          { id: "wl_backdraft", name: "Explosión Humo", row: 8, col: 0, max: 3, current: 0, reqId: "wl_conflagrate", desc: "Cuando lanzas Conflagrar, el tiempo de lanzamiento y el tiempo de reutilización global de tus próximos tres hechizos de Destrucción se reducen un 10/20/30% durante 15 s." },
+          { id: "wl_shadowfury", name: "Furia de las Sombras", row: 8, col: 1, max: 1, current: 0, desc: "Desata la Furia de las Sombras, infligiendo daño de las Sombras y aturdiendo a todos los enemigos en un radio de 8 m durante 3 s." },
+          { id: "wl_emp_imp", name: "Diablillo Potenciado", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta el daño infligido por tu diablillo un 10/20/30%, y todos los golpes críticos realizados por tu diablillo tienen un 33/66/100% de probabilidad de aumentar la probabilidad de golpe crítico con hechizos de tu siguiente hechizo un 100% durante 8 s." },
+          { id: "wl_fire_brimstone", name: "Fuego y Azufre", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta el daño infligido por tus hechizos Incinerar y Descarga de caos a objetivos afectados por tu Inmolar un 2/4/6/8/10%, y aumenta la probabilidad de golpe crítico de tu hechizo Conflagrar un 5/10/15/20/25%." },
+          { id: "wl_chaos_bolt", name: "Descarga de Caos", row: 10, col: 1, max: 1, current: 0, desc: "Envía una descarga de fuego caótico al enemigo, infligiendo daño de Fuego. Descarga de caos no puede ser resistido y atraviesa todos los efectos de absorción." }
+        ]
+      }
     ]
   },
   druid: {
     name: "Druida",
     color: "#FF7D0A",
     trees: [
-      { name: "Equilibrio", points: 0, talents: [
-        { id: "d_star", name: "Cólera Estelar", row: 0, col: 1, max: 5, current: 0 },
-        { id: "d_gen", name: "Génesis", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Combate Feral", points: 0, talents: [
-        { id: "d_fer", name: "Ferocidad", row: 0, col: 1, max: 5, current: 0 },
-        { id: "d_agg", name: "Agresión Feral", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Restauración", points: 0, talents: [
-        { id: "d_motw", name: "Marca Salvaje Mej.", row: 0, col: 0, max: 2, current: 0 },
-        { id: "d_foc", name: "Enfoque Naturaleza", row: 0, col: 1, max: 3, current: 0 }
-      ]}
+      {
+        name: "Equilibrio",
+        points: 0,
+        talents: [
+          { id: "d_starlight_wrath", name: "Cólera Estelar", row: 0, col: 1, max: 5, current: 0, desc: "Reduce el tiempo de lanzamiento de tus hechizos Cólera y Fuego estelar 0.1/0.2/0.3/0.4/0.5 s." },
+          { id: "d_genesis", name: "Génesis", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta el daño y la sanación realizados por tus hechizos periódicos y Raíces enredadoras un 1/2/3/4/5%." },
+          { id: "d_moonglow", name: "Resplandor Lunar", row: 1, col: 0, max: 3, current: 0, desc: "Reduce el coste de maná de tus hechizos Fuego lunar, Fuego estelar, Lluvia de estrellas, Cólera, Toque de sanación, Nutrir, Recrecimiento y Tranquilidad un 3/6/9%." },
+          { id: "d_natures_maj", name: "Majestad Naturaleza", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta la probabilidad de efecto crítico de tus hechizos Cólera, Fuego estelar, Lluvia de estrellas, Nutrir y Toque de sanación un 2/4%." },
+          { id: "d_imp_moonfire", name: "Fuego Lunar Mej.", row: 1, col: 3, max: 2, current: 0, desc: "Aumenta el daño y la probabilidad de golpe crítico de tu hechizo Fuego lunar un 5/10%." },
+          { id: "d_brambles", name: "Zarzas", row: 2, col: 0, max: 3, current: 0, desc: "Aumenta el daño infligido por Espinas y Raíces enredadoras un 25/50/75%, el daño de tus antárboles un 5/10/15% y otorga a Espinas y Piel de corteza un 5/10/15% de probabilidad de atontar al atacante durante 3 s." },
+          { id: "d_natures_grace", name: "Gracia Naturaleza", row: 2, col: 1, max: 3, current: 0, reqId: "d_natures_maj", desc: "Todos los golpes críticos con hechizos tienen un 33/66/100% de probabilidad de bendecirte con Gracia de la Naturaleza, aumentando tu velocidad de lanzamiento de hechizos un 20% durante 3 s." },
+          { id: "d_natures_splend", name: "Esplendor Naturaleza", row: 2, col: 2, max: 1, current: 0, reqId: "d_natures_maj", desc: "Aumenta la duración de tus hechizos Fuego lunar y Rejuvenecimiento 3 s, de Recrecimiento 6 s y de Enjambre de insectos y Flor de vida 2 s." },
+          { id: "d_natures_reach", name: "Alcance Naturaleza", row: 2, col: 3, max: 2, current: 0, desc: "Aumenta el alcance de tus hechizos de Equilibrio y Raíces enredadoras un 10/20% y reduce la amenaza generada por tus hechizos de Equilibrio un 15/30%." },
+          { id: "d_vengeance_d", name: "Venganza", row: 3, col: 1, max: 5, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus hechizos Fuego estelar, Lluvia de estrellas, Fuego lunar y Cólera un 20/40/60/80/100%." },
+          { id: "d_celestial_focus", name: "Enfoque Celestial", row: 3, col: 2, max: 3, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas Fuego estelar, Ciclón e Hibernar un 23/46/70% y aumenta tu celeridad total con hechizos un 1/2/3%." },
+          { id: "d_lunar_guidance", name: "Guía Lunar", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta tu poder con hechizos en una cantidad igual al 4/8/12% de tu intelecto total." },
+          { id: "d_insect_swarm", name: "Enjambre Insectos", row: 4, col: 1, max: 1, current: 0, desc: "El objetivo enemigo es atacado por insectos que reducen su probabilidad de golpear con ataques cuerpo a cuerpo y a distancia un 3% e infligen daño de Naturaleza durante 12 s." },
+          { id: "d_imp_insect_sw", name: "Enjambre Ins. Mej.", row: 4, col: 2, max: 3, current: 0, reqId: "d_insect_swarm", desc: "Aumenta el daño infligido por tu hechizo Cólera a objetivos afectados por tu Enjambre de insectos un 1/2/3% y aumenta el crítico de Fuego estelar un 1/2/3% en objetivos afectados por Fuego lunar." },
+          { id: "d_dreamstate", name: "Estado Onírico", row: 5, col: 0, max: 3, current: 0, desc: "Regenera maná igual al 4/7/10% de tu intelecto cada 5 s, incluso mientras lanzas hechizos." },
+          { id: "d_moonfury", name: "Furia Lunar", row: 5, col: 1, max: 3, current: 0, desc: "Aumenta el daño infligido por tus hechizos Fuego estelar, Fuego lunar y Cólera un 3/6/10%." },
+          { id: "d_balance_power", name: "Equilibrio de Poder", row: 5, col: 2, max: 2, current: 0, desc: "Aumenta tu probabilidad de golpear con todos los hechizos un 2/4% y reduce todo el daño con hechizos recibido un 3/6%." },
+          { id: "d_moonkin_form", name: "Forma de Lechúcico", row: 6, col: 1, max: 1, current: 0, desc: "Adoptas la Forma de lechúcico lunar, aumentando tu armadura un 370%, reduciendo todo el daño recibido mientras estás aturdido un 15% y aumentando un 5% el crítico con hechizos de banda en 100 m. Tus críticos de un solo objetivo regeneran un 2% de tu maná máximo." },
+          { id: "d_imp_moonkin", name: "Forma Lechúcico Mej.", row: 6, col: 2, max: 3, current: 0, reqId: "d_moonkin_form", desc: "Los objetivos afectados por tu Aura de lechúcico lunar también ganan un 1/2/3% de celeridad y ganas poder con hechizos igual al 10/20/30% de tu espíritu." },
+          { id: "d_imp_faerie_fire", name: "Fuego Feérico Mej.", row: 6, col: 3, max: 3, current: 0, desc: "Tu Fuego feérico también aumenta la probabilidad de que los ataques con hechizos golpeen al objetivo un 1/2/3% y aumenta el crítico de tus hechizos de daño un 1/2/3% contra objetivos afectados por Fuego feérico." },
+          { id: "d_owlkin_frenzy", name: "Frenesí Lechúcico", row: 7, col: 0, max: 3, current: 0, reqId: "d_moonkin_form", desc: "Los ataques realizados contra ti mientras estás en Forma de lechúcico lunar tienen un 5/10/15% de probabilidad de hacerte entrar en un frenesí, aumentando todo el daño un 10%, restaurando un 2% de maná base cada 2 s y evitando interrupciones durante 8 s." },
+          { id: "d_wrath_cenarius", name: "Cólera de Cenarius", row: 7, col: 2, max: 5, current: 0, desc: "Tu hechizo Fuego estelar gana un 4/8/12/16/20% adicional y tu Cólera gana un 2/4/6/8/10% adicional de tus efectos de bonus de daño con hechizos." },
+          { id: "d_eclipse", name: "Eclipse", row: 8, col: 0, max: 3, current: 0, desc: "Cuando asestas un golpe crítico con Fuego estelar, tienes un 33/66/100% de probabilidad de aumentar el daño infligido por Cólera un 40% durante 15 s. Cuando asestas un golpe crítico con Cólera, tienes un 20/40/60% de probabilidad de aumentar el crítico de Fuego estelar un 40% durante 15 s (15 s CD independiente)." },
+          { id: "d_typhoon", name: "Tifón", row: 8, col: 1, max: 1, current: 0, reqId: "d_moonkin_form", desc: "Invocas un violento Tifón que inflige daño de Naturaleza a los objetivos frente al taumaturgo en un radio de 30 m, repeliéndolos y atontándolos durante 6 s." },
+          { id: "d_force_nature", name: "Fuerza Naturaleza", row: 8, col: 2, max: 1, current: 0, desc: "Invoca 3 antárboles para atacar a los objetivos enemigos durante 30 s." },
+          { id: "d_gale_winds", name: "Vientos Alisios", row: 8, col: 3, max: 2, current: 0, desc: "Aumenta el daño infligido por tus hechizos Huracán y Tifón un 15/30% y aumenta el alcance de tu hechizo Ciclón 2/4 m." },
+          { id: "d_earth_and_moon", name: "Tierra y Luna", row: 9, col: 1, max: 3, current: 0, desc: "Tus hechizos Cólera y Fuego estelar tienen un 100% de probabilidad de aplicar el efecto Tierra y Luna, aumentando el daño mágico recibido por el objetivo un 4/9/13% durante 12 s. También aumenta tu daño con hechizos un 2/4/6%." },
+          { id: "d_starfall", name: "Lluvia de Estrellas", row: 10, col: 1, max: 1, current: 0, desc: "Invocas una ráfaga de estrellas que caen del cielo sobre todos los objetivos enemigos en un radio de 30 m del taumaturgo, infligiendo daño Arcano y daño extra a objetivos cercanos (máx. 20 estrellas, dura 10 s)." }
+        ]
+      },
+      {
+        name: "Combate Feral",
+        points: 0,
+        talents: [
+          { id: "d_ferocity", name: "Ferocidad", row: 0, col: 1, max: 5, current: 0, desc: "Reduce el coste de tus facultades Magullar, Flagelo, Zarpa, Arañazo y Destrozar 1/2/3/4/5 p. de ira o energía." },
+          { id: "d_feral_aggr", name: "Agresión Feral", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta el efecto de reducción de poder de ataque de tu Rugido desmoralizador un 8/16/24/32/40% y aumenta el daño causado por tu Mordedura feroz un 3/6/9/12/15%." },
+          { id: "d_feral_instinct", name: "Instinto Feral", row: 1, col: 0, max: 3, current: 0, desc: "Aumenta el daño infligido por tu facultad Flagelo un 10/20/30% y reduce la probabilidad de que los enemigos te detecten mientras estás acechando." },
+          { id: "d_savage_fury", name: "Furia Salvaje", row: 1, col: 1, max: 2, current: 0, desc: "Aumenta el daño causado por tus facultades Zarpa, Arañazo, Destrozar (felino), Magullar y Flagelo (oso) un 10/20%." },
+          { id: "d_thick_hide_d", name: "Pellejo Grueso", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta el índice de armadura de tus objetos de tela y cuero un 4/7/10% y aumenta ese bonus un 33/66/100% adicional mientras estás en Forma de oso o Forma de oso temible." },
+          { id: "d_feral_swiftness", name: "Presteza Feral", row: 2, col: 0, max: 2, current: 0, desc: "Aumenta tu velocidad de movimiento un 15/30% en Forma felina y aumenta tu probabilidad de esquivar mientras estás en Forma felina, Forma de oso o Forma de oso temible un 2/4%." },
+          { id: "d_survival_inst_d", name: "Instintos Superv.", row: 2, col: 1, max: 1, current: 0, desc: "Cuando se activa, esta facultad te otorga temporalmente un 30% de tu salud máxima durante 20 s mientras estás en Forma de oso, Forma felina o Forma de oso temible." },
+          { id: "d_sharpened_claws", name: "Garras Afiladas", row: 2, col: 2, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpe crítico mientras estás en Forma de oso, Forma de oso temible o Forma felina un 2/4/6%." },
+          { id: "d_shredding_att", name: "Ataques Despedaz.", row: 3, col: 0, max: 2, current: 0, desc: "Reduce el coste de energía de tu facultad Triturar 9/18 p. y reduce el coste de ira de tu facultad Lacerar 1/2 p." },
+          { id: "d_predatory_str", name: "Golpes Depredadores", row: 3, col: 1, max: 3, current: 0, desc: "Aumenta tu poder de ataque cuerpo a cuerpo en Forma felina, de oso y de oso temible en un 50/100/150% de tu nivel y en un 7/13/20% del poder de ataque de tu arma equipada." },
+          { id: "d_primal_fury", name: "Furia Primigenia", row: 3, col: 2, max: 2, current: 0, reqId: "d_sharpened_claws", desc: "Otorga un 50/100% de probabilidad de ganar 5 p. de ira adicionales siempre que asestas un golpe crítico en Forma de oso o de oso temible, y un 50/100% de añadir un punto de combo extra cuando asestas un golpe crítico con una facultad que genera combo en Forma felina." },
+          { id: "d_primal_precision", name: "Precisión Primigenia", row: 3, col: 3, max: 2, current: 0, reqId: "d_sharpened_claws", desc: "Aumenta tu pericia en 5/10 y reembolsa un 40/80% del coste de energía cuando fallas con Destrozar, Destripar, Mordedura feroz o Amputar." },
+          { id: "d_brutal_impact", name: "Impacto Brutal", row: 4, col: 0, max: 2, current: 0, desc: "Aumenta la duración de aturdimiento de tus facultades Azote y Abalanzarse 0.5/1 s y reduce el tiempo de reutilización de Azote 15/30 s." },
+          { id: "d_feral_charge", name: "Carga Feral", row: 4, col: 2, max: 1, current: 0, desc: "Te enseña Carga feral (oso): te lanzas hacia un enemigo, lo inmovilizas e interrumpes hechizos durante 4 s; y Carga feral (felino): saltas detrás de un enemigo atontándolo 3 s." },
+          { id: "d_nurturing_inst", name: "Instinto Nutrición", row: 4, col: 3, max: 2, current: 0, desc: "Aumenta tus hechizos de sanación en una cantidad igual al 35/70% de tu agilidad y aumenta la sanación realizada sobre ti un 10/20% mientras estás en Forma felina." },
+          { id: "d_natural_reaction", name: "Reacción Natural", row: 5, col: 0, max: 3, current: 0, desc: "Aumenta tu probabilidad de esquivar en Forma de oso o de oso temible un 2/4/6%, y regeneras 1/2/3 p. de ira cada vez que esquivas mientras estás en Forma de oso o de oso temible." },
+          { id: "d_heart_of_wild", name: "Corazón de lo Salvaje", row: 5, col: 1, max: 5, current: 0, reqId: "d_predatory_str", desc: "Aumenta tu intelecto un 4/8/12/16/20%. Además, mientras estás en Forma de oso o de oso temible tu aguante aumenta un 2/4/6/8/10% y mientras estás en Forma felina tu poder de ataque aumenta un 2/4/6/8/10%." },
+          { id: "d_survival_fittest", name: "Supervivencia Más Fuerte", row: 5, col: 2, max: 3, current: 0, desc: "Aumenta todos tus atributos un 2/4/6%, reduce la probabilidad de recibir golpes críticos cuerpo a cuerpo un 2/4/6% y aumenta el bonus de armadura de Forma de oso temible un 11/22/33%." },
+          { id: "d_leader_pack", name: "Líder de la Manada", row: 6, col: 1, max: 1, current: 0, desc: "Mientras estás en Forma felina, de oso o de oso temible, el Líder de la manada aumenta un 5% la probabilidad de golpe crítico cuerpo a cuerpo y a distancia de todos los miembros del grupo y banda en un radio de 100 m." },
+          { id: "d_imp_leader_pack", name: "Líder Manada Mej.", row: 6, col: 2, max: 2, current: 0, reqId: "d_leader_pack", desc: "Tu Líder de la manada también hace que los objetivos afectados se sanen un 2/4% de su salud total cuando asestan un golpe crítico cuerpo a cuerpo o a distancia (6 s CD), y ganas un 4/8% de tu maná máximo cuando recibes esa sanación." },
+          { id: "d_primal_tenacity", name: "Tenacidad Primigenia", row: 6, col: 3, max: 3, current: 0, desc: "Reduce la duración de los efectos de Miedo un 10/20/30% y reduce todo el daño recibido mientras estás aturdido un 10/20/30% mientras estás en Forma felina." },
+          { id: "d_protector_pack", name: "Protector Manada", row: 7, col: 0, max: 3, current: 0, reqId: "d_leader_pack", desc: "Aumenta tu poder de ataque un 2/4/6% y reduce el daño recibido un 4/8/12% mientras estás en Forma de oso o de oso temible." },
+          { id: "d_predatory_inst", name: "Instintos Depred.", row: 7, col: 2, max: 3, current: 0, desc: "Mientras estás en Forma felina aumenta tu daño de golpe crítico cuerpo a cuerpo un 3/7/10% y reduce el daño recibido de ataques de área de efecto un 10/20/30%." },
+          { id: "d_infected_wounds", name: "Heridas Infectadas", row: 7, col: 3, max: 3, current: 0, desc: "Tus ataques Triturar, Magullar y Destrozar aplican Heridas infectadas, reduciendo la velocidad de movimiento un 16/34/50% y la velocidad de ataque un 6/14/20% durante 12 s." },
+          { id: "d_king_jungle", name: "Rey de la Selva", row: 8, col: 0, max: 3, current: 0, desc: "Mientras estás enfurecido en Forma de oso o de oso temible, todo el daño infligido aumenta un 5/10/15%, y tu Furia del tigre también te otorga 20/40/60 p. de energía al instante." },
+          { id: "d_mangle", name: "Destrozar", row: 8, col: 1, max: 1, current: 0, reqId: "d_leader_pack", desc: "Destroza al objetivo infligiendo daño y haciendo que reciba un 30% más de daño de efectos de sangrado y Triturar durante 1 min. Se puede usar en Forma de oso o Forma felina." },
+          { id: "d_imp_mangle", name: "Destrozar Mej.", row: 8, col: 2, max: 3, current: 0, reqId: "d_mangle", desc: "Reduce el tiempo de reutilización de tu facultad Destrozar (oso) 0.5/1/1.5 s y reduce el coste de energía de tu facultad Destrozar (felino) 2/4/6 p." },
+          { id: "d_rend_and_tear", name: "Desgarrar y Romper", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta el daño infligido por tus ataques Magullar y Triturar en objetivos sangrantes un 4/8/12/16/20%, y aumenta la probabilidad de golpe crítico de tu Mordedura feroz en objetivos sangrantes un 5/10/15/20/25%." },
+          { id: "d_primal_gore", name: "Cornada Primigenia", row: 9, col: 2, max: 1, current: 0, reqId: "d_rend_and_tear", desc: "Otorga al daño periódico de tus facultades Lacerar y Destripar la capacidad de asestar golpes críticos." },
+          { id: "d_berserk", name: "Rabia", row: 10, col: 1, max: 1, current: 0, desc: "Cuando se activa, hace que tu facultad Destrozar (oso) golpee a hasta 3 objetivos y no tenga CD, y reduce el coste de energía de todas las facultades en Forma felina un 50%. Dura 15 s. Elimina efectos de Miedo y te hace inmune a ellos." }
+        ]
+      },
+      {
+        name: "Restauración",
+        points: 0,
+        talents: [
+          { id: "d_imp_motw", name: "Marca Salvaje Mej.", row: 0, col: 0, max: 2, current: 0, desc: "Aumenta los efectos de tus hechizos Marca de lo Salvaje y Don de lo Salvaje un 20/40% y aumenta todos tus atributos totales un 1/2%." },
+          { id: "d_natures_focus", name: "Enfoque Naturaleza", row: 0, col: 1, max: 3, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas Toque de sanación, Cólera, Raíces enredadoras, Ciclón, Nutrir, Recrecimiento y Tranquilidad un 23/46/70%." },
+          { id: "d_furor", name: "Furor", row: 0, col: 2, max: 5, current: 0, desc: "Otorga un 20/40/60/80/100% de probabilidad de ganar 10 p. de ira cuando adoptas Forma de oso y de oso temible, conservas hasta 20/40/60/80/100 p. de energía en Forma felina y aumenta tu intelecto en Forma de lechúcico un 2/4/6/8/10%." },
+          { id: "d_naturalist", name: "Naturalista", row: 1, col: 0, max: 5, current: 0, desc: "Reduce el tiempo de lanzamiento de tu hechizo Toque de sanación 0.1/0.2/0.3/0.4/0.5 s y aumenta el daño físico que infliges en todas las formas un 2/4/6/8/10%." },
+          { id: "d_subtlety_d", name: "Sutileza", row: 1, col: 1, max: 3, current: 0, desc: "Reduce la amenaza generada por tus hechizos de Restauración un 10/20/30% y reduce la probabilidad de que tus hechizos sean disipados un 10/20/30%." },
+          { id: "d_natural_shape", name: "Cambio Natural", row: 1, col: 2, max: 3, current: 0, desc: "Reduce el coste de maná de todos los cambios de forma un 10/20/30%." },
+          { id: "d_intensity_d", name: "Intensidad", row: 2, col: 0, max: 3, current: 0, desc: "Permite que un 17/33/50% de tu regeneración de maná continúe mientras lanzas hechizos y hace que tu facultad Enfurecer genere al instante 4/7/10 p. de ira." },
+          { id: "d_omen_clarity", name: "Augurio de Claridad", row: 2, col: 1, max: 1, current: 0, desc: "Cada uno de los ataques cuerpo a cuerpo, lanzamientos de hechizos dañinos o sanaciones del druida tiene probabilidad de hacerle entrar en estado Lanzamiento libre, reduciendo el coste de maná, ira o energía de su siguiente facultad un 100%." },
+          { id: "d_master_shape", name: "Maestro Cambio Forma", row: 2, col: 2, max: 2, current: 0, reqId: "d_natural_shape", desc: "Otorga un efecto mientras estás en forma: Oso (+2/4% daño físico), Felino (+2/4% crítico), Lechúcico (+2/4% daño hechizos) y Árbol de vida (+2/4% sanación)." },
+          { id: "d_tranquil_spirit", name: "Espíritu Tranquilo", row: 3, col: 1, max: 5, current: 0, desc: "Reduce el coste de maná de tus hechizos Toque de sanación, Nutrir y Tranquilidad un 2/4/6/8/10%." },
+          { id: "d_imp_rejuv", name: "Rejuvenecimiento Mej.", row: 3, col: 2, max: 3, current: 0, desc: "Aumenta el efecto de tu hechizo Rejuvenecimiento un 5/10/15%." },
+          { id: "d_natures_swift_d", name: "Presteza Naturaleza", row: 4, col: 0, max: 1, current: 0, reqId: "d_intensity_d", desc: "Cuando se activa, tu siguiente hechizo de Naturaleza con un tiempo de lanzamiento base inferior a 10 s se convierte en un hechizo instantáneo." },
+          { id: "d_gift_nature", name: "Don de la Naturaleza", row: 4, col: 1, max: 5, current: 0, desc: "Aumenta el efecto de todos los hechizos de sanación un 2/4/6/8/10%." },
+          { id: "d_imp_tranq", name: "Tranquilidad Mej.", row: 4, col: 3, max: 2, current: 0, desc: "Reduce la amenaza generada por Tranquilidad un 50/100% y reduce su tiempo de reutilización un 30/60%." },
+          { id: "d_emp_touch", name: "Toque Potenciado", row: 5, col: 0, max: 2, current: 0, desc: "Tu hechizo Toque de sanación gana un 20/40% adicional y tu hechizo Nutrir gana un 10/20% adicional de tus efectos de bonus de sanación." },
+          { id: "d_natures_bounty", name: "Generosidad Naturaleza", row: 5, col: 2, max: 5, current: 0, reqId: "d_imp_rejuv", desc: "Aumenta la probabilidad de efecto crítico de tus hechizos Recrecimiento y Nutrir un 5/10/15/20/25%." },
+          { id: "d_living_spirit", name: "Espíritu Viviente", row: 6, col: 0, max: 3, current: 0, desc: "Aumenta tu espíritu total un 5/10/15%." },
+          { id: "d_swiftmend", name: "Alivio Presto", row: 6, col: 1, max: 1, current: 0, reqId: "d_gift_nature", desc: "Consume un efecto de Rejuvenecimiento o Recrecimiento en un objetivo amistoso para sanarlo al instante por una cantidad igual a 12 s de Rejuvenecimiento o 18 s de Recrecimiento." },
+          { id: "d_natural_perfect", name: "Perfección Natural", row: 6, col: 2, max: 3, current: 0, desc: "Tu probabilidad de golpe crítico con todos los hechizos aumenta un 1/2/3% y los golpes críticos contra ti te otorgan Perfección natural, reduciendo todo el daño recibido un 2/3/4% durante 8 s (se acumula 3 veces)." },
+          { id: "d_emp_rejuv", name: "Rejuvenec. Potenciado", row: 7, col: 1, max: 5, current: 0, desc: "Los efectos de bonus de sanación de tus efectos de sanación en el tiempo aumentan un 4/8/12/16/20%." },
+          { id: "d_living_seed", name: "Semilla Viviente", row: 7, col: 2, max: 3, current: 0, desc: "Cuando sanas críticamente a tu objetivo con Alivio presto, Recrecimiento, Nutrir o Toque de sanación, plantas una Semilla viviente en el objetivo por un 10/20/30% de la cantidad sanada. Florecerá cuando el objetivo sea atacado (dura 15 s)." },
+          { id: "d_revitalize", name: "Revitalizar", row: 8, col: 0, max: 3, current: 0, desc: "Tus pulsos de Rejuvenecimiento y Crecimiento salvaje tienen un 5/10/15% de probabilidad de restaurar 8 p. de energía, 4 p. de ira, un 1% de maná o 16 p. de poder rúnico por pulso." },
+          { id: "d_tree_of_life", name: "Árbol de Vida", row: 8, col: 1, max: 1, current: 0, reqId: "d_emp_rejuv", desc: "Adoptas la forma de Árbol de vida, aumentando la sanación recibida por todos los miembros del grupo y banda en 100 m un 6%, aumentando tu armadura un 240% y reduciendo el coste de maná de tus HoTs un 20%." },
+          { id: "d_imp_tree_life", name: "Árbol Vida Mej.", row: 8, col: 2, max: 3, current: 0, reqId: "d_tree_of_life", desc: "Aumenta tu armadura en Forma de árbol de vida un 67/133/200% y aumenta tu poder con hechizos en una cantidad igual al 5/10/15% de tu espíritu mientras estás en Forma de árbol de vida." },
+          { id: "d_imp_barkskin", name: "Piel de Corteza Mej.", row: 9, col: 0, max: 2, current: 0, desc: "Otorga un 8/16% de armadura adicional en Forma de oso y oso temible, aumenta la reducción de daño de Piel de corteza un 5/10% y reduce su probabilidad de ser disipado un 35/70%." },
+          { id: "d_gift_earthmother", name: "Don de la Madre Tierra", row: 9, col: 2, max: 5, current: 0, desc: "Aumenta tu celeridad total con hechizos un 2/4/6/8/10% y reduce el tiempo de reutilización base de tu hechizo Flor de vida un 2/4/6/8/10%." },
+          { id: "d_wild_growth", name: "Crecimiento Salvaje", row: 10, col: 1, max: 1, current: 0, reqId: "d_tree_of_life", desc: "Sana a hasta 5 miembros amistosos del grupo o banda en un radio de 15 m del objetivo durante 7 s. La cantidad sanada se aplica más rápido al principio y disminuye gradualmente." }
+        ]
+      }
     ]
   }
-};
+
 
 function renderClassSelector() {
   const selector = document.getElementById("class-selector");
