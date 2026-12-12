@@ -1498,6 +1498,100 @@ if (saveBtn) {
   saveBtn.onclick = saveCurrentBuild;
 }
 
+function formatRankDescription(talent) {
+  if (!talent.desc) return "";
+  if (talent.max === 1) return talent.desc;
+
+  // Busca patrones como "2/4/6/8/10" o "0.1/0.2/0.3" y extrae solo el valor del rango actual
+  return talent.desc.replace(/(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)+)/g, function(match) {
+    const parts = match.split("/");
+    const index = Math.min(talent.current - 1, parts.length - 1);
+    return parts[index] !== undefined ? parts[index] : match;
+  });
+}
+
+function showBuildSummary() {
+  const modal = document.getElementById("summary-modal");
+  const title = document.getElementById("sum-title");
+  const body = document.getElementById("sum-body");
+  if (!modal || !body) return;
+
+  const currentClass = CLASSES[currentClassKey];
+  const dist = currentClass.trees.map(function(t) { return t.points; }).join(" / ");
+  title.textContent = currentClass.name + " (" + dist + ")";
+  body.innerHTML = "";
+
+  if (pointsSpentTotal === 0) {
+    body.innerHTML = "<p>Aún no has asignado ningún punto de talento.</p>";
+    modal.classList.remove("modal-hidden");
+    return;
+  }
+
+  const activeAbilities = [];
+  const treeBonuses = [];
+
+  currentClass.trees.forEach(function(tree) {
+    const activeInTree = [];
+    tree.talents.forEach(function(t) {
+      if (t.current > 0) {
+        const cleanDesc = formatRankDescription(t);
+        if (t.max === 1) {
+          activeAbilities.push({ name: t.name, desc: cleanDesc });
+        } else {
+          activeInTree.push({ name: t.name, rank: t.current + "/" + t.max, desc: cleanDesc });
+        }
+      }
+    });
+    if (activeInTree.length > 0) {
+      treeBonuses.push({ treeName: tree.name, points: tree.points, items: activeInTree });
+    }
+  });
+
+  // 1. Mostrar facultades/talentos clave desbloqueados (1/1)
+  if (activeAbilities.length > 0) {
+    const h4 = document.createElement("h4");
+    h4.className = "sum-section-title";
+    h4.textContent = "Facultades y Talentos Clave (" + activeAbilities.length + ")";
+    body.appendChild(h4);
+
+    activeAbilities.forEach(function(ab) {
+      const div = document.createElement("div");
+      div.className = "sum-item";
+      div.innerHTML = "<strong>• " + ab.name + ":</strong> " + ab.desc;
+      body.appendChild(div);
+    });
+  }
+
+  // 2. Mostrar bonificaciones pasivas con el cálculo exacto del rango asignado
+  treeBonuses.forEach(function(group) {
+    const h4 = document.createElement("h4");
+    h4.className = "sum-section-title";
+    h4.textContent = "Rama " + group.treeName + " (" + group.points + " pts)";
+    body.appendChild(h4);
+
+    group.items.forEach(function(item) {
+      const div = document.createElement("div");
+      div.className = "sum-item";
+      div.innerHTML = "<strong>• " + item.name + " (" + item.rank + "):</strong> " + item.desc;
+      body.appendChild(div);
+    });
+  });
+
+  modal.classList.remove("modal-hidden");
+}
+
+const summaryBtn = document.getElementById("summary-btn");
+if (summaryBtn) {
+  summaryBtn.onclick = showBuildSummary;
+}
+
+const sumCloseBtn = document.getElementById("sum-close");
+if (sumCloseBtn) {
+  sumCloseBtn.onclick = function() {
+    document.getElementById("summary-modal").classList.add("modal-hidden");
+  };
+}
+
 renderClassSelector();
 renderSavedBuilds();
 render();
