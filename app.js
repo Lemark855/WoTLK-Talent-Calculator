@@ -1144,7 +1144,7 @@ grid.appendChild(cell);
 }
 treeDiv.appendChild(grid);
 container.appendChild(treeDiv);
-  requestAnimationFrame(function() { drawArrows(grid, tree); });
+  drawArrows(grid, tree);
 });
 }
 function checkDependency(tree, talent) {
