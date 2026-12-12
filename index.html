@@ -9,10 +9,7 @@
 <body>
   <header>
     <h1>Talentos WotLK 3.3.5a</h1>
-    
-    <!-- Selector de Clases -->
     <div id="class-selector" class="class-bar"></div>
-
     <div class="stats-bar">
       <div class="stat-item">Puntos: <strong id="points-left">71</strong></div>
       <div class="stat-item">Nivel: <strong id="req-level">10</strong></div>
@@ -22,6 +19,16 @@
   </header>
 
   <main id="trees-container"></main>
+
+  <div id="tooltip-panel" class="tooltip-hidden">
+    <div class="tooltip-header">
+      <strong id="tt-name">Nombre del Talento</strong>
+      <span id="tt-rank">0/5</span>
+      <button id="tt-close">✕</button>
+    </div>
+    <div id="tt-req" class="tooltip-req"></div>
+    <p id="tt-desc" class="tooltip-desc"></p>
+  </div>
 
   <script src="app.js"></script>
 </body>
