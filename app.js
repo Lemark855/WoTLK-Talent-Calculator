@@ -28,21 +28,102 @@ const CLASSES = {
     name: "Paladín",
     color: "#F58CBA",
     trees: [
-      { name: "Sagrado", points: 0, talents: [
-        { id: "p_foco", name: "Foco Espiritual", row: 0, col: 1, max: 5, current: 0 },
-        { id: "p_sello", name: "Sellos Puros", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Protección", points: 0, talents: [
-        { id: "p_div", name: "Fuerza Divina", row: 0, col: 1, max: 5, current: 0 },
-        { id: "p_antic", name: "Anticipación", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Reprensión", points: 0, talents: [
-        { id: "deflection", name: "Desvío", row: 0, col: 1, max: 5, current: 0 },
-        { id: "benediction", name: "Bendición", row: 0, col: 2, max: 5, current: 0 },
-        { id: "imp_judg", name: "Sentencia Mej.", row: 1, col: 0, max: 2, current: 0 },
-        { id: "heart_crusader", name: "Corazón Cruzado", row: 1, col: 1, max: 3, current: 0 },
-        { id: "seal_command", name: "Sello Orden", row: 2, col: 2, max: 1, current: 0, reqId: "heart_crusader" }
-      ]}
+      {
+        name: "Sagrado",
+        points: 0,
+        talents: [
+          { id: "h_spir_focus", name: "Foco Espiritual", row: 0, col: 1, max: 5, current: 0 },
+          { id: "h_seals_pure", name: "Sellos Puros", row: 0, col: 2, max: 5, current: 0 },
+          { id: "h_heal_light", name: "Luz Sanadora", row: 1, col: 0, max: 3, current: 0 },
+          { id: "h_div_int", name: "Intelecto Divino", row: 1, col: 1, max: 5, current: 0 },
+          { id: "h_unyield", name: "Fe Inquebrant.", row: 1, col: 2, max: 2, current: 0 },
+          { id: "h_aura_mast", name: "Maestría Auras", row: 2, col: 0, max: 1, current: 0 },
+          { id: "h_illum", name: "Iluminación", row: 2, col: 1, max: 5, current: 0 },
+          { id: "h_imp_loh", name: "Impos. Manos Mej.", row: 2, col: 2, max: 2, current: 0 },
+          { id: "h_imp_conc", name: "Aura Conc. Mej.", row: 3, col: 0, max: 3, current: 0 },
+          { id: "h_imp_bow", name: "Bend. Sabiduría Mej.", row: 3, col: 2, max: 2, current: 0 },
+          { id: "h_blessed_hands", name: "Manos Benditas", row: 3, col: 3, max: 2, current: 0 },
+          { id: "h_pure_heart", name: "Corazón Puro", row: 4, col: 0, max: 2, current: 0 },
+          { id: "h_div_favor", name: "Favor Divino", row: 4, col: 1, max: 1, current: 0, reqId: "h_illum" },
+          { id: "h_sanc_light", name: "Luz Santificada", row: 4, col: 2, max: 3, current: 0 },
+          { id: "h_purif_power", name: "Poder Purificador", row: 5, col: 0, max: 2, current: 0 },
+          { id: "h_holy_power", name: "Poder Sagrado", row: 5, col: 2, max: 5, current: 0 },
+          { id: "h_lights_grace", name: "Gracia de la Luz", row: 6, col: 0, max: 3, current: 0 },
+          { id: "h_holy_shock", name: "Choque Sagrado", row: 6, col: 1, max: 1, current: 0, reqId: "h_div_favor" },
+          { id: "h_blessed_life", name: "Vida Bendita", row: 6, col: 2, max: 3, current: 0 },
+          { id: "h_sacred_cleans", name: "Limpieza Sagrada", row: 7, col: 0, max: 3, current: 0 },
+          { id: "h_holy_guid", name: "Guía Sagrada", row: 7, col: 2, max: 5, current: 0 },
+          { id: "h_div_illum", name: "Iluminación Divina", row: 8, col: 0, max: 1, current: 0 },
+          { id: "h_judg_pure", name: "Sentencia Pura", row: 8, col: 2, max: 5, current: 0 },
+          { id: "h_inf_light", name: "Infusión de Luz", row: 9, col: 1, max: 2, current: 0, reqId: "h_holy_shock" },
+          { id: "h_enlight_judg", name: "Sentencias Ilum.", row: 9, col: 2, max: 2, current: 0 },
+          { id: "h_beacon", name: "Señal de la Luz", row: 10, col: 1, max: 1, current: 0 }
+        ]
+      },
+      {
+        name: "Protección",
+        points: 0,
+        talents: [
+          { id: "p_divinity", name: "Divinidad", row: 0, col: 1, max: 5, current: 0 },
+          { id: "p_div_str", name: "Fuerza Divina", row: 0, col: 2, max: 5, current: 0 },
+          { id: "p_stoicism", name: "Estoicismo", row: 1, col: 0, max: 3, current: 0 },
+          { id: "p_guard_favor", name: "Favor Guardián", row: 1, col: 1, max: 2, current: 0 },
+          { id: "p_antic", name: "Anticipación", row: 1, col: 2, max: 5, current: 0 },
+          { id: "p_div_sac", name: "Sacrificio Divino", row: 2, col: 0, max: 1, current: 0 },
+          { id: "p_imp_rf", name: "Furia Recta Mej.", row: 2, col: 1, max: 3, current: 0 },
+          { id: "p_toughness", name: "Consistencia", row: 2, col: 2, max: 5, current: 0 },
+          { id: "p_div_guard", name: "Guardián Divino", row: 3, col: 0, max: 2, current: 0, reqId: "p_div_sac" },
+          { id: "p_imp_hoj", name: "Martillo Just. Mej.", row: 3, col: 1, max: 2, current: 0 },
+          { id: "p_imp_devo", name: "Aura Devoción Mej.", row: 3, col: 2, max: 3, current: 0 },
+          { id: "p_bless_sanc", name: "Bend. Salvaguardia", row: 4, col: 1, max: 1, current: 0 },
+          { id: "p_reckoning", name: "Expiación", row: 4, col: 2, max: 5, current: 0 },
+          { id: "p_sacred_duty", name: "Deber Sagrado", row: 5, col: 0, max: 2, current: 0 },
+          { id: "p_one_hand", name: "Espec. 1 Mano", row: 5, col: 2, max: 3, current: 0 },
+          { id: "p_spir_attun", name: "Armonía Espiritual", row: 6, col: 0, max: 2, current: 0 },
+          { id: "p_holy_shield", name: "Escudo Sagrado", row: 6, col: 1, max: 1, current: 0, reqId: "p_bless_sanc" },
+          { id: "p_ardent_def", name: "Defensor Ardiente", row: 6, col: 2, max: 3, current: 0 },
+          { id: "p_redoubt", name: "Baluarte", row: 7, col: 0, max: 3, current: 0 },
+          { id: "p_comb_exp", name: "Pericia Combate", row: 7, col: 2, max: 3, current: 0 },
+          { id: "p_touched_light", name: "Tocado por la Luz", row: 8, col: 0, max: 3, current: 0 },
+          { id: "p_aveng_shield", name: "Escudo Vengador", row: 8, col: 1, max: 1, current: 0, reqId: "p_holy_shield" },
+          { id: "p_guarded_light", name: "Guía de la Luz", row: 8, col: 2, max: 2, current: 0 },
+          { id: "p_shield_temp", name: "Escudo Templario", row: 9, col: 1, max: 3, current: 0, reqId: "p_aveng_shield" },
+          { id: "p_judg_just", name: "Sentencias Justos", row: 9, col: 2, max: 2, current: 0 },
+          { id: "p_hammer_right", name: "Martillo Honrado", row: 10, col: 1, max: 1, current: 0 }
+        ]
+      },
+      {
+        name: "Reprensión",
+        points: 0,
+        talents: [
+          { id: "r_deflection", name: "Desvío", row: 0, col: 1, max: 5, current: 0 },
+          { id: "r_benediction", name: "Bendición", row: 0, col: 2, max: 5, current: 0 },
+          { id: "r_imp_judg", name: "Sentencias Mej.", row: 1, col: 0, max: 2, current: 0 },
+          { id: "r_heart_crus", name: "Corazón Cruzado", row: 1, col: 1, max: 3, current: 0 },
+          { id: "r_imp_boa", name: "Bend. Poderío Mej.", row: 1, col: 2, max: 2, current: 0 },
+          { id: "r_vindication", name: "Vindicación", row: 2, col: 0, max: 2, current: 0 },
+          { id: "r_conviction", name: "Convicción", row: 2, col: 1, max: 5, current: 0 },
+          { id: "r_seal_comm", name: "Sello de Orden", row: 2, col: 2, max: 1, current: 0 },
+          { id: "r_pursuit_just", name: "Búsqueda Justicia", row: 2, col: 3, max: 2, current: 0 },
+          { id: "r_eye_for_eye", name: "Ojo por Ojo", row: 3, col: 0, max: 2, current: 0 },
+          { id: "r_sanct_battle", name: "Santidad Batalla", row: 3, col: 2, max: 3, current: 0 },
+          { id: "r_crusade", name: "Cruzada", row: 3, col: 3, max: 3, current: 0 },
+          { id: "r_two_hand", name: "Espec. 2 Manos", row: 4, col: 0, max: 3, current: 0 },
+          { id: "r_sanct_ret", name: "Reprensión Santif.", row: 4, col: 2, max: 1, current: 0 },
+          { id: "r_vengeance", name: "Venganza", row: 5, col: 1, max: 3, current: 0, reqId: "r_conviction" },
+          { id: "r_div_purpose", name: "Propósito Divino", row: 5, col: 2, max: 2, current: 0 },
+          { id: "r_art_of_war", name: "El Arte de la Guerra", row: 6, col: 0, max: 2, current: 0 },
+          { id: "r_repentance", name: "Arrepentimiento", row: 6, col: 1, max: 1, current: 0 },
+          { id: "r_judg_wise", name: "Sentencias Sabios", row: 6, col: 2, max: 3, current: 0 },
+          { id: "r_fanaticism", name: "Fanatismo", row: 7, col: 1, max: 3, current: 0, reqId: "r_repentance" },
+          { id: "r_sanct_wrath", name: "Cólera Santificada", row: 7, col: 2, max: 2, current: 0 },
+          { id: "r_swift_ret", name: "Reprensión Presta", row: 8, col: 0, max: 3, current: 0 },
+          { id: "r_crus_strike", name: "Golpe de Cruzado", row: 8, col: 1, max: 1, current: 0 },
+          { id: "r_sheath_light", name: "Vaina de Luz", row: 8, col: 2, max: 3, current: 0 },
+          { id: "r_right_veng", name: "Venganza Honrada", row: 9, col: 1, max: 3, current: 0 },
+          { id: "r_div_storm", name: "Tormenta Divina", row: 10, col: 1, max: 1, current: 0 }
+        ]
+      }
     ]
   },
   hunter: {
