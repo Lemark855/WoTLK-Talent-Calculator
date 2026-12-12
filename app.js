@@ -1170,33 +1170,39 @@ function drawArrows(grid, tree) {
   const oldArrows = grid.querySelectorAll(".css-arrow");
   oldArrows.forEach(function(el) { el.remove(); });
 
+  let maxRow = 3;
+  tree.talents.forEach(function(t) {
+    if (t.row > maxRow) maxRow = t.row;
+  });
+  const totalRows = maxRow + 1;
+
+  // Cada celda ocupa 25% de ancho (4 columnas) y (100 / totalRows)% de alto
+  const colWidth = 25;
+  const rowHeight = 100 / totalRows;
+
   tree.talents.forEach(function(talent) {
     if (!talent.reqId) return;
-
-    const fromNode = grid.querySelector('[data-id="' + talent.reqId + '"]');
-    const toNode = grid.querySelector('[data-id="' + talent.id + '"]');
-    if (!fromNode || !toNode) return;
-
-    const x1 = fromNode.offsetLeft + (fromNode.offsetWidth / 2);
-    const y1 = fromNode.offsetTop + (fromNode.offsetHeight / 2);
-    const x2 = toNode.offsetLeft + (toNode.offsetWidth / 2);
-    const y2 = toNode.offsetTop + (toNode.offsetHeight / 2);
+    const parent = tree.talents.find(function(t) { return t.id === talent.reqId; });
+    if (!parent) return;
 
     const isUnlocked = checkDependency(tree, talent);
     const color = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#666666");
 
-    // 1. Si están en la misma fila (flecha puramente horizontal, ej. Maestro de necrófagos)
-    if (Math.abs(y1 - y2) < 5) {
-      const dir = x2 > x1 ? 1 : -1;
-      const startX = dir === 1 ? (fromNode.offsetLeft + fromNode.offsetWidth) : (toNode.offsetLeft + toNode.offsetWidth);
-      const endX = dir === 1 ? toNode.offsetLeft : fromNode.offsetLeft;
+    // Centros en porcentaje
+    const x1 = (parent.col + 0.5) * colWidth;
+    const y1 = (parent.row + 0.5) * rowHeight;
+    const x2 = (talent.col + 0.5) * colWidth;
+    const y2 = (talent.row + 0.5) * rowHeight;
 
+    // Caso 1: Misma fila (flecha horizontal, ej. Maestro de necrófagos)
+    if (parent.row === talent.row) {
+      const dir = talent.col > parent.col ? 1 : -1;
       const hLine = document.createElement("div");
       hLine.className = "css-arrow";
       hLine.style.position = "absolute";
-      hLine.style.left = startX + "px";
-      hLine.style.top = (y1 - 2) + "px";
-      hLine.style.width = Math.max(0, endX - startX) + "px";
+      hLine.style.left = (Math.min(x1, x2) + 8) + "%";
+      hLine.style.top = "calc(" + y1 + "% - 2px)";
+      hLine.style.width = (Math.abs(x2 - x1) - 16) + "%";
       hLine.style.height = "4px";
       hLine.style.backgroundColor = color;
       hLine.style.zIndex = "1";
@@ -1206,33 +1212,32 @@ function drawArrows(grid, tree) {
       const tip = document.createElement("div");
       tip.className = "css-arrow";
       tip.style.position = "absolute";
-      tip.style.top = (y2 - 6) + "px";
+      tip.style.top = "calc(" + y2 + "% - 6px)";
       tip.style.width = "0";
       tip.style.height = "0";
       tip.style.borderTop = "6px solid transparent";
       tip.style.borderBottom = "6px solid transparent";
       tip.style.zIndex = "3";
       tip.style.pointerEvents = "none";
-
       if (dir === 1) {
-        tip.style.left = (endX - 8) + "px";
+        tip.style.left = "calc(" + (x2 - 8) + "% - 8px)";
         tip.style.borderLeft = "8px solid " + color;
       } else {
-        tip.style.left = startX + "px";
+        tip.style.left = (x2 + 8) + "%";
         tip.style.borderRight = "8px solid " + color;
       }
       grid.appendChild(tip);
       return;
     }
 
-    // 2. Si están en columnas diferentes, dibuja el tramo horizontal en L
-    if (Math.abs(x1 - x2) >= 5) {
+    // Caso 2: Distinta columna (tramo horizontal en L desde el centro del padre)
+    if (parent.col !== talent.col) {
       const hLine = document.createElement("div");
       hLine.className = "css-arrow";
       hLine.style.position = "absolute";
-      hLine.style.left = (Math.min(x1, x2) - 2) + "px";
-      hLine.style.top = (y1 - 2) + "px";
-      hLine.style.width = (Math.abs(x2 - x1) + 4) + "px";
+      hLine.style.left = Math.min(x1, x2) + "%";
+      hLine.style.top = "calc(" + y1 + "% - 2px)";
+      hLine.style.width = Math.abs(x2 - x1) + "%";
       hLine.style.height = "4px";
       hLine.style.backgroundColor = color;
       hLine.style.zIndex = "1";
@@ -1240,17 +1245,17 @@ function drawArrows(grid, tree) {
       grid.appendChild(hLine);
     }
 
-    // 3. Tramo vertical hacia abajo y punta de flecha
-    const startY = Math.abs(x1 - x2) >= 5 ? y1 : (fromNode.offsetTop + fromNode.offsetHeight);
-    const endY = toNode.offsetTop;
+    // Caso 3: Tramo vertical hacia abajo y punta de flecha encima del talento destino
+    const startY = parent.col !== talent.col ? y1 : (y1 + rowHeight * 0.35);
+    const endY = y2 - rowHeight * 0.38;
 
     const vLine = document.createElement("div");
     vLine.className = "css-arrow";
     vLine.style.position = "absolute";
-    vLine.style.left = (x2 - 2) + "px";
-    vLine.style.top = startY + "px";
+    vLine.style.left = "calc(" + x2 + "% - 2px)";
+    vLine.style.top = startY + "%";
     vLine.style.width = "4px";
-    vLine.style.height = Math.max(0, endY - startY) + "px";
+    vLine.style.height = Math.max(0, endY - startY) + "%";
     vLine.style.backgroundColor = color;
     vLine.style.zIndex = "1";
     vLine.style.pointerEvents = "none";
@@ -1259,8 +1264,8 @@ function drawArrows(grid, tree) {
     const tip = document.createElement("div");
     tip.className = "css-arrow";
     tip.style.position = "absolute";
-    tip.style.left = (x2 - 6) + "px";
-    tip.style.top = (endY - 8) + "px";
+    tip.style.left = "calc(" + x2 + "% - 6px)";
+    tip.style.top = "calc(" + endY + "% - 6px)";
     tip.style.width = "0";
     tip.style.height = "0";
     tip.style.borderLeft = "6px solid transparent";
@@ -1271,7 +1276,6 @@ function drawArrows(grid, tree) {
     grid.appendChild(tip);
   });
 }
-
 
 function checkDependency(tree, talent) {
   if (!talent.reqId) return true;
@@ -1372,7 +1376,16 @@ if (resetBtn) {
     render();
   };
 }
-window.addEventListener("resize", render);
+let lastWidth = window.innerWidth;
+window.addEventListener("resize", function() {
+  if (window.innerWidth !== lastWidth) {
+    lastWidth = window.innerWidth;
+    document.querySelectorAll(".tree-grid").forEach(function(grid, idx) {
+      drawArrows(grid, CLASSES[currentClassKey].trees[idx]);
+    });
+  }
+});
+
 renderClassSelector();
 render();
 
