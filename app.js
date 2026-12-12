@@ -215,23 +215,109 @@ const CLASSES = {
       }
     ]
   },
-  hunter: {
+    hunter: {
     name: "Cazador",
     color: "#ABD473",
     trees: [
-      { name: "Bestias", points: 0, talents: [
-        { id: "h_hawk", name: "Halcón Mej.", row: 0, col: 1, max: 5, current: 0 },
-        { id: "h_end", name: "Entren. Robustez", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Puntería", points: 0, talents: [
-        { id: "h_conc", name: "Disparo Conmoc.", row: 0, col: 0, max: 2, current: 0 },
-        { id: "h_focus", name: "Puntería Focaliz.", row: 0, col: 1, max: 3, current: 0 },
-        { id: "h_lethal", name: "Disparos Letales", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Supervivencia", points: 0, talents: [
-        { id: "h_track", name: "Rastreo Mej.", row: 0, col: 0, max: 5, current: 0 },
-        { id: "h_hawk_eye", name: "Ojo de Halcón", row: 0, col: 1, max: 3, current: 0 }
-      ]}
+      {
+        name: "Bestias",
+        points: 0,
+        talents: [
+          { id: "h_imp_hawk", name: "Aspecto Halcón Mej.", row: 0, col: 1, max: 5, current: 0, desc: "Mientras Aspecto del halcón está activo, tus ataques a distancia normales tienen un 10% de probabilidad de aumentar la velocidad de ataque un 3/6/9/12/15% durante 12 s." },
+          { id: "h_end_train", name: "Entren. Robustez", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta la salud de tu mascota un 2/4/6/8/10% y tu salud total un 1/2/3/4/5%." },
+          { id: "h_focused_fire", name: "Fuego Enfocado", row: 1, col: 0, max: 2, current: 0, desc: "Todo el daño que infliges aumenta un 1/2% mientras tu mascota está activa, y la probabilidad de golpe crítico de Matar aumenta un 10/20%." },
+          { id: "h_imp_aspect_monkey", name: "Aspecto Mono Mej.", row: 1, col: 1, max: 3, current: 0, desc: "Aumenta el bonus de esquivar de tu Aspecto del mono y Aspecto del dracohalcón un 2/4/6%." },
+          { id: "h_thick_hide", name: "Pellejo Grueso", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta el índice de armadura de tus mascotas un 7/14/20% y tu armadura obtenida de objetos un 4/7/10%." },
+          { id: "h_imp_revive_pet", name: "Revivir Mascota Mej.", row: 1, col: 3, max: 2, current: 0, desc: "Reduce el tiempo de lanzamiento de Revivir mascota 3/6 s, el coste de maná un 20/40% y aumenta la salud con la que revive un 15/30%." },
+          { id: "h_pathfinding", name: "Desbravar", row: 2, col: 0, max: 2, current: 0, desc: "Aumenta el bonus de velocidad de tus Aspectos de guepardo y manada un 4/8% y aumenta tu velocidad montado un 5/10%." },
+          { id: "h_aspect_mastery", name: "Maestría Aspectos", row: 2, col: 1, max: 1, current: 0, desc: "Mejora tus aspectos: Víbora reduce menos daño, Mono reduce daño recibido un 5%, Halcón aumenta poder de ataque un 30% y Manada no atonta." },
+          { id: "h_unleashed_fury", name: "Furia Desatada", row: 2, col: 2, max: 5, current: 0, desc: "Aumenta el daño infligido por tus mascotas un 3/6/9/12/15%." },
+          { id: "h_imp_mend_pet", name: "Aliviar Mascota Mej.", row: 3, col: 1, max: 2, current: 0, desc: "Reduce el coste de maná de Aliviar mascota un 10/20% y le otorga un 25/50% de probabilidad de eliminar 1 maldición, enfermedad, magia o veneno en cada pulso." },
+          { id: "h_ferocity", name: "Ferocidad", row: 3, col: 2, max: 5, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus mascotas un 2/4/6/8/10%." },
+          { id: "h_spirit_bond", name: "Vínculo Espíritu", row: 4, col: 0, max: 2, current: 0, desc: "Mientras tu mascota está activa, ambos regeneráis un 1/2% de salud total cada 10 s y aumenta toda la sanación recibida por ambos un 5/10%." },
+          { id: "h_intimidation", name: "Intimidación", row: 4, col: 1, max: 1, current: 0, desc: "Ordena a tu mascota intimidar al objetivo, causando gran amenaza y aturdiéndolo durante 3 s." },
+          { id: "h_bestial_disc", name: "Disciplina Bestial", row: 4, col: 3, max: 2, current: 0, desc: "Aumenta la regeneración de enfoque de tus mascotas un 50/100%." },
+          { id: "h_animal_handler", name: "Adiestrador", row: 5, col: 0, max: 2, current: 0, desc: "Aumenta el poder de ataque de tu mascota un 5/10% y la duración de Llamada de maestro 3/6 s." },
+          { id: "h_frenzy", name: "Frenesí", row: 5, col: 2, max: 5, current: 0, reqId: "h_ferocity", desc: "Otorga a tu mascota un 20/40/60/80/100% de probabilidad de ganar un 30% de velocidad de ataque durante 8 s tras asestar un golpe crítico." },
+          { id: "h_ferocious_insp", name: "Inspiración Feroz", row: 6, col: 0, max: 3, current: 0, desc: "Todos los miembros del grupo y banda infligen un 1/2/3% más de daño durante 10 s tras un crítico de tu mascota. También aumenta el daño de Disparo Arcano y Firme un 3/6/9%." },
+          { id: "h_bestial_wrath", name: "Cólera de las Bestias", row: 6, col: 1, max: 1, current: 0, reqId: "h_intimidation", desc: "Enfurece a tu mascota aumentando su daño un 50% durante 10 s. Mientras está enfurecida es inmune a efectos de pérdida de control." },
+          { id: "h_catlike_reflex", name: "Reflejos Felinos", row: 6, col: 2, max: 3, current: 0, desc: "Aumenta tu probabilidad de esquivar un 1/2/3% y la de tu mascota un 3/6/9%. Reduce el tiempo de reutilización de Matar 10/20/30 s." },
+          { id: "h_invigoration", name: "Vigorización", row: 7, col: 0, max: 2, current: 0, desc: "Cuando tu mascota asesta un golpe crítico con una facultad especial, tienes un 50/100% de probabilidad de regenerar al instante un 1% de maná." },
+          { id: "h_serpents_swift", name: "Presteza Serpiente", row: 7, col: 2, max: 5, current: 0, desc: "Aumenta tu velocidad de ataque de combate a distancia un 4/8/12/16/20% y la velocidad de ataque cuerpo a cuerpo de tu mascota un 4/8/12/16/20%." },
+          { id: "h_longevity", name: "Longevidad", row: 8, col: 0, max: 3, current: 0, desc: "Reduce el tiempo de reutilización de Cólera de las bestias, Intimidación y las facultades especiales de tu mascota un 10/20/30%." },
+          { id: "h_beast_within", name: "La Bestia Interior", row: 8, col: 1, max: 1, current: 0, reqId: "h_bestial_wrath", desc: "Aumenta todo el daño que infliges un 10% y reduce el coste de maná de todos los hechizos un 50%. Cuando usas Cólera de las bestias, tú también te vuelves imparable 10 s." },
+          { id: "h_cobra_strikes", name: "Golpes de Cobra", row: 8, col: 2, max: 3, current: 0, desc: "Tus golpes críticos con Disparo Arcano, Disparo Firme o Matar tienen un 20/40/60% de probabilidad de hacer que los próximos 2 ataques especiales de tu mascota sean críticos." },
+          { id: "h_kindred_spirits", name: "Espíritus Afines", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta el daño de tu mascota un 4/8/12/16/20% y aumenta tu velocidad de movimiento y la de tu mascota un 2/4/6/8/10% mientras está activa." },
+          { id: "h_beast_mastery", name: "Maestría Bestias", row: 10, col: 1, max: 1, current: 0, desc: "Dominas el arte del entrenamiento de bestias, obteniendo la capacidad de domesticar mascotas exóticas y aumentando los puntos de talento de tu mascota en 4." }
+        ]
+      },
+      {
+        name: "Puntería",
+        points: 0,
+        talents: [
+          { id: "h_imp_conc", name: "Disparo Conmoc. Mej.", row: 0, col: 0, max: 2, current: 0, desc: "Aumenta la duración del efecto de atontamiento de tu Disparo de conmoción 1/2 s." },
+          { id: "h_focused_aim", name: "Puntería Focaliz.", row: 0, col: 1, max: 3, current: 0, desc: "Reduce el retraso sufrido al recibir daño mientras lanzas Disparo Firme un 23/46/70% y aumenta tu probabilidad de golpear un 1/2/3%." },
+          { id: "h_lethal_shots", name: "Disparos Letales", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta tu probabilidad de golpe crítico con armas a distancia un 1/2/3/4/5%." },
+          { id: "h_careful_aim", name: "Puntería Cuidadosa", row: 1, col: 0, max: 3, current: 0, desc: "Aumenta tu poder de ataque a distancia en una cantidad igual al 33/66/100% de tu intelecto total." },
+          { id: "h_imp_hm", name: "Marca Cazador Mej.", row: 1, col: 1, max: 3, current: 0, desc: "Aumenta el bonus de poder de ataque de tu Marca del cazador un 10/20/30% y reduce su coste de maná un 33/66/100%." },
+          { id: "h_mortal_shots", name: "Disparos Mortales", row: 1, col: 2, max: 5, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus facultades a distancia un 6/12/18/24/30%." },
+          { id: "h_go_for_throat", name: "A la Yugular", row: 2, col: 0, max: 2, current: 0, desc: "Tus golpes críticos a distancia hacen que tu mascota genere 25/50 p. de enfoque." },
+          { id: "h_imp_arcane", name: "Disparo Arcano Mej.", row: 2, col: 1, max: 3, current: 0, desc: "Aumenta el daño infligido por tu Disparo Arcano un 5/10/15%." },
+          { id: "h_aimed_shot", name: "Disparo de Puntería", row: 2, col: 2, max: 1, current: 0, reqId: "h_mortal_shots", desc: "Un disparo certero instantáneo que aumenta el daño a distancia y reduce la sanación recibida por el objetivo un 50% durante 10 s." },
+          { id: "h_rapid_killing", name: "Matanza Rápida", row: 2, col: 3, max: 2, current: 0, desc: "Reduce el CD de Fuego rápido 1/2 min. Tras matar a un objetivo que dé experiencia u honor, tu siguiente Disparo de puntería, Arcano o Quimera inflige un 10/20% más de daño." },
+          { id: "h_imp_stings", name: "Picaduras Mej.", row: 3, col: 1, max: 3, current: 0, desc: "Aumenta el daño de Picadura de serpiente y Picadura de dracoleón un 10/20/30%, el maná drenado por Víbora un 10/20/30% y reduce la probabilidad de disipación un 10/20/30%." },
+          { id: "h_efficiency", name: "Eficiencia", row: 3, col: 2, max: 5, current: 0, desc: "Reduce el coste de maná de tus disparos y picaduras un 3/6/9/12/15%." },
+          { id: "h_conc_barrage", name: "Tromba Conmocionante", row: 4, col: 0, max: 2, current: 0, desc: "Tus ataques con Disparo de quimera y Multidisparo tienen un 50/100% de probabilidad de atontar al objetivo durante 4 s." },
+          { id: "h_readiness", name: "Disposición", row: 4, col: 1, max: 1, current: 0, desc: "Cuando se activa, esta facultad termina inmediatamente el tiempo de reutilización de tus otras facultades de cazador." },
+          { id: "h_barrage", name: "Tromba", row: 4, col: 2, max: 3, current: 0, desc: "Aumenta el daño infligido por tus facultades Multidisparo, Disparo de puntería y Salva un 4/8/12%." },
+          { id: "h_combat_exp", name: "Experiencia Combate", row: 5, col: 0, max: 2, current: 0, desc: "Aumenta tu agilidad total un 2/4% y tu intelecto total un 3/6%." },
+          { id: "h_ranged_spec", name: "Espec. Armas Distancia", row: 5, col: 3, max: 3, current: 0, desc: "Aumenta el daño que infliges con armas a distancia un 1/3/5%." },
+          { id: "h_piercing_shots", name: "Disparos Perforantes", row: 6, col: 0, max: 3, current: 0, desc: "Tus golpes críticos con Disparo de puntería, Disparo Firme y Disparo de quimera hacen sangrar al objetivo por un 10/20/30% del daño infligido durante 8 s." },
+          { id: "h_trueshot_aura", name: "Aura de Disparo Certero", row: 6, col: 1, max: 1, current: 0, reqId: "h_readiness", desc: "Aumenta un 10% el poder de ataque de los miembros del grupo y banda en un radio de 100 m." },
+          { id: "h_imp_barrage", name: "Tromba Mej.", row: 6, col: 2, max: 3, current: 0, reqId: "h_barrage", desc: "Aumenta la probabilidad de golpe crítico de Multidisparo y Disparo de puntería un 4/8/12% y evita interrupciones por daño al canalizar Salva un 33/66/100%." },
+          { id: "h_master_marksman", name: "Maestro Tirador", row: 7, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de golpe crítico un 1/2/3/4/5% y reduce el coste de maná de Disparo Firme, Disparo de puntería y Disparo de quimera un 5/10/15/20/25%." },
+          { id: "h_rapid_recup", name: "Recuperación Rápida", row: 7, col: 2, max: 2, current: 0, desc: "Ganas un 2/4% de tu maná cada 3 s mientras estás bajo Fuego rápido, y obtienes un 1/2% de maná cada 2 s durante 6 s al activar Matanza rápida." },
+          { id: "h_wild_quiver", name: "Carcaj Salvaje", row: 8, col: 0, max: 3, current: 0, desc: "Tienes un 4/8/12% de probabilidad de disparar una flecha adicional con tus disparos automáticos que inflige un 80% de daño de Naturaleza." },
+          { id: "h_silencing_shot", name: "Disparo Silenciador", row: 8, col: 1, max: 1, current: 0, reqId: "h_master_marksman", desc: "Un disparo que inflige un 50% de daño con arma e interrumpe el lanzamiento de hechizos y silencia al objetivo durante 3 s." },
+          { id: "h_imp_steady", name: "Disparo Firme Mej.", row: 8, col: 2, max: 3, current: 0, desc: "Tus golpes con Disparo Firme tienen un 5/10/15% de probabilidad de aumentar el daño de tu siguiente Disparo de puntería, Arcano o Quimera un 15% y reducir su coste un 20%." },
+          { id: "h_marked_death", name: "Marcado para Morir", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta el daño infligido por tus disparos y facultades especiales de mascota sobre objetivos marcados un 1/2/3/4/5% y aumenta el daño crítico de Disparo de puntería, Firme, Quimera y Matar un 2/4/6/8/10%." },
+          { id: "h_chimera_shot", name: "Disparo de Quimera", row: 10, col: 1, max: 1, current: 0, desc: "Inflige un 125% de daño con arma, reinicia la duración de tu Picadura en el objetivo y activa un efecto extra según la picadura activa (Serpiente inflige daño extra)." }
+        ]
+      },
+      {
+        name: "Supervivencia",
+        points: 0,
+        talents: [
+          { id: "h_imp_tracking", name: "Rastreo Mej.", row: 0, col: 0, max: 5, current: 0, desc: "Mientras rastreas bestias, demonios, dragonantes, elementales, gigantes, humanoides o no-muertos, todo el daño infligido a esos tipos aumenta un 1/2/3/4/5%." },
+          { id: "h_hawk_eye", name: "Ojo de Halcón", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta el alcance de tus armas a distancia 2/4/6 m." },
+          { id: "h_savage_strikes", name: "Golpes Salvajes", row: 0, col: 2, max: 2, current: 0, desc: "Aumenta la probabilidad de golpe crítico de Golpe de raptor, Mordedura de mangosta y Contraataque un 10/20%." },
+          { id: "h_surefooted", name: "Pies de Plomo", row: 1, col: 0, max: 3, current: 0, desc: "Reduce la duración de los efectos de reducción de movimiento usados contra ti un 10/20/30%." },
+          { id: "h_entrapment", name: "Atrapamiento", row: 1, col: 1, max: 3, current: 0, desc: "Cuando tu Trampa de escarcha o Trampa de culebras se activa, atrapa a todos los objetivos afectados impidiendo que se muevan durante 2/3/4 s." },
+          { id: "h_trap_mastery", name: "Maestría Trampas", row: 1, col: 2, max: 3, current: 0, desc: "Aumenta la duración de Trampa congelante y de escarcha un 10/20/30%, el daño periódico de Inmolación y Explosiva un 10/20/30% e invoca 2/4/6 culebras extra." },
+          { id: "h_survival_inst", name: "Instintos Superv.", row: 1, col: 3, max: 2, current: 0, desc: "Reduce todo el daño recibido un 2/4% y aumenta la probabilidad de golpe crítico de Disparo Arcano, Disparo Firme y Disparo explosivo un 2/4%." },
+          { id: "h_survivalist", name: "Superviviente", row: 2, col: 0, max: 5, current: 0, desc: "Aumenta tu aguante total un 2/4/6/8/10%." },
+          { id: "h_scatter_shot", name: "Disparo Dispersión", row: 2, col: 1, max: 1, current: 0, desc: "Un disparo de corto alcance que inflige un 50% de daño con arma y desorienta al objetivo durante 4 s. Cualquier daño cancelará el efecto." },
+          { id: "h_deflection_h", name: "Desvío", row: 2, col: 2, max: 3, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3% y reduce la duración de todos los efectos de Desarmar usados contra ti un 16/25/50%." },
+          { id: "h_survival_tact", name: "Tácticas Superv.", row: 2, col: 3, max: 2, current: 0, desc: "Reduce la probabilidad de que te resistan Fingir muerte y todas las trampas un 2/4% y reduce el tiempo de reutilización de Separación 2/4 s." },
+          { id: "h_tnt", name: "TNT", row: 3, col: 1, max: 3, current: 0, desc: "Aumenta el daño infligido por Disparo explosivo, Trampa explosiva, Trampa de inmolación y Flecha negra un 2/4/6%." },
+          { id: "h_lock_and_load", name: "Bloquear y Cargar", row: 3, col: 3, max: 3, current: 0, desc: "Tienes un 33/66/100% de probabilidad cuando atrapas un objetivo con Trampa congelante o de escarcha, y un 2/4/6% con Flecha negra o Trampa explosiva, de hacer que tus próximos 2 Disparo Arcano o Explosivo no activen CD ni gasten maná." },
+          { id: "h_hunter_vs_wild", name: "Cazador vs Naturaleza", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta tu poder de ataque y el de tu mascota en una cantidad igual al 10/20/30% de tu aguante total." },
+          { id: "h_killer_instinct", name: "Instinto Asesino", row: 4, col: 1, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpe crítico con todos los ataques un 1/2/3%." },
+          { id: "h_counterattack", name: "Contraataque", row: 4, col: 2, max: 1, current: 0, reqId: "h_deflection_h", desc: "Un golpe disponible tras parar un ataque del oponente. Inflige daño e inmoviliza al objetivo durante 5 s." },
+          { id: "h_lightning_reflex", name: "Reflejos Relámpago", row: 5, col: 0, max: 5, current: 0, desc: "Aumenta tu agilidad total un 3/6/9/12/15%." },
+          { id: "h_resourcefulness", name: "Inventiva", row: 5, col: 2, max: 3, current: 0, desc: "Reduce el coste de maná de todas las trampas, facultades cuerpo a cuerpo y Flecha negra un 20/40/60% y reduce el tiempo de reutilización de todas las trampas y Flecha negra 2/4/6 s." },
+          { id: "h_expose_weakness", name: "Exponer Debilidad", row: 6, col: 0, max: 3, current: 0, reqId: "h_lightning_reflex", desc: "Tus golpes críticos a distancia tienen un 33/66/100% de probabilidad de otorgarte un bonus de poder de ataque igual al 25% de tu agilidad durante 7 s." },
+          { id: "h_wyvern_sting", name: "Picadura Dracoleón", row: 6, col: 1, max: 1, current: 0, reqId: "h_killer_instinct", desc: "Un disparo punzante que duerme al objetivo durante 30 s (6 s en PvP). Cualquier daño cancelará el sueño. Al despertar inflige daño de Naturaleza durante 6 s." },
+          { id: "h_thrill_hunt", name: "Emoción de la Caza", row: 6, col: 2, max: 3, current: 0, desc: "Otorga un 33/66/100% de probabilidad de recuperar el 40% del coste de maná de cualquier disparo que aseste un golpe crítico." },
+          { id: "h_master_tactician", name: "Maestro Táctico", row: 7, col: 0, max: 5, current: 0, desc: "Tus ataques a distancia exitosos tienen un 10% de probabilidad de aumentar tu probabilidad de golpe crítico con todos los ataques un 2/4/6/8/10% durante 8 s." },
+          { id: "h_noxious_stings", name: "Picaduras Nocivas", row: 7, col: 1, max: 3, current: 0, reqId: "h_wyvern_sting", desc: "Si disipan tu Picadura de dracoleón, el disipador queda afligido durante 10 s. Además, aumenta todo el daño infligido a objetivos afectados por tu Picadura de serpiente un 1/2/3%." },
+          { id: "h_point_no_escape", name: "Sin Escapatoria", row: 8, col: 0, max: 2, current: 0, desc: "Aumenta la probabilidad de golpe crítico de todos tus ataques sobre objetivos afectados por tu Trampa congelante, Trampa de escarcha o Flecha negra un 3/6%." },
+          { id: "h_black_arrow", name: "Flecha Negra", row: 8, col: 1, max: 1, current: 0, desc: "Dispara una Flecha negra al objetivo que aumenta todo el daño que le infliges un 6% e inflige daño de las Sombras durante 15 s. Comparte CD con trampas de Fuego." },
+          { id: "h_sniper_training", name: "Entren. Francotirador", row: 8, col: 3, max: 3, current: 0, desc: "Aumenta el daño de Matar un 5/10/15%, el crítico de Disparo mortal un 5/10/15% y tras estar quieto 6 s ganas un 2/4/6% de daño extra en Disparo Firme, de puntería, Negra y Explosivo durante 15 s." },
+          { id: "h_hunting_party", name: "Partida de Caza", row: 9, col: 2, max: 3, current: 0, reqId: "h_thrill_hunt", desc: "Aumenta tu agilidad total un 1/2/3% y tus golpes críticos con Disparo Arcano, Disparo explosivo y Disparo Firme tienen un 33/66/100% de probabilidad de otorgar Reabastecimiento a hasta 10 miembros de banda." },
+          { id: "h_explosive_shot", name: "Disparo Explosivo", row: 10, col: 1, max: 1, current: 0, reqId: "h_black_arrow", desc: "Disparas una carga explosiva al objetivo enemigo que inflige daño de Fuego inicialmente y cada segundo durante 2 s." }
+        ]
+      }
     ]
   },
   rogue: {
