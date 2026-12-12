@@ -1095,6 +1095,7 @@ function renderClassSelector() {
         currentClassKey = key;
         resetTalents();
         renderClassSelector();
+        renderSavedBuilds();
         render();
       }
     };
@@ -1385,7 +1386,119 @@ window.addEventListener("resize", function() {
     });
   }
 });
+const STORAGE_KEY = "wotlk_saved_builds_v1";
+
+function getSavedBuilds() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveCurrentBuild() {
+  if (pointsSpentTotal === 0) {
+    alert("Asigna al menos 1 punto de talento antes de guardar.");
+    return;
+  }
+
+  const currentClass = CLASSES[currentClassKey];
+  const dist = currentClass.trees.map(function(t) { return t.points; }).join("/");
+  const buildName = prompt("Nombre para este set de " + currentClass.name + " (" + dist + "):");
+
+  if (!buildName || buildName.trim() === "") return;
+
+  // Guardamos solo los IDs y puntos de los talentos que tienen > 0 puntos
+  const pointsMap = {};
+  currentClass.trees.forEach(function(tree) {
+    tree.talents.forEach(function(t) {
+      if (t.current > 0) {
+        pointsMap[t.id] = t.current;
+      }
+    });
+  });
+
+  const allBuilds = getSavedBuilds();
+  if (!allBuilds[currentClassKey]) {
+    allBuilds[currentClassKey] = [];
+  }
+
+  allBuilds[currentClassKey].push({
+    name: buildName.trim(),
+    dist: dist,
+    points: pointsMap
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(allBuilds));
+  renderSavedBuilds();
+}
+
+function loadBuild(build) {
+  resetTalents();
+  const currentClass = CLASSES[currentClassKey];
+
+  currentClass.trees.forEach(function(tree) {
+    tree.talents.forEach(function(t) {
+      if (build.points[t.id]) {
+        t.current = build.points[t.id];
+        tree.points += t.current;
+        pointsSpentTotal += t.current;
+      }
+    });
+  });
+
+  render();
+}
+
+function deleteBuild(index) {
+  const allBuilds = getSavedBuilds();
+  if (!allBuilds[currentClassKey]) return;
+
+  if (confirm("¿Eliminar este set guardado?")) {
+    allBuilds[currentClassKey].splice(index, 1);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(allBuilds));
+    renderSavedBuilds();
+  }
+}
+
+function renderSavedBuilds() {
+  const bar = document.getElementById("saved-builds-bar");
+  if (!bar) return;
+  bar.innerHTML = "";
+
+  const allBuilds = getSavedBuilds();
+  const classBuilds = allBuilds[currentClassKey] || [];
+
+  classBuilds.forEach(function(build, index) {
+    const chip = document.createElement("div");
+    chip.className = "build-chip";
+
+    const loadSpan = document.createElement("span");
+    loadSpan.className = "build-load";
+    loadSpan.textContent = build.name + " (" + build.dist + ")";
+    loadSpan.onclick = function() {
+      loadBuild(build);
+    };
+
+    const delSpan = document.createElement("span");
+    delSpan.className = "build-del";
+    delSpan.textContent = "✕";
+    delSpan.onclick = function() {
+      deleteBuild(index);
+    };
+
+    chip.appendChild(loadSpan);
+    chip.appendChild(delSpan);
+    bar.appendChild(chip);
+  });
+}
+
+const saveBtn = document.getElementById("save-btn");
+if (saveBtn) {
+  saveBtn.onclick = saveCurrentBuild;
+}
 
 renderClassSelector();
+renderSavedBuilds();
 render();
 
