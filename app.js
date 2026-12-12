@@ -8,20 +8,109 @@ const CLASSES = {
     name: "Guerrero",
     color: "#C79C6E",
     trees: [
-      { name: "Armas", points: 0, talents: [
-        { id: "w_hs", name: "Golpe Heroico", row: 0, col: 0, max: 3, current: 0 },
-        { id: "w_def", name: "Desvío", row: 0, col: 1, max: 5, current: 0 },
-        { id: "w_rend", name: "Desgarrar Mej.", row: 0, col: 2, max: 2, current: 0 }
-      ]},
-      { name: "Furia", points: 0, talents: [
-        { id: "w_arm", name: "Armado Dientes", row: 0, col: 0, max: 3, current: 0 },
-        { id: "w_boom", name: "Voz Retumbante", row: 0, col: 1, max: 2, current: 0 },
-        { id: "w_cruel", name: "Crueldad", row: 0, col: 2, max: 5, current: 0 }
-      ]},
-      { name: "Protección", points: 0, talents: [
-        { id: "w_br", name: "Ira Sangrienta", row: 0, col: 0, max: 2, current: 0 },
-        { id: "w_spec", name: "Especializ. Escudos", row: 0, col: 1, max: 5, current: 0 }
-      ]}
+      {
+        name: "Armas",
+        points: 0,
+        talents: [
+          { id: "w_imp_hs", name: "Golpe Heroico Mej.", row: 0, col: 0, max: 3, current: 0, desc: "Reduce el coste de ira de tu facultad Golpe heroico 1/2/3 p." },
+          { id: "w_deflect", name: "Desvío", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3/4/5%." },
+          { id: "w_imp_rend", name: "Desgarrar Mej.", row: 0, col: 2, max: 2, current: 0, desc: "Aumenta el daño de sangrado infligido por tu facultad Desgarrar un 10/20%." },
+          { id: "w_imp_charge", name: "Cargar Mej.", row: 1, col: 0, max: 2, current: 0, desc: "Aumenta la cantidad de ira generada por tu facultad Cargar 5/10 p." },
+          { id: "w_iron_will", name: "Voluntad Hierro", row: 1, col: 1, max: 3, current: 0, desc: "Reduce la duración de todos los efectos de Aturdimiento y Embelesamiento usados contra ti un 7/14/20%." },
+          { id: "w_tact_mast", name: "Maestría Táctica", row: 1, col: 2, max: 3, current: 0, desc: "Conservas hasta 5/10/15 p. de ira extra al cambiar de actitud y aumenta la amenaza generada por Sed de sangre y Golpe mortal en Actitud defensiva." },
+          { id: "w_imp_op", name: "Abrumar Mej.", row: 2, col: 0, max: 2, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tu facultad Abrumar un 25/50%." },
+          { id: "w_anger_mgmt", name: "Control de Ira", row: 2, col: 1, max: 1, current: 0, desc: "Genera 1 p. de ira cada 3 s." },
+          { id: "w_impale", name: "Empalar", row: 2, col: 2, max: 2, current: 0, desc: "Aumenta el bonus de daño de golpe crítico de tus facultades un 10/20%." },
+          { id: "w_deep_wounds", name: "Heridas Profundas", row: 2, col: 3, max: 3, current: 0, reqId: "w_impale", desc: "Tus golpes críticos hacen sangrar al objetivo por un 16/32/48% del daño medio de tu arma cuerpo a cuerpo durante 6 s." },
+          { id: "w_two_hand", name: "Espec. 2 Manos", row: 3, col: 1, max: 3, current: 0, desc: "Aumenta el daño que infliges con armas cuerpo a cuerpo de dos manos un 2/4/6%." },
+          { id: "w_taste_blood", name: "Gusto por Sangre", row: 3, col: 2, max: 3, current: 0, desc: "Cada vez que tu facultad Desgarrar inflige daño, tienes un 33/66/100% de probabilidad de activar el uso de Abrumar durante 9 s." },
+          { id: "w_poleaxe", name: "Espec. Hachas/Asta", row: 4, col: 0, max: 5, current: 0, desc: "Aumenta tu probabilidad de golpe crítico y el daño crítico con hachas y armas de asta un 1/2/3/4/5%." },
+          { id: "w_sweep_strikes", name: "Golpes Barridos", row: 4, col: 1, max: 1, current: 0, desc: "Tus próximos 5 ataques cuerpo a cuerpo golpean a un enemigo cercano adicional." },
+          { id: "w_mace_spec", name: "Espec. Mazas", row: 4, col: 2, max: 5, current: 0, desc: "Tus ataques con mazas ignoran hasta un 3/6/9/12/15% de la armadura de tu oponente." },
+          { id: "w_sword_spec", name: "Espec. Espadas", row: 4, col: 3, max: 5, current: 0, desc: "Otorga un 2/4/6/8/10% de probabilidad de conseguir un ataque extra sobre el mismo objetivo tras golpear con una espada." },
+          { id: "w_weap_mast", name: "Maestría Armas", row: 5, col: 0, max: 2, current: 0, desc: "Reduce la duración de los efectos de Desarmar usados contra ti un 25/50% y reduce la probabilidad de que tus ataques sean esquivados un 1/2%." },
+          { id: "w_imp_ham", name: "Seccionar Mej.", row: 5, col: 2, max: 3, current: 0, desc: "Otorga a tu facultad Seccionar un 5/10/15% de probabilidad de inmovilizar al objetivo durante 5 s." },
+          { id: "w_trauma", name: "Trauma", row: 5, col: 3, max: 2, current: 0, desc: "Tus golpes críticos cuerpo a cuerpo aumentan la efectividad de los efectos de sangrado en el objetivo un 15/30% durante 1 min." },
+          { id: "w_second_wind", name: "Segundo Aliento", row: 6, col: 0, max: 2, current: 0, desc: "Cuando te ves afectado por un efecto de Aturdimiento o Inmovilización, generas 10/20 p. de ira y un 5/10% de tu salud total durante 10 s." },
+          { id: "w_mortal_strike", name: "Golpe Mortal", row: 6, col: 1, max: 1, current: 0, reqId: "w_sweep_strikes", desc: "Un golpe brutal que inflige daño con arma más 380 p. (rango 8) y reduce la sanación recibida por el objetivo un 50% durante 10 s." },
+          { id: "w_str_arms", name: "Fuerza de Armas", row: 6, col: 2, max: 2, current: 0, desc: "Aumenta tu fuerza y aguante totales un 2/4% y tu pericia en 2/4." },
+          { id: "w_imp_slam", name: "Embate Mej.", row: 6, col: 3, max: 2, current: 0, desc: "Reduce el tiempo de lanzamiento de tu facultad Embate 0.5/1 s." },
+          { id: "w_juggernaut", name: "Fuerza Irresistible", row: 7, col: 0, max: 1, current: 0, desc: "Permite usar Cargar en combate (aumenta CD 5 s). Tras Cargar o Interceptar, tu siguiente Embate o Golpe mortal tiene un 25% más de crítico." },
+          { id: "w_imp_ms", name: "Golpe Mortal Mej.", row: 7, col: 1, max: 3, current: 0, reqId: "w_mortal_strike", desc: "Aumenta el daño infligido por tu facultad Golpe mortal un 3/6/10% y reduce su tiempo de reutilización 0.3/0.7/1 s." },
+          { id: "w_unrel_assault", name: "Asalto Implacable", row: 7, col: 2, max: 2, current: 0, desc: "Reduce el CD de Abrumar y Revancha 2/4 s y aumenta su daño un 10/20%. Si golpeas con Abrumar a un objetivo lanzando hechizos, reduce su daño mágico y sanación un 25/50% durante 6 s." },
+          { id: "w_sudden_death", name: "Muerte Súbita", row: 8, col: 0, max: 3, current: 0, desc: "Tus golpes cuerpo a cuerpo tienen un 3/6/9% de probabilidad de permitir usar Ejecutar sin importar la salud del objetivo y conservando 3/7/10 p. de ira." },
+          { id: "w_endless_rage", name: "Ira Interminable", row: 8, col: 1, max: 1, current: 0, desc: "Generas un 25% más de ira por el daño infligido." },
+          { id: "w_blood_frenzy", name: "Frenesí Sangriento", row: 8, col: 2, max: 2, current: 0, desc: "Aumenta tu velocidad de ataque un 5/10% y tus facultades Desgarrar y Heridas profundas aumentan todo el daño físico recibido por el objetivo un 2/4%." },
+          { id: "w_wreck_crew", name: "Equipo Demolición", row: 9, col: 1, max: 5, current: 0, desc: "Tus golpes críticos cuerpo a cuerpo te enfurecen, aumentando todo el daño infligido un 2/4/6/8/10% durante 12 s." },
+          { id: "w_bladestorm", name: "Filotormenta", row: 10, col: 1, max: 1, current: 0, desc: "Golpeas al instante a hasta 4 objetivos cercanos con Torbellino y realizas un Torbellino cada 1 s durante 6 s siendo inmune a pérdida de control (excepto Desarmar)." }
+        ]
+      },
+      {
+        name: "Furia",
+        points: 0,
+        talents: [
+          { id: "w_arm_teeth", name: "Armado Dientes", row: 0, col: 0, max: 3, current: 0, desc: "Aumenta tu poder de ataque en 1/2/3 por cada 108 p. de tu valor de armadura." },
+          { id: "w_boom_voice", name: "Voz Retumbante", row: 0, col: 1, max: 2, current: 0, desc: "Aumenta el alcance y la duración de tu Grito de batalla y Grito de orden un 25/50%." },
+          { id: "w_cruelty", name: "Crueldad", row: 0, col: 2, max: 5, current: 0, desc: "Aumenta tu probabilidad de lograr un golpe crítico con armas cuerpo a cuerpo un 1/2/3/4/5%." },
+          { id: "w_imp_demo", name: "Grito Desmoral. Mej.", row: 1, col: 1, max: 5, current: 0, desc: "Aumenta la reducción de poder de ataque cuerpo a cuerpo de tu Grito desmoralizador un 8/16/24/32/40%." },
+          { id: "w_unbridled", name: "Cólera Desenfrenada", row: 1, col: 2, max: 5, current: 0, desc: "Otorga una probabilidad de generar 1 p. de ira adicional cuando infliges daño cuerpo a cuerpo con un arma." },
+          { id: "w_imp_cleave", name: "Rajar Mej.", row: 2, col: 0, max: 3, current: 0, desc: "Aumenta el daño extra infligido por tu facultad Rajar un 40/80/120%." },
+          { id: "w_pierc_howl", name: "Aullido Perforador", row: 2, col: 1, max: 1, current: 0, desc: "Provoca que todos los enemigos en un radio de 10 m queden atontados, reduciendo su velocidad de movimiento un 50% durante 6 s." },
+          { id: "w_blood_craze", name: "Locura Sangrienta", row: 2, col: 2, max: 3, current: 0, desc: "Regenera un 2/4/6% de tu salud total durante 6 s tras recibir un golpe crítico." },
+          { id: "w_comm_pres", name: "Presencia Orden", row: 2, col: 3, max: 5, current: 0, desc: "Aumenta el bonus de poder de ataque de tu Grito de batalla y el bonus de salud de tu Grito de orden un 5/10/15/20/25%." },
+          { id: "w_dual_wield", name: "Espec. 2 Armas", row: 3, col: 0, max: 5, current: 0, desc: "Aumenta el daño infligido por tu arma secundaria un 5/10/15/20/25%." },
+          { id: "w_imp_exec", name: "Ejecutar Mej.", row: 3, col: 1, max: 2, current: 0, desc: "Reduce el coste de ira de tu facultad Ejecutar 2/5 p." },
+          { id: "w_enrage", name: "Enfurecer", row: 3, col: 2, max: 5, current: 0, desc: "Te otorga un 3/6/9/12/15% de probabilidad de recibir un 2/4/6/8/10% de bonus de daño físico durante 12 s tras recibir daño." },
+          { id: "w_precision", name: "Precisión", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpear con armas cuerpo a cuerpo un 1/2/3%." },
+          { id: "w_death_wish", name: "Deseo de Muerte", row: 4, col: 1, max: 1, current: 0, desc: "Cuando se activa, te enfurece aumentando el daño físico un 20% y haciéndote inmune a Miedo, pero aumenta el daño recibido un 5% durante 30 s." },
+          { id: "w_imp_intercept", name: "Interceptar Mej.", row: 4, col: 2, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tu facultad Interceptar 5/10 s." },
+          { id: "w_imp_berserk", name: "Ira Rabiosa Mej.", row: 5, col: 0, max: 2, current: 0, desc: "Tu facultad Ira rabiosa genera 10/20 p. de ira al usarla." },
+          { id: "w_flurry", name: "Aluvión", row: 5, col: 2, max: 5, current: 0, desc: "Aumenta tu velocidad de ataque un 5/10/15/20/25% para tus próximos 3 golpes tras lograr un golpe crítico cuerpo a cuerpo." },
+          { id: "w_intensify_rage", name: "Intensificar Ira", row: 6, col: 0, max: 3, current: 0, desc: "Reduce el tiempo de reutilización de Ira sangrienta, Ira rabiosa, Temeridad y Deseo de muerte un 11/22/33%." },
+          { id: "w_bloodthirst", name: "Sed de Sangre", row: 6, col: 1, max: 1, current: 0, reqId: "w_death_wish", desc: "Ataca al instante al objetivo infligiendo daño basado en tu poder de ataque y haciendo que tus próximos 3 ataques te sanen un 1% de salud máxima." },
+          { id: "w_imp_whirl", name: "Torbellino Mej.", row: 6, col: 3, max: 2, current: 0, desc: "Aumenta el daño de tu facultad Torbellino un 10/20%." },
+          { id: "w_furious_attacks", name: "Ataques Furiosos", row: 7, col: 0, max: 2, current: 0, desc: "Tus ataques automáticos cuerpo a cuerpo tienen probabilidad de reducir toda la sanación recibida por el objetivo un 25% durante 10 s (se acumula 2 veces)." },
+          { id: "w_imp_berserk_st", name: "Act. Rabiosa Mej.", row: 7, col: 3, max: 5, current: 0, desc: "Aumenta tu fuerza un 4/8/12/16/20% y reduce la amenaza generada un 2/4/6/8/10% mientras estás en Actitud rabiosa." },
+          { id: "w_heroic_fury", name: "Furia Heroica", row: 8, col: 0, max: 1, current: 0, desc: "Elimina todos los efectos de inmovilización y reinicia el tiempo de reutilización de tu facultad Interceptar." },
+          { id: "w_rampage", name: "Desenfreno", row: 8, col: 1, max: 1, current: 0, reqId: "w_bloodthirst", desc: "Aumenta un 5% la probabilidad de golpe crítico cuerpo a cuerpo y a distancia de todos los miembros del grupo y banda en un radio de 100 m." },
+          { id: "w_bloodsurge", name: "Oleada de Sangre", row: 8, col: 2, max: 3, current: 0, reqId: "w_bloodthirst", desc: "Tus golpes con Golpe heroico, Sed de sangre y Torbellino tienen un 7/13/20% de probabilidad de hacer que tu siguiente Embate sea instantáneo y gratuito." },
+          { id: "w_unending_fury", name: "Furia Interminable", row: 9, col: 1, max: 5, current: 0, desc: "Aumenta el daño infligido por tus facultades Embate, Torbellino y Sed de sangre un 2/4/6/8/10%." },
+          { id: "w_titans_grip", name: "Empuñadura Titán", row: 10, col: 1, max: 1, current: 0, desc: "Te permite equipar hachas, mazas y espadas de dos manos en una sola mano." }
+        ]
+      },
+      {
+        name: "Protección",
+        points: 0,
+        talents: [
+          { id: "w_imp_bloodrage", name: "Ira Sangrienta Mej.", row: 0, col: 0, max: 2, current: 0, desc: "Aumenta la ira instantánea y la generada por tu facultad Ira sangrienta un 25/50%." },
+          { id: "w_shield_spec", name: "Espec. Escudos", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de bloquear ataques con escudo un 1/2/3/4/5% y tienes un 20/40/60/80/100% de probabilidad de ganar 5 p. de ira al bloquear, esquivar o parar." },
+          { id: "w_imp_thunder", name: "Atronar Mej.", row: 0, col: 2, max: 3, current: 0, desc: "Reduce el coste de ira de Atronar 1/2/4 p., aumenta su daño un 10/20/30% y aumenta el efecto de ralentización de ataque un 4/7/10% adicional." },
+          { id: "w_incite", name: "Incitar", row: 1, col: 1, max: 3, current: 0, desc: "Aumenta la probabilidad de golpe crítico de tus facultades Golpe heroico, Atronar y Rajar un 5/10/15%." },
+          { id: "w_anticipation", name: "Anticipación", row: 1, col: 2, max: 5, current: 0, desc: "Aumenta tu probabilidad de esquivar un 1/2/3/4/5%." },
+          { id: "w_last_stand", name: "Última Carga", row: 2, col: 0, max: 1, current: 0, desc: "Cuando se activa, esta facultad te otorga temporalmente un 30% de tu salud máxima durante 20 s." },
+          { id: "w_imp_revenge", name: "Revancha Mej.", row: 2, col: 1, max: 2, current: 0, desc: "Aumenta el daño de tu facultad Revancha un 30/60% y hace que golpee a un objetivo adicional por un 50/100% del daño." },
+          { id: "w_shield_mast", name: "Maestría Escudos", row: 2, col: 2, max: 2, current: 0, desc: "Aumenta tu valor de bloqueo un 15/30% y reduce el tiempo de reutilización de Bloquear con escudo 10/20 s." },
+          { id: "w_toughness", name: "Consistencia", row: 2, col: 3, max: 5, current: 0, desc: "Aumenta el valor de armadura de los objetos un 2/4/6/8/10% y reduce la duración de efectos de reducción de movimiento un 6/12/18/24/30%." },
+          { id: "w_imp_spell_ref", name: "Reflejo Hechizos Mej.", row: 3, col: 0, max: 2, current: 0, desc: "Reduce la probabilidad de ser alcanzado por hechizos un 2/4% y refleja el primer hechizo lanzado contra los 2/4 miembros más cercanos del grupo." },
+          { id: "w_imp_disarm", name: "Desarmar Mej.", row: 3, col: 1, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tu facultad Desarmar 10/20 s y hace que el objetivo desarmado reciba un 5/10% más de daño." },
+          { id: "w_puncture", name: "Punzón", row: 3, col: 2, max: 3, current: 0, desc: "Reduce el coste de ira de tus facultades Hender armadura y Devastar 1/2/3 p." },
+          { id: "w_imp_disc", name: "Disciplinas Mej.", row: 4, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tus facultades Muro de escudo, Represalias y Temeridad 30/60 s." },
+          { id: "w_conc_blow", name: "Golpe de Conmoción", row: 4, col: 1, max: 1, current: 0, desc: "Aturde al oponente durante 5 s e inflige daño basado en tu poder de ataque." },
+          { id: "w_gag_order", name: "Orden Mordaza", row: 4, col: 2, max: 2, current: 0, desc: "Otorga a Zurrar y Lanzamiento heroico un 50/100% de probabilidad de silenciar al objetivo 3 s y aumenta el daño de Embate con escudo un 5/10%." },
+          { id: "w_one_hand_prot", name: "Espec. 1 Mano", row: 5, col: 2, max: 5, current: 0, desc: "Aumenta el daño físico que infliges cuando llevas equipada un arma cuerpo a cuerpo de una mano un 2/4/6/8/10%." },
+          { id: "w_imp_def_st", name: "Act. Defensiva Mej.", row: 6, col: 0, max: 2, current: 0, desc: "Mientras estás en Actitud defensiva, todo el daño con hechizos recibido se reduce un 3/6% y bloquear, parar o esquivar te enfurece un 5/10% de daño extra." },
+          { id: "w_vigilance", name: "Vigilancia", row: 6, col: 1, max: 1, current: 0, reqId: "w_conc_blow", desc: "Centra tu mirada protectora en un objetivo del grupo, reduciendo su daño recibido un 3%, transfiriéndote el 10% de su amenaza y reiniciando Provocar cuando le golpean." },
+          { id: "w_focused_rage", name: "Ira Enfocada", row: 6, col: 2, max: 3, current: 0, desc: "Reduce el coste de ira de todas las facultades ofensivas 1/2/3 p." },
+          { id: "w_vitality", name: "Vitalidad", row: 7, col: 1, max: 3, current: 0, desc: "Aumenta tu aguante total un 2/4/6%, tu fuerza total un 2/4/6% y tu pericia en 2/4/6." },
+          { id: "w_safeguard", name: "Salvaguardia", row: 7, col: 2, max: 2, current: 0, desc: "Reduce el daño recibido por el objetivo de tu facultad Intervenir un 15/30% durante 6 s." },
+          { id: "w_warbringer", name: "Belisario", row: 8, col: 0, max: 1, current: 0, desc: "Tus facultades Cargar, Interceptar e Intervenir ahora se pueden usar en combate y en cualquier actitud, además de eliminar efectos de reducción de movimiento." },
+          { id: "w_devastate", name: "Devastar", row: 8, col: 1, max: 1, current: 0, desc: "Hiende la armadura del objetivo causando el efecto Hender armadura y además inflige un 120% de daño con arma más daño extra por cada aplicación de Hender armadura." },
+          { id: "w_crit_block", name: "Bloqueo Crítico", row: 8, col: 2, max: 3, current: 0, desc: "Tus bloqueos exitosos tienen un 20/40/60% de probabilidad de bloquear el doble de la cantidad normal y aumenta el crítico de Embate con escudo un 5/10/15%." },
+          { id: "w_sword_board", name: "Espada y Escudo", row: 9, col: 1, max: 3, current: 0, reqId: "w_devastate", desc: "Aumenta el crítico de Devastar un 5/10/15% y cuando Devastar o Revancha infligen daño, tienes un 10/20/30% de probabilidad de reiniciar el CD de Embate con escudo y hacerlo gratis." },
+          { id: "w_damage_shield", name: "Escudo de Daño", row: 9, col: 2, max: 2, current: 0, desc: "Siempre que recibes daño cuerpo a cuerpo o bloqueas un ataque, infliges daño igual al 10/20% de tu valor de bloqueo." },
+          { id: "w_shockwave", name: "Ola de Choque", row: 10, col: 1, max: 1, current: 0, desc: "Envía una onda de fuerza en un cono frontal de 10 m, infligiendo daño basado en tu poder de ataque y aturdiendo a todos los enemigos durante 4 s." }
+        ]
+      }
     ]
   },
     paladin: {
