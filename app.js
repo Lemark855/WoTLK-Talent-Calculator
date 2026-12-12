@@ -1075,12 +1075,12 @@ const CLASSES = {
   },
   };
 
-
 function renderClassSelector() {
   const selector = document.getElementById("class-selector");
+  if (!selector) return;
   selector.innerHTML = "";
 
-  Object.keys(CLASSES).forEach((key) => {
+  Object.keys(CLASSES).forEach(function(key) {
     const cls = CLASSES[key];
     const btn = document.createElement("button");
     btn.className = "class-btn" + (key === currentClassKey ? " active" : "");
@@ -1090,7 +1090,7 @@ function renderClassSelector() {
       btn.style.color = cls.color;
     }
 
-    btn.onclick = () => {
+    btn.onclick = function() {
       if (currentClassKey !== key) {
         currentClassKey = key;
         resetTalents();
@@ -1103,131 +1103,68 @@ function renderClassSelector() {
 }
 
 const modeBtn = document.getElementById("mode-btn");
-modeBtn.onclick = () => {
-  isRemoveMode = !isRemoveMode;
-  modeBtn.textContent = isRemoveMode ? "- Restar" : "+ Sumar";
-  modeBtn.className = isRemoveMode ? "mode-remove" : "mode-add";
-};
+if (modeBtn) {
+  modeBtn.onclick = function() {
+    isRemoveMode = !isRemoveMode;
+    modeBtn.textContent = isRemoveMode ? "- Restar" : "+ Sumar";
+    modeBtn.className = isRemoveMode ? "mode-remove" : "mode-add";
+  };
+}
 
 function render() {
   const container = document.getElementById("trees-container");
-container.innerHTML = "";
-const currentClass = CLASSES[currentClassKey];
-document.getElementById("points-left").textContent = MAX_POINTS - pointsSpentTotal;
-document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 : pointsSpentTotal + 9;
-currentClass.trees.forEach((tree) => {
-const treeDiv = document.createElement("div");
-treeDiv.className = "talent-tree";
-treeDiv.innerHTML = `<h3 style="color: ${currentClass.color}">${tree.name} (${tree.points})</h3>`;
-const grid = document.createElement("div");
-grid.className = "tree-grid";
-const maxRow = Math.max(3, ...tree.talents.map(t => t.row));
-for (let r = 0; r <= maxRow; r++) {
-for (let c = 0; c < 4; c++) {
-const talent = tree.talents.find(t => t.row === r && t.col === c);
-const cell = document.createElement("div");
-if (talent) {
-  cell.setAttribute("data-id", talent.id);
-cell.className = "talent-node";
-const canUnlock = tree.points >= talent.row * 5 && checkDependency(tree, talent);
-if (talent.current === talent.max) cell.classList.add("maxed");
-else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
-cell.innerHTML = `<span>${talent.name}</span><span class="talent-points">${talent.current}/${talent.max}</span>`;
-cell.onclick = () => {
-if (isRemoveMode) removePoint(tree, talent);
-else addPoint(tree, talent);
-   showTooltip(tree, talent);
-};
-}
-grid.appendChild(cell);
-}
-}
-treeDiv.appendChild(grid);
-container.appendChild(treeDiv);
-  drawArrows(grid, tree);
-});
-}
-function checkDependency(tree, talent) {
-if (!talent.reqId) return true;
-const reqTalent = tree.talents.find(t => t.id === talent.reqId);
-return reqTalent && reqTalent.current === reqTalent.max;
-}
-function addPoint(tree, talent) {
-if (pointsSpentTotal >= MAX_POINTS) return;
-if (talent.current >= talent.max) return;
-if (tree.points < talent.row * 5) return;
-if (!checkDependency(tree, talent)) return;
-talent.current++;
-tree.points++;
-pointsSpentTotal++;
-render();
-}
-function removePoint(tree, talent) {
-if (talent.current <= 0) return;
-talent.current--;
-tree.points--;
-pointsSpentTotal--;
-if (!isTreeValid(tree)) {
-talent.current++;
-tree.points++;
-pointsSpentTotal++;
-return;
-}
-render();
-}
-function isTreeValid(tree) {
-let accumulated = 0;
-for (let r = 0; r <= 10; r++) {
-const rowTalents = tree.talents.filter(t => t.row === r);
-const rowPoints = rowTalents.reduce((sum, t) => sum + t.current, 0);
-if (rowPoints > 0 && accumulated < r * 5) return false;
-for (const t of rowTalents) {
-if (t.current > 0 && !checkDependency(tree, t)) return false;
-}
-accumulated += rowPoints;
-}
-return true;
-}
-function resetTalents() {
-pointsSpentTotal = 0;
-Object.values(CLASSES).forEach(cls => {
-cls.trees.forEach(tree => {
-tree.points = 0;
-tree.talents.forEach(t => t.current = 0);
-    document.getElementById("tooltip-panel").classList.add("tooltip-hidden");
-});
-});
-}
-document.getElementById("reset-btn").onclick = () => {
-resetTalents();
-render();
-};
-function showTooltip(tree, talent) {
-  const panel = document.getElementById("tooltip-panel");
-  document.getElementById("tt-name").textContent = talent.name;
-  document.getElementById("tt-rank").textContent = "Rango " + talent.current + "/" + talent.max;
+  if (!container) return;
+  container.innerHTML = "";
 
-  const reqDiv = document.getElementById("tt-req");
-  const missingPoints = (talent.row * 5) - tree.points;
-  let reqMessages = [];
+  const currentClass = CLASSES[currentClassKey];
+  document.getElementById("points-left").textContent = MAX_POINTS - pointsSpentTotal;
+  document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 : pointsSpentTotal + 9;
 
-  if (missingPoints > 0) {
-    reqMessages.push("Requiere " + (talent.row * 5) + " puntos en " + tree.name);
-  }
-  if (talent.reqId && !checkDependency(tree, talent)) {
-    const reqTalent = tree.talents.find(function(t) { return t.id === talent.reqId; });
-    if (reqTalent) {
-      reqMessages.push("Requiere " + reqTalent.max + " puntos en " + reqTalent.name);
+  currentClass.trees.forEach(function(tree) {
+    const treeDiv = document.createElement("div");
+    treeDiv.className = "talent-tree";
+    treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
+
+    const grid = document.createElement("div");
+    grid.className = "tree-grid";
+    grid.style.position = "relative";
+
+    let maxRow = 3;
+    tree.talents.forEach(function(t) {
+      if (t.row > maxRow) maxRow = t.row;
+    });
+
+    for (let r = 0; r <= maxRow; r++) {
+      for (let c = 0; c < 4; c++) {
+        const talent = tree.talents.find(function(t) { return t.row === r && t.col === c; });
+        const cell = document.createElement("div");
+
+        if (talent) {
+          cell.className = "talent-node";
+          cell.setAttribute("data-id", talent.id);
+          cell.style.zIndex = "2";
+          const canUnlock = tree.points >= talent.row * 5 && checkDependency(tree, talent);
+
+          if (talent.current === talent.max) cell.classList.add("maxed");
+          else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
+
+          cell.innerHTML = '<span>' + talent.name + '</span><span class="talent-points">' + talent.current + '/' + talent.max + '</span>';
+
+          cell.onclick = function() {
+            if (isRemoveMode) removePoint(tree, talent);
+            else addPoint(tree, talent);
+            showTooltip(tree, talent);
+          };
+        }
+        grid.appendChild(cell);
+      }
     }
-  }
 
-  reqDiv.textContent = reqMessages.join(" • ");
-  document.getElementById("tt-desc").textContent = talent.desc || "Sin descripción disponible aún.";
-  panel.classList.remove("tooltip-hidden");
+    treeDiv.appendChild(grid);
+    container.appendChild(treeDiv);
+    drawArrows(grid, tree);
+  });
 }
-
-document.getElementById("tt-close").onclick = function() {
-  document.getElementById("tooltip-panel").classList.add("tooltip-hidden");
 
 function drawArrows(grid, tree) {
   const oldArrows = grid.querySelectorAll(".css-arrow");
@@ -1254,7 +1191,6 @@ function drawArrows(grid, tree) {
     const isUnlocked = checkDependency(tree, talent);
     const color = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#666666");
 
-    // 1. Si están en columnas diferentes, dibuja el tramo horizontal superior
     if (Math.abs(x1 - x2) > 5 && Math.abs(y1 - y2) > 5) {
       const hLine = document.createElement("div");
       hLine.className = "css-arrow";
@@ -1269,7 +1205,6 @@ function drawArrows(grid, tree) {
       grid.appendChild(hLine);
     }
 
-    // 2. Si es conexión puramente horizontal (misma fila)
     if (Math.abs(y1 - y2) <= 5) {
       const dir = x2 > x1 ? 1 : -1;
       const startX = dir === 1 ? (fromRect.right - gridRect.left) : (toRect.right - gridRect.left);
@@ -1308,7 +1243,6 @@ function drawArrows(grid, tree) {
       return;
     }
 
-    // 3. Tramo vertical hacia abajo y punta de flecha
     const startY = Math.abs(x1 - x2) > 5 ? y1 : (fromRect.bottom - gridRect.top);
     const endY = toRect.top - gridRect.top;
 
@@ -1340,9 +1274,106 @@ function drawArrows(grid, tree) {
   });
 }
 
-  
-};
+function checkDependency(tree, talent) {
+  if (!talent.reqId) return true;
+  const reqTalent = tree.talents.find(function(t) { return t.id === talent.reqId; });
+  return reqTalent && reqTalent.current === reqTalent.max;
+}
 
+function addPoint(tree, talent) {
+  if (pointsSpentTotal >= MAX_POINTS) return;
+  if (talent.current >= talent.max) return;
+  if (tree.points < talent.row * 5) return;
+  if (!checkDependency(tree, talent)) return;
+
+  talent.current++;
+  tree.points++;
+  pointsSpentTotal++;
+  render();
+}
+
+function removePoint(tree, talent) {
+  if (talent.current <= 0) return;
+
+  talent.current--;
+  tree.points--;
+  pointsSpentTotal--;
+
+  if (!isTreeValid(tree)) {
+    talent.current++;
+    tree.points++;
+    pointsSpentTotal++;
+    return;
+  }
+  render();
+}
+
+function isTreeValid(tree) {
+  let accumulated = 0;
+  for (let r = 0; r <= 10; r++) {
+    const rowTalents = tree.talents.filter(function(t) { return t.row === r; });
+    const rowPoints = rowTalents.reduce(function(sum, t) { return sum + t.current; }, 0);
+    if (rowPoints > 0 && accumulated < r * 5) return false;
+    for (const t of rowTalents) {
+      if (t.current > 0 && !checkDependency(tree, t)) return false;
+    }
+    accumulated += rowPoints;
+  }
+  return true;
+}
+
+function resetTalents() {
+  pointsSpentTotal = 0;
+  Object.values(CLASSES).forEach(function(cls) {
+    cls.trees.forEach(function(tree) {
+      tree.points = 0;
+      tree.talents.forEach(function(t) { t.current = 0; });
+    });
+  });
+  const panel = document.getElementById("tooltip-panel");
+  if (panel) panel.classList.add("tooltip-hidden");
+}
+
+function showTooltip(tree, talent) {
+  const panel = document.getElementById("tooltip-panel");
+  if (!panel) return;
+  document.getElementById("tt-name").textContent = talent.name;
+  document.getElementById("tt-rank").textContent = "Rango " + talent.current + "/" + talent.max;
+
+  const reqDiv = document.getElementById("tt-req");
+  const missingPoints = (talent.row * 5) - tree.points;
+  let reqMessages = [];
+
+  if (missingPoints > 0) {
+    reqMessages.push("Requiere " + (talent.row * 5) + " puntos en " + tree.name);
+  }
+  if (talent.reqId && !checkDependency(tree, talent)) {
+    const reqTalent = tree.talents.find(function(t) { return t.id === talent.reqId; });
+    if (reqTalent) {
+      reqMessages.push("Requiere " + reqTalent.max + " puntos en " + reqTalent.name);
+    }
+  }
+
+  reqDiv.textContent = reqMessages.join(" • ");
+  document.getElementById("tt-desc").textContent = talent.desc || "Sin descripción disponible.";
+  panel.classList.remove("tooltip-hidden");
+}
+
+const closeBtn = document.getElementById("tt-close");
+if (closeBtn) {
+  closeBtn.onclick = function() {
+    document.getElementById("tooltip-panel").classList.add("tooltip-hidden");
+  };
+}
+
+const resetBtn = document.getElementById("reset-btn");
+if (resetBtn) {
+  resetBtn.onclick = function() {
+    resetTalents();
+    render();
+  };
+}
+window.addEventListener("resize", render);
 renderClassSelector();
 render();
 
