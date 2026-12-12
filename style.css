@@ -240,3 +240,41 @@ body {
 .talent-node {
   z-index: 2;
 }
+
+.btn-save {
+  background-color: #1565c0;
+  color: white;
+}
+
+.saved-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.build-chip {
+  background: #252529;
+  border: 1px solid #555;
+  border-radius: 16px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.build-load {
+  color: #ffd700;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.build-del {
+  color: #ff5252;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
