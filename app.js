@@ -1230,12 +1230,8 @@ document.getElementById("tt-close").onclick = function() {
   document.getElementById("tooltip-panel").classList.add("tooltip-hidden");
 
 function drawArrows(grid, tree) {
-  const existingSvg = grid.querySelector(".arrows-layer");
-  if (existingSvg) existingSvg.remove();
-
-  const SVG_NS = "http://www.org" + "/2000/svg";
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("class", "arrows-layer");
+  const oldArrows = grid.querySelectorAll(".css-arrow");
+  oldArrows.forEach(function(el) { el.remove(); });
 
   const gridRect = grid.getBoundingClientRect();
   if (gridRect.width === 0) return;
@@ -1256,39 +1252,92 @@ function drawArrows(grid, tree) {
     const y2 = toRect.top + toRect.height / 2 - gridRect.top;
 
     const isUnlocked = checkDependency(tree, talent);
-    const strokeColor = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#555555");
+    const color = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#666666");
 
-    const path = document.createElementNS(SVG_NS, "path");
-    let d = "";
-    if (Math.abs(x1 - x2) < 5 || Math.abs(y1 - y2) < 5) {
-      d = "M " + x1 + " " + y1 + " L " + x2 + " " + y2;
-    } else {
-      d = "M " + x1 + " " + y1 + " L " + x2 + " " + y1 + " L " + x2 + " " + y2;
+    // 1. Si están en columnas diferentes, dibuja el tramo horizontal superior
+    if (Math.abs(x1 - x2) > 5 && Math.abs(y1 - y2) > 5) {
+      const hLine = document.createElement("div");
+      hLine.className = "css-arrow";
+      hLine.style.position = "absolute";
+      hLine.style.left = Math.min(x1, x2) + "px";
+      hLine.style.top = (y1 - 2) + "px";
+      hLine.style.width = Math.abs(x2 - x1) + "px";
+      hLine.style.height = "4px";
+      hLine.style.backgroundColor = color;
+      hLine.style.zIndex = "1";
+      hLine.style.pointerEvents = "none";
+      grid.appendChild(hLine);
     }
 
-    path.setAttribute("d", d);
-    path.setAttribute("stroke", strokeColor);
-    path.setAttribute("stroke-width", "3");
-    path.setAttribute("fill", "none");
-    svg.appendChild(path);
-
-    const arrowTipY = y2 - (toRect.height / 2) - 2;
-    const arrowTipX = x2;
-    const polygon = document.createElementNS(SVG_NS, "polygon");
-
-    if (Math.abs(y1 - y2) < 5) {
+    // 2. Si es conexión puramente horizontal (misma fila)
+    if (Math.abs(y1 - y2) <= 5) {
       const dir = x2 > x1 ? 1 : -1;
-      const tipX = x2 - dir * (toRect.width / 2 + 2);
-      polygon.setAttribute("points", tipX + "," + y2 + " " + (tipX - dir * 8) + "," + (y2 - 5) + " " + (tipX - dir * 8) + "," + (y2 + 5));
-    } else {
-      polygon.setAttribute("points", arrowTipX + "," + arrowTipY + " " + (arrowTipX - 5) + "," + (arrowTipY - 8) + " " + (arrowTipX + 5) + "," + (arrowTipY - 8));
+      const startX = dir === 1 ? (fromRect.right - gridRect.left) : (toRect.right - gridRect.left);
+      const endX = dir === 1 ? (toRect.left - gridRect.left) : (fromRect.left - gridRect.left);
+
+      const hLine = document.createElement("div");
+      hLine.className = "css-arrow";
+      hLine.style.position = "absolute";
+      hLine.style.left = startX + "px";
+      hLine.style.top = (y1 - 2) + "px";
+      hLine.style.width = Math.max(0, endX - startX) + "px";
+      hLine.style.height = "4px";
+      hLine.style.backgroundColor = color;
+      hLine.style.zIndex = "1";
+      hLine.style.pointerEvents = "none";
+      grid.appendChild(hLine);
+
+      const tip = document.createElement("div");
+      tip.className = "css-arrow";
+      tip.style.position = "absolute";
+      tip.style.top = (y2 - 6) + "px";
+      tip.style.width = "0";
+      tip.style.height = "0";
+      tip.style.borderTop = "6px solid transparent";
+      tip.style.borderBottom = "6px solid transparent";
+      tip.style.zIndex = "3";
+      tip.style.pointerEvents = "none";
+      if (dir === 1) {
+        tip.style.left = (toRect.left - gridRect.left - 8) + "px";
+        tip.style.borderLeft = "8px solid " + color;
+      } else {
+        tip.style.left = (toRect.right - gridRect.left) + "px";
+        tip.style.borderRight = "8px solid " + color;
+      }
+      grid.appendChild(tip);
+      return;
     }
 
-    polygon.setAttribute("fill", strokeColor);
-    svg.appendChild(polygon);
-  });
+    // 3. Tramo vertical hacia abajo y punta de flecha
+    const startY = Math.abs(x1 - x2) > 5 ? y1 : (fromRect.bottom - gridRect.top);
+    const endY = toRect.top - gridRect.top;
 
-  grid.appendChild(svg);
+    const vLine = document.createElement("div");
+    vLine.className = "css-arrow";
+    vLine.style.position = "absolute";
+    vLine.style.left = (x2 - 2) + "px";
+    vLine.style.top = startY + "px";
+    vLine.style.width = "4px";
+    vLine.style.height = Math.max(0, endY - startY) + "px";
+    vLine.style.backgroundColor = color;
+    vLine.style.zIndex = "1";
+    vLine.style.pointerEvents = "none";
+    grid.appendChild(vLine);
+
+    const tip = document.createElement("div");
+    tip.className = "css-arrow";
+    tip.style.position = "absolute";
+    tip.style.left = (x2 - 6) + "px";
+    tip.style.top = (endY - 8) + "px";
+    tip.style.width = "0";
+    tip.style.height = "0";
+    tip.style.borderLeft = "6px solid transparent";
+    tip.style.borderRight = "6px solid transparent";
+    tip.style.borderTop = "8px solid " + color;
+    tip.style.zIndex = "3";
+    tip.style.pointerEvents = "none";
+    grid.appendChild(tip);
+  });
 }
 
   
