@@ -337,9 +337,9 @@ if (talent.current === talent.max) cell.classList.add("maxed");
 else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
 cell.innerHTML = `<span>${talent.name}</span><span class="talent-points">${talent.current}/${talent.max}</span>`;
 cell.onclick = () => {
-  showTooltip(tree, talent);
 if (isRemoveMode) removePoint(tree, talent);
 else addPoint(tree, talent);
+   showTooltip(tree, talent);
 };
 }
 grid.appendChild(cell);
