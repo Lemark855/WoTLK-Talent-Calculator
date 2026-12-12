@@ -1229,11 +1229,12 @@ function showTooltip(tree, talent) {
 document.getElementById("tt-close").onclick = function() {
   document.getElementById("tooltip-panel").classList.add("tooltip-hidden");
 
-  function drawArrows(grid, tree) {
+function drawArrows(grid, tree) {
   const existingSvg = grid.querySelector(".arrows-layer");
   if (existingSvg) existingSvg.remove();
 
-  const svg = document.createElementNS("http://w3.org", "svg");
+  const SVG_NS = "http://w3.org" + "/2000/svg";
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", "arrows-layer");
 
   const gridRect = grid.getBoundingClientRect();
@@ -1257,7 +1258,7 @@ document.getElementById("tt-close").onclick = function() {
     const isUnlocked = checkDependency(tree, talent);
     const strokeColor = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#555555");
 
-    const path = document.createElementNS("http://w3.org", "path");
+    const path = document.createElementNS(SVG_NS, "path");
     let d = "";
     if (Math.abs(x1 - x2) < 5 || Math.abs(y1 - y2) < 5) {
       d = "M " + x1 + " " + y1 + " L " + x2 + " " + y2;
@@ -1273,7 +1274,7 @@ document.getElementById("tt-close").onclick = function() {
 
     const arrowTipY = y2 - (toRect.height / 2) - 2;
     const arrowTipX = x2;
-    const polygon = document.createElementNS("http://w3.org", "polygon");
+    const polygon = document.createElementNS(SVG_NS, "polygon");
 
     if (Math.abs(y1 - y2) < 5) {
       const dir = x2 > x1 ? 1 : -1;
@@ -1289,6 +1290,7 @@ document.getElementById("tt-close").onclick = function() {
 
   grid.appendChild(svg);
 }
+
   
 };
 
