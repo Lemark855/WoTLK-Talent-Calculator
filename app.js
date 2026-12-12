@@ -1127,6 +1127,7 @@ for (let c = 0; c < 4; c++) {
 const talent = tree.talents.find(t => t.row === r && t.col === c);
 const cell = document.createElement("div");
 if (talent) {
+  cell.setAttribute("data-id", talent.id);
 cell.className = "talent-node";
 const canUnlock = tree.points >= talent.row * 5 && checkDependency(tree, talent);
 if (talent.current === talent.max) cell.classList.add("maxed");
@@ -1143,6 +1144,7 @@ grid.appendChild(cell);
 }
 treeDiv.appendChild(grid);
 container.appendChild(treeDiv);
+  requestAnimationFrame(function() { drawArrows(grid, tree); });
 });
 }
 function checkDependency(tree, talent) {
@@ -1226,7 +1228,70 @@ function showTooltip(tree, talent) {
 
 document.getElementById("tt-close").onclick = function() {
   document.getElementById("tooltip-panel").classList.add("tooltip-hidden");
+
+  function drawArrows(grid, tree) {
+  const existingSvg = grid.querySelector(".arrows-layer");
+  if (existingSvg) existingSvg.remove();
+
+  const svg = document.createElementNS("http://w3.org", "svg");
+  svg.setAttribute("class", "arrows-layer");
+
+  const gridRect = grid.getBoundingClientRect();
+  if (gridRect.width === 0) return;
+
+  tree.talents.forEach(function(talent) {
+    if (!talent.reqId) return;
+
+    const fromNode = grid.querySelector('[data-id="' + talent.reqId + '"]');
+    const toNode = grid.querySelector('[data-id="' + talent.id + '"]');
+    if (!fromNode || !toNode) return;
+
+    const fromRect = fromNode.getBoundingClientRect();
+    const toRect = toNode.getBoundingClientRect();
+
+    const x1 = fromRect.left + fromRect.width / 2 - gridRect.left;
+    const y1 = fromRect.top + fromRect.height / 2 - gridRect.top;
+    const x2 = toRect.left + toRect.width / 2 - gridRect.left;
+    const y2 = toRect.top + toRect.height / 2 - gridRect.top;
+
+    const isUnlocked = checkDependency(tree, talent);
+    const strokeColor = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#555555");
+
+    const path = document.createElementNS("http://w3.org", "path");
+    let d = "";
+    if (Math.abs(x1 - x2) < 5 || Math.abs(y1 - y2) < 5) {
+      d = "M " + x1 + " " + y1 + " L " + x2 + " " + y2;
+    } else {
+      d = "M " + x1 + " " + y1 + " L " + x2 + " " + y1 + " L " + x2 + " " + y2;
+    }
+
+    path.setAttribute("d", d);
+    path.setAttribute("stroke", strokeColor);
+    path.setAttribute("stroke-width", "3");
+    path.setAttribute("fill", "none");
+    svg.appendChild(path);
+
+    const arrowTipY = y2 - (toRect.height / 2) - 2;
+    const arrowTipX = x2;
+    const polygon = document.createElementNS("http://w3.org", "polygon");
+
+    if (Math.abs(y1 - y2) < 5) {
+      const dir = x2 > x1 ? 1 : -1;
+      const tipX = x2 - dir * (toRect.width / 2 + 2);
+      polygon.setAttribute("points", tipX + "," + y2 + " " + (tipX - dir * 8) + "," + (y2 - 5) + " " + (tipX - dir * 8) + "," + (y2 + 5));
+    } else {
+      polygon.setAttribute("points", arrowTipX + "," + arrowTipY + " " + (arrowTipX - 5) + "," + (arrowTipY - 8) + " " + (arrowTipX + 5) + "," + (arrowTipY - 8));
+    }
+
+    polygon.setAttribute("fill", strokeColor);
+    svg.appendChild(polygon);
+  });
+
+  grid.appendChild(svg);
+}
+  
 };
+
 renderClassSelector();
 render();
 
