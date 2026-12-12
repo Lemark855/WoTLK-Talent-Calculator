@@ -1170,9 +1170,6 @@ function drawArrows(grid, tree) {
   const oldArrows = grid.querySelectorAll(".css-arrow");
   oldArrows.forEach(function(el) { el.remove(); });
 
-  const gridRect = grid.getBoundingClientRect();
-  if (gridRect.width === 0) return;
-
   tree.talents.forEach(function(talent) {
     if (!talent.reqId) return;
 
@@ -1180,35 +1177,19 @@ function drawArrows(grid, tree) {
     const toNode = grid.querySelector('[data-id="' + talent.id + '"]');
     if (!fromNode || !toNode) return;
 
-    const fromRect = fromNode.getBoundingClientRect();
-    const toRect = toNode.getBoundingClientRect();
-
-    const x1 = fromRect.left + fromRect.width / 2 - gridRect.left;
-    const y1 = fromRect.top + fromRect.height / 2 - gridRect.top;
-    const x2 = toRect.left + toRect.width / 2 - gridRect.left;
-    const y2 = toRect.top + toRect.height / 2 - gridRect.top;
+    const x1 = fromNode.offsetLeft + (fromNode.offsetWidth / 2);
+    const y1 = fromNode.offsetTop + (fromNode.offsetHeight / 2);
+    const x2 = toNode.offsetLeft + (toNode.offsetWidth / 2);
+    const y2 = toNode.offsetTop + (toNode.offsetHeight / 2);
 
     const isUnlocked = checkDependency(tree, talent);
     const color = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#666666");
 
-    if (Math.abs(x1 - x2) > 5 && Math.abs(y1 - y2) > 5) {
-      const hLine = document.createElement("div");
-      hLine.className = "css-arrow";
-      hLine.style.position = "absolute";
-      hLine.style.left = Math.min(x1, x2) + "px";
-      hLine.style.top = (y1 - 2) + "px";
-      hLine.style.width = Math.abs(x2 - x1) + "px";
-      hLine.style.height = "4px";
-      hLine.style.backgroundColor = color;
-      hLine.style.zIndex = "1";
-      hLine.style.pointerEvents = "none";
-      grid.appendChild(hLine);
-    }
-
-    if (Math.abs(y1 - y2) <= 5) {
+    // 1. Si están en la misma fila (flecha puramente horizontal, ej. Maestro de necrófagos)
+    if (Math.abs(y1 - y2) < 5) {
       const dir = x2 > x1 ? 1 : -1;
-      const startX = dir === 1 ? (fromRect.right - gridRect.left) : (toRect.right - gridRect.left);
-      const endX = dir === 1 ? (toRect.left - gridRect.left) : (fromRect.left - gridRect.left);
+      const startX = dir === 1 ? (fromNode.offsetLeft + fromNode.offsetWidth) : (toNode.offsetLeft + toNode.offsetWidth);
+      const endX = dir === 1 ? toNode.offsetLeft : fromNode.offsetLeft;
 
       const hLine = document.createElement("div");
       hLine.className = "css-arrow";
@@ -1232,19 +1213,36 @@ function drawArrows(grid, tree) {
       tip.style.borderBottom = "6px solid transparent";
       tip.style.zIndex = "3";
       tip.style.pointerEvents = "none";
+
       if (dir === 1) {
-        tip.style.left = (toRect.left - gridRect.left - 8) + "px";
+        tip.style.left = (endX - 8) + "px";
         tip.style.borderLeft = "8px solid " + color;
       } else {
-        tip.style.left = (toRect.right - gridRect.left) + "px";
+        tip.style.left = startX + "px";
         tip.style.borderRight = "8px solid " + color;
       }
       grid.appendChild(tip);
       return;
     }
 
-    const startY = Math.abs(x1 - x2) > 5 ? y1 : (fromRect.bottom - gridRect.top);
-    const endY = toRect.top - gridRect.top;
+    // 2. Si están en columnas diferentes, dibuja el tramo horizontal en L
+    if (Math.abs(x1 - x2) >= 5) {
+      const hLine = document.createElement("div");
+      hLine.className = "css-arrow";
+      hLine.style.position = "absolute";
+      hLine.style.left = (Math.min(x1, x2) - 2) + "px";
+      hLine.style.top = (y1 - 2) + "px";
+      hLine.style.width = (Math.abs(x2 - x1) + 4) + "px";
+      hLine.style.height = "4px";
+      hLine.style.backgroundColor = color;
+      hLine.style.zIndex = "1";
+      hLine.style.pointerEvents = "none";
+      grid.appendChild(hLine);
+    }
+
+    // 3. Tramo vertical hacia abajo y punta de flecha
+    const startY = Math.abs(x1 - x2) >= 5 ? y1 : (fromNode.offsetTop + fromNode.offsetHeight);
+    const endY = toNode.offsetTop;
 
     const vLine = document.createElement("div");
     vLine.className = "css-arrow";
@@ -1273,6 +1271,7 @@ function drawArrows(grid, tree) {
     grid.appendChild(tip);
   });
 }
+
 
 function checkDependency(tree, talent) {
   if (!talent.reqId) return true;
