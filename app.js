@@ -1233,7 +1233,7 @@ function drawArrows(grid, tree) {
   const existingSvg = grid.querySelector(".arrows-layer");
   if (existingSvg) existingSvg.remove();
 
-  const SVG_NS = "http://w3.org" + "/2000/svg";
+  const SVG_NS = "http://www.org" + "/2000/svg";
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", "arrows-layer");
 
