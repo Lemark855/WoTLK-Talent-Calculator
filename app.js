@@ -1072,7 +1072,7 @@ const CLASSES = {
         ]
       }
     ]
-  }
+  };
 
 
 function renderClassSelector() {
