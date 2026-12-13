@@ -204,13 +204,13 @@ const CLASSES = {
           { id: "r_div_purpose", name: "Propósito Divino", icon: "spell_holy_divinepurpose", row: 5, col: 2, max: 2, current: 0, desc: "Reduce tu probabilidad de ser alcanzado por hechizos y ataques a distancia un 2/4% y otorga a Mano de libertad un 50/100% de probabilidad de eliminar efectos de Aturdimiento." },
           { id: "r_art_of_war", name: "El Arte de la Guerra", icon: "ability_paladin_artofwar", row: 6, col: 0, max: 2, current: 0, desc: "Aumenta el daño crítico de Sentencias, Golpe de cruzado y Tormenta divina un 5/10% y tus golpes críticos cuerpo a cuerpo hacen que tu siguiente Destello de Luz o Exorcismo sea instantáneo." },
           { id: "r_repentance", name: "Arrepentimiento", icon: "spell_holy_prayerofhealing", row: 6, col: 1, max: 1, current: 0, desc: "Pone al objetivo enemigo en estado de meditación, incapacitándolo hasta 1 min (6 s en PvP). El daño despierta al objetivo." },
-          { id: "r_judg_wise", name: "Sentencias Sabios", row: 6, col: 2, max: 3, current: 0, desc: "Tus Sentencias dañinas tienen un 33/66/100% de probabilidad de otorgar Reabastecimiento a hasta 10 miembros de banda y te otorgan al instante un 25% de tu maná base." },
+          { id: "r_judg_wise", name: "Sentencias Sabios", icon: "ability_paladin_judgementofthewise" , row: 6, col: 2, max: 3, current: 0, desc: "Tus Sentencias dañinas tienen un 33/66/100% de probabilidad de otorgar Reabastecimiento a hasta 10 miembros de banda y te otorgan al instante un 25% de tu maná base." },
           { id: "r_fanaticism", name: "Fanatismo", icon: "spell_holy_fanaticism", row: 7, col: 1, max: 3, current: 0, reqId: "r_repentance", desc: "Aumenta la probabilidad de golpe crítico de todas las Sentencias que puedan ser críticas un 6/12/18% y reduce la amenaza generada un 10/20/30%." },
           { id: "r_sanct_wrath", name: "Cólera Santificada", icon: "ability_paladin_sanctifiedwrath", row: 7, col: 2, max: 2, current: 0, desc: "Aumenta la probabilidad de crítico de Martillo de cólera un 25/50%, reduce el CD de Cólera vengativa 30/60 s y hace que el 25/50% de tu daño ignore efectos de reducción de daño." },
-          { id: "r_swift_ret", name: "Reprensión Presta", row: 8, col: 0, max: 3, current: 0, desc: "Tus auras también aumentan la velocidad de lanzamiento, cuerpo a cuerpo y a distancia un 1/2/3%." },
+          { id: "r_swift_ret", name: "Reprensión Presta", icon: "ability_paladin_swiftretribution", row: 8, col: 0, max: 3, current: 0, desc: "Tus auras también aumentan la velocidad de lanzamiento, cuerpo a cuerpo y a distancia un 1/2/3%." },
           { id: "r_crus_strike", name: "Golpe de Cruzado", icon: "spell_holy_crusaderstrike", row: 8, col: 1, max: 1, current: 0, desc: "Un golpe instantáneo que inflige un 75% de daño con arma." },
-          { id: "r_sheath_light", name: "Vaina de Luz", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta tu poder con hechizos en una cantidad igual al 10/20/30% de tu poder de ataque y tus sanaciones críticas sanan un 20/40/60% adicional durante 12 s." },
-          { id: "r_right_veng", name: "Venganza Honrada", row: 9, col: 1, max: 3, current: 0, desc: "Cuando tus Sentencias, Golpe de cruzado o Tormenta divina logran un golpe crítico, infligen un 10/20/30% de daño Sagrado extra durante 8 s." },
+          { id: "r_sheath_light", name: "Vaina de Luz", icon: "ability_paladin_sheathoflight", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta tu poder con hechizos en una cantidad igual al 10/20/30% de tu poder de ataque y tus sanaciones críticas sanan un 20/40/60% adicional durante 12 s." },
+          { id: "r_right_veng", name: "Venganza Honrada",icon: "ability_paladin_righteousvengeance", row: 9, col: 1, max: 3, current: 0, desc: "Cuando tus Sentencias, Golpe de cruzado o Tormenta divina logran un golpe crítico, infligen un 10/20/30% de daño Sagrado extra durante 8 s." },
           { id: "r_div_storm", name: "Tormenta Divina", icon: "ability_paladin_divinestorm", row: 10, col: 1, max: 1, current: 0, desc: "Un ataque con arma instantáneo que inflige un 110% de daño con arma a hasta 4 enemigos en un radio de 8 m y sana hasta a 3 miembros del grupo por el 25% del daño infligido." }
         ]
       }
@@ -1334,8 +1334,9 @@ function render() {
   currentClass.trees.forEach(function(tree) {
     const treeDiv = document.createElement("div");
     treeDiv.className = "talent-tree";
-         if (tree.bg) {
-      const bgBase = "https://zamimg.com" + "/images/wow/talents/backgrounds/classic/";
+          if (tree.bg) {
+      const host = "https://wow" + ".zamimg.com";
+      const bgBase = host + "/images/wow/talents/backgrounds/classic/";
       treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.72), rgba(15, 15, 18, 0.82)), url('" + bgBase + tree.bg + ".jpg')";
     }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
@@ -1373,8 +1374,9 @@ function render() {
           else if (talent.current > 0) cell.classList.add("has-points");
           else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
 
-                   if (talent.icon) {
-            const iconBase = "https://zamimg.com" + "/images/wow/icons/large/";
+                       if (talent.icon) {
+            const host = "https://wow" + ".zamimg.com";
+            const iconBase = host + "/images/wow/icons/large/";
             cell.classList.add("has-icon");
             cell.style.backgroundImage = "url('" + iconBase + talent.icon + ".jpg')";
           }
