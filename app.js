@@ -181,36 +181,37 @@ const CLASSES = {
           { id: "p_hammer_right", name: "Martillo Honrado", row: 10, col: 1, max: 1, current: 0, desc: "Golpea al objetivo actual y hasta a 2 objetivos cercanos más, infligiendo 4 veces el daño por segundo de tu arma principal como daño Sagrado." }
         ]
       },
-      {
+            {
         name: "Reprensión",
+        bg: "https://zamimg.com",
         points: 0,
         talents: [
-          { id: "r_deflection", name: "Desvío", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3/4/5%." },
-          { id: "r_benediction", name: "Bendición", row: 0, col: 2, max: 5, current: 0, desc: "Reduce el coste de maná de todos los hechizos instantáneos un 2/4/6/8/10%." },
-          { id: "r_imp_judg", name: "Sentencias Mej.", row: 1, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tus hechizos de Sentencia 1/2 s." },
-          { id: "r_heart_crus", name: "Corazón Cruzado", row: 1, col: 1, max: 3, current: 0, desc: "Además del efecto normal, tus Sentencias también aumentan la probabilidad de golpe crítico de todos los ataques contra ese objetivo un 1/2/3%." },
-          { id: "r_imp_boa", name: "Bend. Poderío Mej.", row: 1, col: 2, max: 2, current: 0, desc: "Aumenta el bonus de poder de ataque de tu Bendición de poderío un 12/25%." },
-          { id: "r_vindication", name: "Vindicación", row: 2, col: 0, max: 2, current: 0, desc: "Otorga a los ataques dañinos del paladín la probabilidad de reducir el poder de ataque del objetivo 23/46% (a nivel 80) durante 10 s." },
-          { id: "r_conviction", name: "Convicción", row: 2, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de lograr un golpe crítico con todos los hechizos y ataques un 1/2/3/4/5%." },
-          { id: "r_seal_comm", name: "Sello de Orden", row: 2, col: 2, max: 1, current: 0, desc: "Todos los ataques cuerpo a cuerpo infligen un 36% de daño de arma como daño Sagrado adicional y golpean hasta a 2 objetivos extra." },
-          { id: "r_pursuit_just", name: "Búsqueda Justicia", row: 2, col: 3, max: 2, current: 0, desc: "Reduce la duración de todos los efectos de Desarmar un 25/50% y aumenta la velocidad de movimiento y de montura un 8/15%." },
-          { id: "r_eye_for_eye", name: "Ojo por Ojo", row: 3, col: 0, max: 2, current: 0, desc: "Todos los golpes críticos contra ti infligen un 5/10% del daño recibido al atacante como daño Sagrado." },
-          { id: "r_sanct_battle", name: "Santidad Batalla", row: 3, col: 2, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpe crítico con hechizos y ataques cuerpo a cuerpo un 1/2/3% y aumenta el daño de Exorcismo y Golpe de cruzado un 5/10/15%." },
-          { id: "r_crusade", name: "Cruzada", row: 3, col: 3, max: 3, current: 0, desc: "Aumenta todo el daño infligido un 1/2/3% y todo el daño infligido contra humanoides, demonios, no-muertos y elementales un 1/2/3% adicional." },
-          { id: "r_two_hand", name: "Espec. 2 Manos", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta el daño que infliges con armas cuerpo a cuerpo de dos manos un 2/4/6%." },
-          { id: "r_sanct_ret", name: "Reprensión Santif.", row: 4, col: 2, max: 1, current: 0, desc: "Aumenta el daño infligido por Aura de reprensión un 50% y todo el daño causado por objetivos afectados por cualquiera de tus auras aumenta un 3%." },
-          { id: "r_vengeance", name: "Venganza", row: 5, col: 1, max: 3, current: 0, reqId: "r_conviction", desc: "Otorga un 1/2/3% de bonus de daño físico y Sagrado durante 30 s tras lograr un golpe crítico (se acumula hasta 3 veces)." },
-          { id: "r_div_purpose", name: "Propósito Divino", row: 5, col: 2, max: 2, current: 0, desc: "Reduce tu probabilidad de ser alcanzado por hechizos y ataques a distancia un 2/4% y otorga a Mano de libertad un 50/100% de probabilidad de eliminar efectos de Aturdimiento." },
-          { id: "r_art_of_war", name: "El Arte de la Guerra", row: 6, col: 0, max: 2, current: 0, desc: "Aumenta el daño crítico de Sentencias, Golpe de cruzado y Tormenta divina un 5/10% y tus golpes críticos cuerpo a cuerpo hacen que tu siguiente Destello de Luz o Exorcismo sea instantáneo." },
-          { id: "r_repentance", name: "Arrepentimiento", row: 6, col: 1, max: 1, current: 0, desc: "Pone al objetivo enemigo en estado de meditación, incapacitándolo hasta 1 min (6 s en PvP). El daño despierta al objetivo." },
+          { id: "r_deflection", name: "Desvío", icon: "ability_parry", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3/4/5%." },
+          { id: "r_benediction", name: "Bendición", icon: "spell_frost_windwalkon", row: 0, col: 2, max: 5, current: 0, desc: "Reduce el coste de maná de todos los hechizos instantáneos un 2/4/6/8/10%." },
+          { id: "r_imp_judg", name: "Sentencias Mej.", icon: "spell_holy_righteousfury", row: 1, col: 0, max: 2, current: 0, desc: "Reduce el tiempo de reutilización de tus hechizos de Sentencia 1/2 s." },
+          { id: "r_heart_crus", name: "Corazón Cruzado", icon: "spell_holy_holysmite", row: 1, col: 1, max: 3, current: 0, desc: "Además del efecto normal, tus Sentencias también aumentan la probabilidad de golpe crítico de todos los ataques contra ese objetivo un 1/2/3%." },
+          { id: "r_imp_boa", name: "Bend. Poderío Mej.", icon: "spell_holy_fistofjustice", row: 1, col: 2, max: 2, current: 0, desc: "Aumenta el bonus de poder de ataque de tu Bendición de poderío un 12/25%." },
+          { id: "r_vindication", name: "Vindicación", icon: "spell_holy_vindication", row: 2, col: 0, max: 2, current: 0, desc: "Otorga a los ataques dañinos del paladín la probabilidad de reducir el poder de ataque del objetivo 23/46% (a nivel 80) durante 10 s." },
+          { id: "r_conviction", name: "Convicción", icon: "spell_holy_retributionaura", row: 2, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de lograr un golpe crítico con todos los hechizos y ataques un 1/2/3/4/5%." },
+          { id: "r_seal_comm", name: "Sello de Orden", icon: "ability_warrior_innerrage", row: 2, col: 2, max: 1, current: 0, desc: "Todos los ataques cuerpo a cuerpo infligen un 36% de daño de arma como daño Sagrado adicional y golpean hasta a 2 objetivos extra." },
+          { id: "r_pursuit_just", name: "Búsqueda Justicia", icon: "spell_holy_persuitofjustice", row: 2, col: 3, max: 2, current: 0, desc: "Reduce la duración de todos los efectos de Desarmar un 25/50% y aumenta la velocidad de movimiento y de montura un 8/15%." },
+          { id: "r_eye_for_eye", name: "Ojo por Ojo", icon: "spell_holy_eyeforaneye", row: 3, col: 0, max: 2, current: 0, desc: "Todos los golpes críticos contra ti infligen un 5/10% del daño recibido al atacante como daño Sagrado." },
+          { id: "r_sanct_battle", name: "Santidad Batalla", icon: "spell_holy_holynova", row: 3, col: 2, max: 3, current: 0, desc: "Aumenta tu probabilidad de golpe crítico con hechizos y ataques cuerpo a cuerpo un 1/2/3% y aumenta el daño de Exorcismo y Golpe de cruzado un 5/10/15%." },
+          { id: "r_crusade", name: "Cruzada", icon: "spell_holy_crusade", row: 3, col: 3, max: 3, current: 0, desc: "Aumenta todo el daño infligido un 1/2/3% y todo el daño infligido contra humanoides, demonios, no-muertos y elementales un 1/2/3% adicional." },
+          { id: "r_two_hand", name: "Espec. 2 Manos", icon: "inv_hammer_04", row: 4, col: 0, max: 3, current: 0, desc: "Aumenta el daño que infliges con armas cuerpo a cuerpo de dos manos un 2/4/6%." },
+          { id: "r_sanct_ret", name: "Reprensión Santif.", icon: "spell_holy_mindvision", row: 4, col: 2, max: 1, current: 0, desc: "Aumenta el daño infligido por Aura de reprensión un 50% y todo el daño causado por objetivos afectados por cualquiera de tus auras aumenta un 3%." },
+          { id: "r_vengeance", name: "Venganza", icon: "ability_racial_avatar", row: 5, col: 1, max: 3, current: 0, reqId: "r_conviction", desc: "Otorga un 1/2/3% de bonus de daño físico y Sagrado durante 30 s tras lograr un golpe crítico (se acumula hasta 3 veces)." },
+          { id: "r_div_purpose", name: "Propósito Divino", icon: "spell_holy_divinepurpose", row: 5, col: 2, max: 2, current: 0, desc: "Reduce tu probabilidad de ser alcanzado por hechizos y ataques a distancia un 2/4% y otorga a Mano de libertad un 50/100% de probabilidad de eliminar efectos de Aturdimiento." },
+          { id: "r_art_of_war", name: "El Arte de la Guerra", icon: "ability_paladin_artofwar", row: 6, col: 0, max: 2, current: 0, desc: "Aumenta el daño crítico de Sentencias, Golpe de cruzado y Tormenta divina un 5/10% y tus golpes críticos cuerpo a cuerpo hacen que tu siguiente Destello de Luz o Exorcismo sea instantáneo." },
+          { id: "r_repentance", name: "Arrepentimiento", icon: "spell_holy_prayerofhealing", row: 6, col: 1, max: 1, current: 0, desc: "Pone al objetivo enemigo en estado de meditación, incapacitándolo hasta 1 min (6 s en PvP). El daño despierta al objetivo." },
           { id: "r_judg_wise", name: "Sentencias Sabios", row: 6, col: 2, max: 3, current: 0, desc: "Tus Sentencias dañinas tienen un 33/66/100% de probabilidad de otorgar Reabastecimiento a hasta 10 miembros de banda y te otorgan al instante un 25% de tu maná base." },
-          { id: "r_fanaticism", name: "Fanatismo", row: 7, col: 1, max: 3, current: 0, reqId: "r_repentance", desc: "Aumenta la probabilidad de golpe crítico de todas las Sentencias que puedan ser críticas un 6/12/18% y reduce la amenaza generada un 10/20/30%." },
-          { id: "r_sanct_wrath", name: "Cólera Santificada", row: 7, col: 2, max: 2, current: 0, desc: "Aumenta la probabilidad de crítico de Martillo de cólera un 25/50%, reduce el CD de Cólera vengativa 30/60 s y hace que el 25/50% de tu daño ignore efectos de reducción de daño." },
+          { id: "r_fanaticism", name: "Fanatismo", icon: "spell_holy_fanaticism", row: 7, col: 1, max: 3, current: 0, reqId: "r_repentance", desc: "Aumenta la probabilidad de golpe crítico de todas las Sentencias que puedan ser críticas un 6/12/18% y reduce la amenaza generada un 10/20/30%." },
+          { id: "r_sanct_wrath", name: "Cólera Santificada", icon: "ability_paladin_sanctifiedwrath", row: 7, col: 2, max: 2, current: 0, desc: "Aumenta la probabilidad de crítico de Martillo de cólera un 25/50%, reduce el CD de Cólera vengativa 30/60 s y hace que el 25/50% de tu daño ignore efectos de reducción de daño." },
           { id: "r_swift_ret", name: "Reprensión Presta", row: 8, col: 0, max: 3, current: 0, desc: "Tus auras también aumentan la velocidad de lanzamiento, cuerpo a cuerpo y a distancia un 1/2/3%." },
-          { id: "r_crus_strike", name: "Golpe de Cruzado", row: 8, col: 1, max: 1, current: 0, desc: "Un golpe instantáneo que inflige un 75% de daño con arma." },
+          { id: "r_crus_strike", name: "Golpe de Cruzado", icon: "spell_holy_crusaderstrike", row: 8, col: 1, max: 1, current: 0, desc: "Un golpe instantáneo que inflige un 75% de daño con arma." },
           { id: "r_sheath_light", name: "Vaina de Luz", row: 8, col: 2, max: 3, current: 0, desc: "Aumenta tu poder con hechizos en una cantidad igual al 10/20/30% de tu poder de ataque y tus sanaciones críticas sanan un 20/40/60% adicional durante 12 s." },
           { id: "r_right_veng", name: "Venganza Honrada", row: 9, col: 1, max: 3, current: 0, desc: "Cuando tus Sentencias, Golpe de cruzado o Tormenta divina logran un golpe crítico, infligen un 10/20/30% de daño Sagrado extra durante 8 s." },
-          { id: "r_div_storm", name: "Tormenta Divina", row: 10, col: 1, max: 1, current: 0, desc: "Un ataque con arma instantáneo que inflige un 110% de daño con arma a hasta 4 enemigos en un radio de 8 m y sana hasta a 3 miembros del grupo por el 25% del daño infligido." }
+          { id: "r_div_storm", name: "Tormenta Divina", icon: "ability_paladin_divinestorm", row: 10, col: 1, max: 1, current: 0, desc: "Un ataque con arma instantáneo que inflige un 110% de daño con arma a hasta 4 enemigos en un radio de 8 m y sana hasta a 3 miembros del grupo por el 25% del daño infligido." }
         ]
       }
     ]
@@ -1333,6 +1334,9 @@ function render() {
   currentClass.trees.forEach(function(tree) {
     const treeDiv = document.createElement("div");
     treeDiv.className = "talent-tree";
+        if (tree.bg) {
+      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.78), rgba(15, 15, 18, 0.85)), url('" + tree.bg + "')";
+    }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
 
     const grid = document.createElement("div");
@@ -1364,6 +1368,14 @@ function render() {
             else addPoint(tree, talent);
             showTooltip(tree, talent);
           };
+                    if (talent.current === talent.max) cell.classList.add("maxed");
+          else if (talent.current > 0) cell.classList.add("has-points");
+          else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
+
+          if (talent.icon) {
+            cell.classList.add("has-icon");
+            cell.style.backgroundImage = "url('https://zamimg.com" + talent.icon + ".jpg')";
+          }
         }
         grid.appendChild(cell);
       }
