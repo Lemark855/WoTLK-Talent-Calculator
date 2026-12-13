@@ -361,3 +361,50 @@ body {
   color: #ffd700;
 }
 
+.glyphs-section {
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 16px auto 0 auto;
+  max-width: 900px;
+}
+
+.glyphs-section h3 {
+  margin: 0 0 10px 0;
+  color: #ffd700;
+  font-size: 1rem;
+}
+
+.glyphs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.glyph-column {
+  flex: 1 1 280px;
+  background: #141417;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #2c2c34;
+}
+
+.glyph-column h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  color: #69ccf0;
+}
+
+.glyph-select {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #25252b;
+  color: #f0f0f0;
+  border: 1px solid #555;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
