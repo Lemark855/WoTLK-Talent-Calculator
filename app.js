@@ -1341,7 +1341,6 @@ function render() {
       const bgBase = host + "/images/wow/talents/backgrounds/wrath/";
       treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.55), rgba(15, 15, 18, 0.70)), url('" + bgBase + tree.bg + ".jpg')";
     }
-  }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
 
     const grid = document.createElement("div");
