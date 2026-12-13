@@ -1074,6 +1074,55 @@ const CLASSES = {
     ]
   },
   };
+let selectedGlyphs = {
+  major: ["", "", ""],
+  minor: ["", "", ""]
+};
+
+const CLASS_GLYPHS = {
+  paladin: {
+    major: [
+      { id: "g_p_judg", name: "Glifo de Sentencia", desc: "Tus Sentencias infligen un 10% más de daño." },
+      { id: "g_p_div_storm", name: "Glifo de Tormenta Divina", desc: "Tu Tormenta divina sana a ti y a tus aliados un 15% adicional." },
+      { id: "g_p_consec", name: "Glifo de Consagración", desc: "Aumenta la duración y el tiempo de reutilización de Consagración 2 s." },
+      { id: "g_p_exorcism", name: "Glifo de Exorcismo", desc: "Aumenta el daño infligido por Exorcismo un 20%." },
+      { id: "g_p_seal_veng", name: "Glifo de Sello de Venganza", desc: "Tus Sellos de Venganza o Corrupción otorgan 10 p. de pericia mientras están activos." },
+      { id: "g_p_holy_light", name: "Glifo de Luz Sagrada", desc: "Tu Luz Sagrada sana a hasta 5 objetivos amistosos en un radio de 8 m por un 10% de la cantidad sanada." },
+      { id: "g_p_beacon", name: "Glifo de Señal de la Luz", desc: "Aumenta la duración de Señal de la Luz 30 s." },
+      { id: "g_p_holy_shock", name: "Glifo de Choque Sagrado", desc: "Reduce el tiempo de reutilización de Choque Sagrado 1 s." },
+      { id: "g_p_div_plea", name: "Glifo de Súplica Divina", desc: "Mientras Súplica divina está activa, recibes un 3% menos de daño de todas las fuentes." },
+      { id: "g_p_right_def", name: "Glifo de Defensa Honrada", desc: "Aumenta un 8% la probabilidad de que Defensa honrada y Mano de expiación funcionen con éxito." },
+      { id: "g_p_hammer_right", name: "Glifo de Martillo del Honrado", desc: "Tu Martillo del honrado golpea a 1 objetivo adicional." },
+      { id: "g_p_aveng_shield", name: "Glifo de Escudo de Vengador", desc: "Tu Escudo de vengador golpea 2 objetivos menos pero inflige un 100% más de daño." }
+    ],
+    minor: [
+      { id: "gm_p_sense", name: "Glifo de Captar No-muertos", desc: "El daño contra no-muertos aumenta un 1% mientras tu facultad Captar no-muertos está activa." },
+      { id: "gm_p_lay", name: "Glifo de Imposición de Manos", desc: "Reduce el tiempo de reutilización de tu hechizo Imposición de manos 5 min." },
+      { id: "gm_p_bow", name: "Glifo de Bendición de Sabiduría", desc: "Aumenta la duración de tu Bendición de sabiduría 20 min cuando se lanza sobre ti mismo." },
+      { id: "gm_p_bom", name: "Glifo de Bendición de Poderío", desc: "Aumenta la duración de tu Bendición de poderío 20 min cuando se lanza sobre ti mismo." },
+      { id: "gm_p_kings", name: "Glifo de Bendición de Reyes", desc: "Reduce el coste de maná de tus hechizos Bendición de reyes y Bendición de reyes superior un 50%." }
+    ]
+  },
+  warrior: {
+    major: [
+      { id: "g_w_mortal", name: "Glifo de Golpe Mortal", desc: "Aumenta el daño de tu facultad Golpe mortal un 10%." },
+      { id: "g_w_rend", name: "Glifo de Desgarrar", desc: "Aumenta la duración de tu facultad Desgarrar 6 s." },
+      { id: "g_w_bladestorm", name: "Glifo de Filotormenta", desc: "Reduce el tiempo de reutilización de Filotormenta 15 s." },
+      { id: "g_w_whirlwind", name: "Glifo de Torbellino", desc: "Reduce el tiempo de reutilización de Torbellino 2 s." },
+      { id: "g_w_heroic", name: "Glifo de Golpe Heroico", desc: "Ganas 10 p. de ira cuando asestas un golpe crítico con Golpe heroico." },
+      { id: "g_w_exec", name: "Glifo de Ejecutar", desc: "Tu facultad Ejecutar inflige daño como si tuvieras 10 p. de ira adicionales." },
+      { id: "g_w_shield_wall", name: "Glifo de Muro de Escudo", desc: "Reduce el tiempo de reutilización de Muro de escudo 2 min, pero reduce daño un 40% en lugar de 60%." },
+      { id: "g_w_blocking", name: "Glifo de Bloquear", desc: "Aumenta tu valor de bloqueo un 10% durante 10 s tras usar Embate con escudo." },
+      { id: "g_w_last_stand", name: "Glifo de Última Carga", desc: "Reduce el tiempo de reutilización de tu facultad Última carga 1 min." }
+    ],
+    minor: [
+      { id: "gm_w_battle", name: "Glifo de Batalla", desc: "Aumenta la duración y el área de efecto de tu Grito de batalla 2 min y un 50%." },
+      { id: "gm_w_bloodrage", name: "Glifo de Ira Sangrienta", desc: "Reduce el coste de salud de tu facultad Ira sangrienta un 100%." },
+      { id: "gm_w_charge", name: "Glifo de Cargar", desc: "Aumenta el alcance de tu facultad Cargar 5 m." },
+      { id: "gm_w_command", name: "Glifo de Orden", desc: "Aumenta la duración y el área de efecto de tu Grito de orden 2 min y un 50%." }
+    ]
+  }
+};
 
 function renderClassSelector() {
   const selector = document.getElementById("class-selector");
@@ -1134,7 +1183,6 @@ function render() {
     tree.talents.forEach(function(t) {
       if (t.row > maxRow) maxRow = t.row;
     });
-
     for (let r = 0; r <= maxRow; r++) {
       for (let c = 0; c < 4; c++) {
         const talent = tree.talents.find(function(t) { return t.row === r && t.col === c; });
@@ -1176,8 +1224,6 @@ function drawArrows(grid, tree) {
     if (t.row > maxRow) maxRow = t.row;
   });
   const totalRows = maxRow + 1;
-
-  // Cada celda ocupa 25% de ancho (4 columnas) y (100 / totalRows)% de alto
   const colWidth = 25;
   const rowHeight = 100 / totalRows;
 
@@ -1189,13 +1235,11 @@ function drawArrows(grid, tree) {
     const isUnlocked = checkDependency(tree, talent);
     const color = talent.current > 0 ? "#ffd700" : (isUnlocked ? "#4caf50" : "#666666");
 
-    // Centros en porcentaje
     const x1 = (parent.col + 0.5) * colWidth;
     const y1 = (parent.row + 0.5) * rowHeight;
     const x2 = (talent.col + 0.5) * colWidth;
     const y2 = (talent.row + 0.5) * rowHeight;
 
-    // Caso 1: Misma fila (flecha horizontal, ej. Maestro de necrófagos)
     if (parent.row === talent.row) {
       const dir = talent.col > parent.col ? 1 : -1;
       const hLine = document.createElement("div");
@@ -1231,7 +1275,6 @@ function drawArrows(grid, tree) {
       return;
     }
 
-    // Caso 2: Distinta columna (tramo horizontal en L desde el centro del padre)
     if (parent.col !== talent.col) {
       const hLine = document.createElement("div");
       hLine.className = "css-arrow";
@@ -1246,10 +1289,8 @@ function drawArrows(grid, tree) {
       grid.appendChild(hLine);
     }
 
-    // Caso 3: Tramo vertical hacia abajo y punta de flecha encima del talento destino
     const startY = parent.col !== talent.col ? y1 : (y1 + rowHeight * 0.35);
     const endY = y2 - rowHeight * 0.38;
-
     const vLine = document.createElement("div");
     vLine.className = "css-arrow";
     vLine.style.position = "absolute";
@@ -1328,14 +1369,14 @@ function isTreeValid(tree) {
 
 function resetTalents() {
   pointsSpentTotal = 0;
-    selectedGlyphs = { major: ["", "", ""], minor: ["", "", ""] };
-  renderGlyphs();
   Object.values(CLASSES).forEach(function(cls) {
     cls.trees.forEach(function(tree) {
       tree.points = 0;
       tree.talents.forEach(function(t) { t.current = 0; });
     });
   });
+  selectedGlyphs = { major: ["", "", ""], minor: ["", "", ""] };
+  renderGlyphs();
   const panel = document.getElementById("tooltip-panel");
   if (panel) panel.classList.add("tooltip-hidden");
 }
@@ -1348,7 +1389,7 @@ function showTooltip(tree, talent) {
 
   const reqDiv = document.getElementById("tt-req");
   const missingPoints = (talent.row * 5) - tree.points;
-  let reqMessages = [];
+  let reqMessages = new Array();
 
   if (missingPoints > 0) {
     reqMessages.push("Requiere " + (talent.row * 5) + " puntos en " + tree.name);
@@ -1364,30 +1405,51 @@ function showTooltip(tree, talent) {
   document.getElementById("tt-desc").textContent = talent.desc || "Sin descripción disponible.";
   panel.classList.remove("tooltip-hidden");
 }
+function renderGlyphs() {
+  const majorContainer = document.getElementById("major-glyphs");
+  const minorContainer = document.getElementById("minor-glyphs");
+  if (!majorContainer || !minorContainer) return;
 
-const closeBtn = document.getElementById("tt-close");
-if (closeBtn) {
-  closeBtn.onclick = function() {
-    document.getElementById("tooltip-panel").classList.add("tooltip-hidden");
-  };
+  majorContainer.innerHTML = "";
+  minorContainer.innerHTML = "";
+
+  const classGlyphData = CLASS_GLYPHS[currentClassKey] || { major: new Array(), minor: new Array() };
+
+  ["major", "minor"].forEach(function(type) {
+    const targetDiv = type === "major" ? majorContainer : minorContainer;
+    const list = classGlyphData[type];
+
+    for (let i = 0; i < 3; i++) {
+      const select = document.createElement("select");
+      select.className = "glyph-select";
+
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "-- Ranura " + (i + 1) + " vacía --";
+      select.appendChild(defaultOpt);
+
+      list.forEach(function(g) {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = g.name;
+        if (selectedGlyphs[type][i] === g.id) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      select.onchange = function() {
+        if (this.value !== "" && selectedGlyphs[type].includes(this.value)) {
+          alert("Ya tienes equipado ese glifo en otra ranura.");
+          this.value = selectedGlyphs[type][i];
+          return;
+        }
+        selectedGlyphs[type][i] = this.value;
+      };
+
+      targetDiv.appendChild(select);
+    }
+  });
 }
 
-const resetBtn = document.getElementById("reset-btn");
-if (resetBtn) {
-  resetBtn.onclick = function() {
-    resetTalents();
-    render();
-  };
-}
-let lastWidth = window.innerWidth;
-window.addEventListener("resize", function() {
-  if (window.innerWidth !== lastWidth) {
-    lastWidth = window.innerWidth;
-    document.querySelectorAll(".tree-grid").forEach(function(grid, idx) {
-      drawArrows(grid, CLASSES[currentClassKey].trees[idx]);
-    });
-  }
-});
 const STORAGE_KEY = "wotlk_saved_builds_v1";
 
 function getSavedBuilds() {
@@ -1399,8 +1461,9 @@ function getSavedBuilds() {
 }
 
 function saveCurrentBuild() {
-  if (pointsSpentTotal === 0) {
-    alert("Asigna al menos 1 punto de talento antes de guardar.");
+  const hasGlyphs = selectedGlyphs.major.some(Boolean) || selectedGlyphs.minor.some(Boolean);
+  if (pointsSpentTotal === 0 && !hasGlyphs) {
+    alert("Asigna al menos 1 punto de talento o glifo antes de guardar.");
     return;
   }
 
@@ -1410,7 +1473,6 @@ function saveCurrentBuild() {
 
   if (!buildName || buildName.trim() === "") return;
 
-  // Guardamos solo los IDs y puntos de los talentos que tienen > 0 puntos
   const pointsMap = {};
   currentClass.trees.forEach(function(tree) {
     tree.talents.forEach(function(t) {
@@ -1422,14 +1484,14 @@ function saveCurrentBuild() {
 
   const allBuilds = getSavedBuilds();
   if (!allBuilds[currentClassKey]) {
-    allBuilds[currentClassKey] = [];
+    allBuilds[currentClassKey] = new Array();
   }
 
   allBuilds[currentClassKey].push({
     name: buildName.trim(),
     dist: dist,
-    points: pointsMap
-    JSON.parse(JSON.stringify(selectedGlyphs))
+    points: pointsMap,
+    glyphs: JSON.parse(JSON.stringify(selectedGlyphs))
   });
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(allBuilds));
@@ -1449,6 +1511,7 @@ function loadBuild(build) {
       }
     });
   });
+
   selectedGlyphs = build.glyphs ? JSON.parse(JSON.stringify(build.glyphs)) : { major: ["", "", ""], minor: ["", "", ""] };
   renderGlyphs();
   render();
@@ -1471,7 +1534,7 @@ function renderSavedBuilds() {
   bar.innerHTML = "";
 
   const allBuilds = getSavedBuilds();
-  const classBuilds = allBuilds[currentClassKey] || [];
+  const classBuilds = allBuilds[currentClassKey] || new Array();
 
   classBuilds.forEach(function(build, index) {
     const chip = document.createElement("div");
@@ -1497,16 +1560,10 @@ function renderSavedBuilds() {
   });
 }
 
-const saveBtn = document.getElementById("save-btn");
-if (saveBtn) {
-  saveBtn.onclick = saveCurrentBuild;
-}
-
 function formatRankDescription(talent) {
   if (!talent.desc) return "";
   if (talent.max === 1) return talent.desc;
 
-  // Busca patrones como "2/4/6/8/10" o "0.1/0.2/0.3" y extrae solo el valor del rango actual
   return talent.desc.replace(/(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)+)/g, function(match) {
     const parts = match.split("/");
     const index = Math.min(talent.current - 1, parts.length - 1);
@@ -1525,10 +1582,8 @@ function showBuildSummary() {
   title.textContent = currentClass.name + " (" + dist + ")";
   body.innerHTML = "";
 
-  if (pointsSpentTotal === 0) {
-    body.innerHTML = "<p>Aún no has asignado ningún punto de talento.</p>";
-      const classGlyphData = CLASS_GLYPHS[currentClassKey] || { major: [], minor: [] };
-  const equippedGlyphs = [];
+  const classGlyphData = CLASS_GLYPHS[currentClassKey] || { major: new Array(), minor: new Array() };
+  const equippedGlyphs = new Array();
 
   selectedGlyphs.major.forEach(function(id) {
     const found = classGlyphData.major.find(function(g) { return g.id === id; });
@@ -1537,6 +1592,60 @@ function showBuildSummary() {
   selectedGlyphs.minor.forEach(function(id) {
     const found = classGlyphData.minor.find(function(g) { return g.id === id; });
     if (found) equippedGlyphs.push({ type: "Menor", name: found.name, desc: found.desc });
+  });
+
+  if (pointsSpentTotal === 0 && equippedGlyphs.length === 0) {
+    body.innerHTML = "<p>Aún no has asignado ningún punto de talento ni glifo.</p>";
+    modal.classList.remove("modal-hidden");
+    return;
+  }
+
+  const activeAbilities = new Array();
+  const treeBonuses = new Array();
+
+  currentClass.trees.forEach(function(tree) {
+    const activeInTree = new Array();
+    tree.talents.forEach(function(t) {
+      if (t.current > 0) {
+        const cleanDesc = formatRankDescription(t);
+        if (t.max === 1) {
+          activeAbilities.push({ name: t.name, desc: cleanDesc });
+        } else {
+          activeInTree.push({ name: t.name, rank: t.current + "/" + t.max, desc: cleanDesc });
+        }
+      }
+    });
+    if (activeInTree.length > 0) {
+      treeBonuses.push({ treeName: tree.name, points: tree.points, items: activeInTree });
+    }
+  });
+
+  if (activeAbilities.length > 0) {
+    const h4 = document.createElement("h4");
+    h4.className = "sum-section-title";
+    h4.textContent = "Facultades y Talentos Clave (" + activeAbilities.length + ")";
+    body.appendChild(h4);
+
+    activeAbilities.forEach(function(ab) {
+      const div = document.createElement("div");
+      div.className = "sum-item";
+      div.innerHTML = "<strong>• " + ab.name + ":</strong> " + ab.desc;
+      body.appendChild(div);
+    });
+  }
+
+  treeBonuses.forEach(function(group) {
+    const h4 = document.createElement("h4");
+    h4.className = "sum-section-title";
+    h4.textContent = "Rama " + group.treeName + " (" + group.points + " pts)";
+    body.appendChild(h4);
+
+    group.items.forEach(function(item) {
+      const div = document.createElement("div");
+      div.className = "sum-item";
+      div.innerHTML = "<strong>• " + item.name + " (" + item.rank + "):</strong> " + item.desc;
+      body.appendChild(div);
+    });
   });
 
   if (equippedGlyphs.length > 0) {
@@ -1553,172 +1662,38 @@ function showBuildSummary() {
     });
   }
 
-    modal.classList.remove("modal-hidden");
-    return;
-  }
-
-  const activeAbilities = [];
-  const treeBonuses = [];
-
-  currentClass.trees.forEach(function(tree) {
-    const activeInTree = [];
-    tree.talents.forEach(function(t) {
-      if (t.current > 0) {
-        const cleanDesc = formatRankDescription(t);
-        if (t.max === 1) {
-          activeAbilities.push({ name: t.name, desc: cleanDesc });
-        } else {
-          activeInTree.push({ name: t.name, rank: t.current + "/" + t.max, desc: cleanDesc });
-        }
-      }
-    });
-    if (activeInTree.length > 0) {
-      treeBonuses.push({ treeName: tree.name, points: tree.points, items: activeInTree });
-    }
-  });
-
-  // 1. Mostrar facultades/talentos clave desbloqueados (1/1)
-  if (activeAbilities.length > 0) {
-    const h4 = document.createElement("h4");
-    h4.className = "sum-section-title";
-    h4.textContent = "Facultades y Talentos Clave (" + activeAbilities.length + ")";
-    body.appendChild(h4);
-
-    activeAbilities.forEach(function(ab) {
-      const div = document.createElement("div");
-      div.className = "sum-item";
-      div.innerHTML = "<strong>• " + ab.name + ":</strong> " + ab.desc;
-      body.appendChild(div);
-    });
-  }
-
-  // 2. Mostrar bonificaciones pasivas con el cálculo exacto del rango asignado
-  treeBonuses.forEach(function(group) {
-    const h4 = document.createElement("h4");
-    h4.className = "sum-section-title";
-    h4.textContent = "Rama " + group.treeName + " (" + group.points + " pts)";
-    body.appendChild(h4);
-
-    group.items.forEach(function(item) {
-      const div = document.createElement("div");
-      div.className = "sum-item";
-      div.innerHTML = "<strong>• " + item.name + " (" + item.rank + "):</strong> " + item.desc;
-      body.appendChild(div);
-    });
-  });
-
   modal.classList.remove("modal-hidden");
 }
 
+const closeBtn = document.getElementById("tt-close");
+if (closeBtn) closeBtn.onclick = function() { document.getElementById("tooltip-panel").classList.add("tooltip-hidden"); };
+
+const resetBtn = document.getElementById("reset-btn");
+if (resetBtn) resetBtn.onclick = function() { resetTalents(); render(); };
+
+const saveBtn = document.getElementById("save-btn");
+if (saveBtn) saveBtn.onclick = saveCurrentBuild;
+
 const summaryBtn = document.getElementById("summary-btn");
-if (summaryBtn) {
-  summaryBtn.onclick = showBuildSummary;
-}
+if (summaryBtn) summaryBtn.onclick = showBuildSummary;
 
 const sumCloseBtn = document.getElementById("sum-close");
-if (sumCloseBtn) {
-  sumCloseBtn.onclick = function() {
-    document.getElementById("summary-modal").classList.add("modal-hidden");
-  };
-}
+if (sumCloseBtn) sumCloseBtn.onclick = function() { document.getElementById("summary-modal").classList.add("modal-hidden"); };
 
-let selectedGlyphs = {
-  major: ["", "", ""],
-  minor: ["", "", ""]
-};
-
-const CLASS_GLYPHS = {
-  paladin: {
-    major: [
-      { id: "g_p_judg", name: "Glifo de Sentencia", desc: "Tus Sentencias infligen un 10% más de daño." },
-      { id: "g_p_div_storm", name: "Glifo de Tormenta Divina", desc: "Tu Tormenta divina sana a ti y a tus aliados un 15% adicional." },
-      { id: "g_p_consec", name: "Glifo de Consagración", desc: "Aumenta la duración y el tiempo de reutilización de Consagración 2 s." },
-      { id: "g_p_exorcism", name: "Glifo de Exorcismo", desc: "Aumenta el daño infligido por Exorcismo un 20%." },
-      { id: "g_p_seal_veng", name: "Glifo de Sello de Venganza", desc: "Tus Sellos de Venganza o Corrupción otorgan 10 p. de pericia mientras están activos." },
-      { id: "g_p_holy_light", name: "Glifo de Luz Sagrada", desc: "Tu Luz Sagrada sana a hasta 5 objetivos amistosos en un radio de 8 m por un 10% de la cantidad sanada." },
-      { id: "g_p_beacon", name: "Glifo de Señal de la Luz", desc: "Aumenta la duración de Señal de la Luz 30 s." },
-      { id: "g_p_holy_shock", name: "Glifo de Choque Sagrado", desc: "Reduce el tiempo de reutilización de Choque Sagrado 1 s." },
-      { id: "g_p_div_plea", name: "Glifo de Súplica Divina", desc: "Mientras Súplica divina está activa, recibes un 3% menos de daño de todas las fuentes." },
-      { id: "g_p_right_def", name: "Glifo de Defensa Honrada", desc: "Aumenta un 8% la probabilidad de que Defensa honrada y Mano de expiación funcionen con éxito." },
-      { id: "g_p_hammer_right", name: "Glifo de Martillo del Honrado", desc: "Tu Martillo del honrado golpea a 1 objetivo adicional." },
-      { id: "g_p_aveng_shield", name: "Glifo de Escudo de Vengador", desc: "Tu Escudo de vengador golpea 2 objetivos menos pero inflige un 100% más de daño." }
-    ],
-    minor: [
-      { id: "gm_p_sense", name: "Glifo de Captar No-muertos", desc: "El daño contra no-muertos aumenta un 1% mientras tu facultad Captar no-muertos está activa." },
-      { id: "gm_p_lay", name: "Glifo de Imposición de Manos", desc: "Reduce el tiempo de reutilización de tu hechizo Imposición de manos 5 min." },
-      { id: "gm_p_bow", name: "Glifo de Bendición de Sabiduría", desc: "Aumenta la duración de tu Bendición de sabiduría 20 min cuando se lanza sobre ti mismo." },
-      { id: "gm_p_bom", name: "Glifo de Bendición de Poderío", desc: "Aumenta la duración de tu Bendición de poderío 20 min cuando se lanza sobre ti mismo." },
-      { id: "gm_p_kings", name: "Glifo de Bendición de Reyes", desc: "Reduce el coste de maná de tus hechizos Bendición de reyes y Bendición de reyes superior un 50%." }
-    ]
-  },
-  warrior: {
-    major: [
-      { id: "g_w_mortal", name: "Glifo de Golpe Mortal", desc: "Aumenta el daño de tu facultad Golpe mortal un 10%." },
-      { id: "g_w_rend", name: "Glifo de Desgarrar", desc: "Aumenta la duración de tu facultad Desgarrar 6 s." },
-      { id: "g_w_bladestorm", name: "Glifo de Filotormenta", desc: "Reduce el tiempo de reutilización de Filotormenta 15 s." },
-      { id: "g_w_whirlwind", name: "Glifo de Torbellino", desc: "Reduce el tiempo de reutilización de Torbellino 2 s." },
-      { id: "g_w_heroic", name: "Glifo de Golpe Heroico", desc: "Ganas 10 p. de ira cuando asestas un golpe crítico con Golpe heroico." },
-      { id: "g_w_exec", name: "Glifo de Ejecutar", desc: "Tu facultad Ejecutar inflige daño como si tuvieras 10 p. de ira adicionales." },
-      { id: "g_w_shield_wall", name: "Glifo de Muro de Escudo", desc: "Reduce el tiempo de reutilización de Muro de escudo 2 min, pero reduce daño un 40% en lugar de 60%." },
-      { id: "g_w_blocking", name: "Glifo de Bloquear", desc: "Aumenta tu valor de bloqueo un 10% durante 10 s tras usar Embate con escudo." },
-      { id: "g_w_last_stand", name: "Glifo de Última Carga", desc: "Reduce el tiempo de reutilización de tu facultad Última carga 1 min." }
-    ],
-    minor: [
-      { id: "gm_w_battle", name: "Glifo de Batalla", desc: "Aumenta la duración y el área de efecto de tu Grito de batalla 2 min y un 50%." },
-      { id: "gm_w_bloodrage", name: "Glifo de Ira Sangrienta", desc: "Reduce el coste de salud de tu facultad Ira sangrienta un 100%." },
-      { id: "gm_w_charge", name: "Glifo de Cargar", desc: "Aumenta el alcance de tu facultad Cargar 5 m." },
-      { id: "gm_w_command", name: "Glifo de Orden", desc: "Aumenta la duración y el área de efecto de tu Grito de orden 2 min y un 50%." }
-    ]
+let lastWidth = window.innerWidth;
+window.addEventListener("resize", function() {
+  if (window.innerWidth !== lastWidth) {
+    lastWidth = window.innerWidth;
+    document.querySelectorAll(".tree-grid").forEach(function(grid, idx) {
+      drawArrows(grid, CLASSES[currentClassKey].trees[idx]);
+    });
   }
-};
+});
 
-function renderGlyphs() {
-  const majorContainer = document.getElementById("major-glyphs");
-  const minorContainer = document.getElementById("minor-glyphs");
-  if (!majorContainer || !minorContainer) return;
-
-  majorContainer.innerHTML = "";
-  minorContainer.innerHTML = "";
-
-  const classGlyphData = CLASS_GLYPHS[currentClassKey] || { major: [], minor: [] };
-
-  ["major", "minor"].forEach(function(type) {
-    const targetDiv = type === "major" ? majorContainer : minorContainer;
-    const list = classGlyphData[type];
-
-    for (let i = 0; i < 3; i++) {
-      const select = document.createElement("select");
-      select.className = "glyph-select";
-
-      const defaultOpt = document.createElement("option");
-      defaultOpt.value = "";
-      defaultOpt.textContent = "-- Ranura " + (i + 1) + " vacía --";
-      select.appendChild(defaultOpt);
-
-      list.forEach(function(g) {
-        const opt = document.createElement("option");
-        opt.value = g.id;
-        opt.textContent = g.name;
-        if (selectedGlyphs[type][i] === g.id) opt.selected = true;
-        select.appendChild(opt);
-      });
-
-      select.onchange = function() {
-        // Evitar glifos duplicados en las otras 2 ranuras
-        if (this.value !== "" && selectedGlyphs[type].includes(this.value)) {
-          alert("Ya tienes equipado ese glifo en otra ranura.");
-          this.value = selectedGlyphs[type][i];
-          return;
-        }
-        selectedGlyphs[type][i] = this.value;
-      };
-
-      targetDiv.appendChild(select);
-    }
-  });
-
-renderGlyphs();
 renderClassSelector();
 renderSavedBuilds();
+renderGlyphs();
 render();
+
+
 
