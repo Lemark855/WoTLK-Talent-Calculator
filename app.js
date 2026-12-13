@@ -183,7 +183,7 @@ const CLASSES = {
       },
             {
         name: "Reprensión",
-        bg: "https://zamimg.com",
+        bg: "PaladinCombat",
         points: 0,
         talents: [
           { id: "r_deflection", name: "Desvío", icon: "ability_parry", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3/4/5%." },
@@ -1334,8 +1334,9 @@ function render() {
   currentClass.trees.forEach(function(tree) {
     const treeDiv = document.createElement("div");
     treeDiv.className = "talent-tree";
-        if (tree.bg) {
-      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.78), rgba(15, 15, 18, 0.85)), url('" + tree.bg + "')";
+         if (tree.bg) {
+      const bgBase = "https://zamimg.com" + "/images/wow/talents/backgrounds/classic/";
+      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.72), rgba(15, 15, 18, 0.82)), url('" + bgBase + tree.bg + ".jpg')";
     }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
 
@@ -1372,9 +1373,10 @@ function render() {
           else if (talent.current > 0) cell.classList.add("has-points");
           else if (canUnlock && pointsSpentTotal < MAX_POINTS) cell.classList.add("available");
 
-          if (talent.icon) {
+                   if (talent.icon) {
+            const iconBase = "https://zamimg.com" + "/images/wow/icons/large/";
             cell.classList.add("has-icon");
-            cell.style.backgroundImage = "url('https://zamimg.com" + talent.icon + ".jpg')";
+            cell.style.backgroundImage = "url('" + iconBase + talent.icon + ".jpg')";
           }
         }
         grid.appendChild(cell);
