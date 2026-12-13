@@ -1716,7 +1716,6 @@ function renderGlyphs() {
       targetDiv.appendChild(select);
     }
   });
-}
 
 renderGlyphs();
 renderClassSelector();
