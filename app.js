@@ -1334,13 +1334,14 @@ function render() {
   document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 : pointsSpentTotal + 9;
 
   currentClass.trees.forEach(function(tree) {
-    const treeDiv = document.createElement("div");
+        const treeDiv = document.createElement("div");
     treeDiv.className = "talent-tree";
-          if (tree.bg) {
+    if (tree.bg) {
       const host = "https://wow" + ".zamimg.com";
-      const bgBase = host + "/images/wow/talents/backgrounds/classic/";
-      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.72), rgba(15, 15, 18, 0.82)), url('" + bgBase + tree.bg + ".jpg')";
+      const bgBase = host + "/images/wow/talents/backgrounds/wrath/";
+      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.55), rgba(15, 15, 18, 0.70)), url('" + bgBase + tree.bg + ".jpg')";
     }
+  }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
 
     const grid = document.createElement("div");
