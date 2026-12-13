@@ -1121,7 +1121,167 @@ const CLASS_GLYPHS = {
       { id: "gm_w_charge", name: "Glifo de Cargar", desc: "Aumenta el alcance de tu facultad Cargar 5 m." },
       { id: "gm_w_command", name: "Glifo de Orden", desc: "Aumenta la duración y el área de efecto de tu Grito de orden 2 min y un 50%." }
     ]
+  },
+  
+    hunter: {
+    major: [
+      { id: "g_h_steady", name: "Glifo de Disparo Firme", desc: "Aumenta el daño infligido por Disparo Firme un 10% cuando tu objetivo está afectado por Picadura de serpiente." },
+      { id: "g_h_serpent", name: "Glifo de Picadura de Serpiente", desc: "Aumenta la duración de tu Picadura de serpiente 6 s." },
+      { id: "g_h_kill_shot", name: "Glifo de Disparo Mortal", desc: "Reduce el tiempo de reutilización de Disparo mortal 6 s." },
+      { id: "g_h_aimed", name: "Glifo de Disparo de Puntería", desc: "Reduce el tiempo de reutilización de Disparo de puntería 2 s." },
+      { id: "g_h_chimera", name: "Glifo de Disparo de Quimera", desc: "Reduce el tiempo de reutilización de Disparo de quimera 1 s." },
+      { id: "g_h_explosive", name: "Glifo de Disparo Explosivo", desc: "Aumenta la probabilidad de golpe crítico de Disparo explosivo un 4%." },
+      { id: "g_h_bestial", name: "Glifo de Cólera de las Bestias", desc: "Reduce el tiempo de reutilización de Cólera de las bestias 20 s." },
+      { id: "g_h_hawk", name: "Glifo del Halcón", desc: "Aumenta el bonus de velocidad de ataque de Aspecto del halcón mejorado un 6% adicional." },
+      { id: "g_h_trap_exp", name: "Glifo de Trampa Explosiva", desc: "El daño periódico de tu Trampa explosiva ahora puede asestar golpes críticos." }
+    ],
+    minor: [
+      { id: "gm_h_feign", name: "Glifo de Fingir Muerte", desc: "Reduce el tiempo de reutilización de Fingir muerte 5 s." },
+      { id: "gm_h_mend", name: "Glifo de Aliviar Mascota", desc: "Tu hechizo Aliviar mascota aumenta ligeramente la felicidad de tu mascota." },
+      { id: "gm_h_revive", name: "Glifo de Revivir Mascota", desc: "Reduce el retraso sufrido al recibir daño mientras lanzas Revivir mascota un 100%." },
+      { id: "gm_h_pack", name: "Glifo de Manada", desc: "Aumenta el alcance de tu Aspecto de la manada 15 m." }
+    ]
+  },
+
+  rogue: {
+    major: [
+      { id: "g_r_sinister", name: "Glifo de Golpe Siniestro", desc: "Tus golpes críticos con Golpe siniestro tienen un 50% de probabilidad de añadir un punto de combo extra." },
+      { id: "g_r_killing", name: "Glifo de Asesinato Múltiple", desc: "Reduce el tiempo de reutilización de Asesinato múltiple 45 s." },
+      { id: "g_r_rupture", name: "Glifo de Ruptura", desc: "Aumenta la duración de Ruptura 4 s." },
+      { id: "g_r_mutilate", name: "Glifo de Mutilar", desc: "Reduce el coste de energía de Mutilar 5 p." },
+      { id: "g_r_hunger", name: "Glifo de Ansia de Sangre", desc: "Aumenta el bonus de daño de Ansia de sangre un 3% adicional." },
+      { id: "g_r_tricks", name: "Glifo de Secretos del Oficio", desc: "El bonus de daño y la transferencia de amenaza de Secretos del oficio duran 4 s adicionales." },
+      { id: "g_r_evisc", name: "Glifo de Eviscerar", desc: "Aumenta la probabilidad de golpe crítico de Eviscerar un 10%." },
+      { id: "g_r_dance", name: "Glifo de Danza de las Sombras", desc: "Aumenta la duración de Danza de las Sombras 2 s." },
+      { id: "g_r_cloak", name: "Glifo de Capa de las Sombras", desc: "Mientras Capa de las Sombras está activa, recibes un 40% menos de daño físico." }
+    ],
+    minor: [
+      { id: "gm_r_vanish", name: "Glifo de Esfumarse", desc: "Aumenta tu velocidad de movimiento un 30% mientras el efecto de Esfumarse está activo." },
+      { id: "gm_r_safe", name: "Glifo de Caída Segura", desc: "Aumenta la distancia desde la que puedes caer sin sufrir daño." },
+      { id: "gm_r_speed", name: "Glifo de Velocidad Borrosa", desc: "Te permite caminar sobre el agua mientras Sprint está activo." },
+      { id: "gm_r_distract", name: "Glifo de Distracción", desc: "Aumenta el alcance de tu facultad Distracción 5 m." }
+    ]
+  },
+
+  priest: {
+    major: [
+      { id: "g_pr_penance", name: "Glifo de Penitencia", desc: "Reduce el tiempo de reutilización de Penitencia 2 s." },
+      { id: "g_pr_pws", name: "Glifo de Palabra de Poder: Escudo", desc: "Tu Palabra de poder: escudo también sana al objetivo por un 20% de la cantidad absorbida." },
+      { id: "g_pr_flash", name: "Glifo de Sanación Relámpago", desc: "Reduce el coste de maná de Sanación relámpago un 10%." },
+      { id: "g_pr_coh", name: "Glifo de Círculo de Sanación", desc: "Tu Círculo de sanación sana a 1 objetivo adicional." },
+      { id: "g_pr_guard", name: "Glifo de Espíritu Guardián", desc: "Si Espíritu guardián expira sin haber salvado al objetivo de la muerte, su tiempo de reutilización se reduce a 1 min." },
+      { id: "g_pr_renew", name: "Glifo de Renovar", desc: "Reduce la duración de Renovar 3 s, pero aumenta la cantidad sanada en cada pulso un 25%." },
+      { id: "g_pr_shadow", name: "Glifo de las Sombras", desc: "Mientras estás en Forma de las Sombras, tus golpes críticos con hechizos aumentan tu poder con hechizos en un 30% de tu espíritu durante 10 s." },
+      { id: "g_pr_mind_flay", name: "Glifo de Tortura Mental", desc: "Aumenta el daño infligido por Tortura mental un 10% cuando el objetivo está afectado por Palabra de las Sombras: dolor." },
+      { id: "g_pr_dispersion", name: "Glifo de Dispersión", desc: "Reduce el tiempo de reutilización de Dispersión 45 s." }
+    ],
+    minor: [
+      { id: "gm_pr_fort", name: "Glifo de Entereza", desc: "Reduce el coste de maná de Palabra de poder: entereza y Rezo de entereza un 50%." },
+      { id: "gm_pr_fiend", name: "Glifo de Maligno de las Sombras", desc: "Recibes un 5% de tu maná máximo si tu Maligno de las Sombras muere por recibir daño." },
+      { id: "gm_pr_levitate", name: "Glifo de Levitar", desc: "Tu hechizo Levitar ya no requiere componente." },
+      { id: "gm_pr_fade", name: "Glifo de Desvanecerse", desc: "Reduce el coste de maná de tu hechizo Desvanecerse un 30%." }
+    ]
+  },
+
+  dk: {
+    major: [
+      { id: "g_dk_ghoul", name: "Glifo del Necrófago", desc: "Tu necrófago recibe un 40% adicional de tu fuerza y un 40% adicional de tu aguante." },
+      { id: "g_dk_dark_death", name: "Glifo de Muerte Oscura", desc: "Aumenta el daño o la sanación realizados por Espiral de la muerte un 15%." },
+      { id: "g_dk_icy_touch", name: "Glifo de Toque Helado", desc: "Tu Fiebre de Escarcha inflige un 20% de daño adicional." },
+      { id: "g_dk_frost_str", name: "Glifo de Golpe de Escarcha", desc: "Reduce el coste de poder rúnico de Golpe de Escarcha 8 p." },
+      { id: "g_dk_oblit", name: "Glifo de Asolar", desc: "Aumenta el daño de tu facultad Asolar un 25%." },
+      { id: "g_dk_disease", name: "Glifo de Enfermedad", desc: "Tu facultad Pestilencia ahora reinicia las duraciones de tus enfermedades y sus efectos secundarios en tu objetivo principal." },
+      { id: "g_dk_vamp_blood", name: "Glifo de Sangre Vampírica", desc: "Aumenta la duración de tu Sangre vampírica 5 s." },
+      { id: "g_dk_rune_tap", name: "Glifo de Transfusión de Runa", desc: "Tu Transfusión de runa también sana a los miembros de tu grupo por un 10% de su salud máxima." },
+      { id: "g_dk_dancing", name: "Glifo de Arma de Runa Danzante", desc: "Aumenta la duración de Arma de runa danzante 5 s." }
+    ],
+    minor: [
+      { id: "gm_dk_pest", name: "Glifo de Pestilencia", desc: "Aumenta el radio de tu efecto Pestilencia 5 m." },
+      { id: "gm_dk_horn", name: "Glifo de Cuerno de Invierno", desc: "Aumenta la duración de tu facultad Cuerno de invierno 1 min." },
+      { id: "gm_dk_raise", name: "Glifo de Levantar Muerto", desc: "Tu hechizo Levantar muerto ya no requiere componente." },
+      { id: "gm_dk_blood_tap", name: "Glifo de Transfusión de Sangre", desc: "Tu Transfusión de sangre ya no te inflige daño." }
+    ]
+  },
+
+  shaman: {
+    major: [
+      { id: "g_s_flame_shock", name: "Glifo de Choque de Llamas", desc: "Aumenta el bonus de daño de golpe crítico de tu Choque de llamas un 60%." },
+      { id: "g_s_lava", name: "Glifo de Lava", desc: "Tu hechizo Ráfaga de lava gana un 10% adicional de tus efectos de bonus de poder con hechizos." },
+      { id: "g_s_lightning", name: "Glifo de Descarga de Relámpagos", desc: "Aumenta el daño infligido por Descarga de relámpagos un 4%." },
+      { id: "g_s_totem_wrath", name: "Glifo de Tótem de Cólera", desc: "Cuando lanzas Tótem de cólera, ganas un 30% del poder con hechizos del tótem durante 5 min." },
+      { id: "g_s_stormstrike", name: "Glifo de Golpe de Tormenta", desc: "Aumenta el bonus de daño de Naturaleza de tu facultad Golpe de tormenta un 8% adicional." },
+      { id: "g_s_feral_spirit", name: "Glifo de Espíritu Feral", desc: "Tus lobos espirituales ganan un 30% adicional de tu poder de ataque." },
+      { id: "g_s_flametongue", name: "Glifo de Arma Lengua de Fuego", desc: "Aumenta la probabilidad de golpe crítico con hechizos un 2% mientras Arma Lengua de fuego está activa." },
+      { id: "g_s_chain_heal", name: "Glifo de Sanación en Cadena", desc: "Tu Sanación en cadena sana a 1 objetivo adicional." },
+      { id: "g_s_earth_shield", name: "Glifo de Escudo de Tierra", desc: "Aumenta la cantidad sanada por tu Escudo de tierra un 20%." }
+    ],
+    minor: [
+      { id: "gm_s_water_walk", name: "Glifo de Caminar sobre el Agua", desc: "Tu hechizo Caminar sobre el agua ya no requiere componente." },
+      { id: "gm_s_water_shield", name: "Glifo de Escudo de Agua", desc: "Aumenta el número de cargas de tu Escudo de agua en 1." },
+      { id: "gm_s_ghost_wolf", name: "Glifo de Lobo Fantasmal", desc: "Regeneras un 1% adicional de tu salud máxima cada 5 s mientras estás en forma de Lobo fantasmal." },
+      { id: "gm_s_astral", name: "Glifo de Regreso Astral", desc: "Reduce el tiempo de reutilización de tu hechizo Regreso astral 7.5 min." }
+    ]
+  },
+  mage: {
+    major: [
+      { id: "g_m_arc_blast", name: "Glifo de Deflagración Arcana", desc: "Aumenta el bonus de daño del beneficio de Deflagración Arcana un 3%." },
+      { id: "g_m_arc_missiles", name: "Glifo de Misiles Arcanos", desc: "Aumenta el bonus de daño de golpe crítico de Misiles Arcanos un 25%." },
+      { id: "g_m_fireball", name: "Glifo de Bola de Fuego", desc: "Reduce el tiempo de lanzamiento de Bola de Fuego 0.15 s, pero elimina su daño en el tiempo." },
+      { id: "g_m_living_bomb", name: "Glifo de Bomba Viva", desc: "El daño periódico de tu Bomba viva ahora puede asestar golpes críticos." },
+      { id: "g_m_molten_armor", name: "Glifo de Armadura de Arrabio", desc: "Tu Armadura de arrabio otorga un 20% adicional de tu espíritu como índice de golpe crítico." },
+      { id: "g_m_frostfire", name: "Glifo de Descarga de Pirofrío", desc: "Aumenta el daño inicial de Descarga de Pirofrío un 2% y su probabilidad de golpe crítico un 2%." },
+      { id: "g_m_frostbolt", name: "Glifo de Descarga de Escarcha", desc: "Aumenta el daño infligido por Descarga de Escarcha un 5%, pero elimina su efecto de ralentización." },
+      { id: "g_m_eternal_water", name: "Glifo de Agua Eterna", desc: "Tu Invocar elemental de agua ahora dura indefinidamente, pero ya no puede lanzar Congelar." },
+      { id: "g_m_ice_lance", name: "Glifo de Lanza de Hielo", desc: "Tu Lanza de hielo inflige el cuádruple de daño en lugar del triple contra objetivos congelados de nivel superior al tuyo." }
+    ],
+    minor: [
+      { id: "gm_m_slow_fall", name: "Glifo de Caída Lenta", desc: "Tu hechizo Caída lenta ya no requiere componente." },
+      { id: "gm_m_arc_intellect", name: "Glifo de Intelecto Arcano", desc: "Reduce el coste de maná de Intelecto Arcano y Luminosidad Arcana un 50%." },
+      { id: "gm_m_frost_ward", name: "Glifo de Resguardo Escarcha", desc: "Otorga un 5% adicional de probabilidad de reflejar hechizos de Escarcha mientras Resguardo contra la Escarcha está activo." },
+      { id: "gm_m_fire_ward", name: "Glifo de Resguardo Fuego", desc: "Otorga un 5% adicional de probabilidad de reflejar hechizos de Fuego mientras Resguardo contra el Fuego está activo." }
+    ]
+  },
+
+  warlock: {
+    major: [
+      { id: "g_wl_quick_decay", name: "Glifo de Descomposición Rápida", desc: "Tu celeridad reduce ahora el tiempo entre pulsos periódicos de tu hechizo Corrupción." },
+      { id: "g_wl_haunt", name: "Glifo de Poseer", desc: "El bonus de daño de tu hechizo Poseer aumenta un 3% adicional." },
+      { id: "g_wl_life_tap", name: "Glifo de Transfusión de Vida", desc: "Cuando usas Transfusión de vida o Pacto oscuro, ganas un 20% de tu espíritu como poder con hechizos durante 40 s." },
+      { id: "g_wl_felguard", name: "Glifo de Guardia Vil", desc: "Aumenta el poder de ataque total de tu guardia vil un 20%." },
+      { id: "g_wl_metamorph", name: "Glifo de Metamorfosis", desc: "Aumenta la duración de tu Metamorfosis 6 s." },
+      { id: "g_wl_conflagrate", name: "Glifo de Conflagrar", desc: "Tu hechizo Conflagrar ya no consume tus efectos de Inmolar o Llama de las Sombras en el objetivo." },
+      { id: "g_wl_incinerate", name: "Glifo de Incinerar", desc: "Aumenta el daño infligido por Incinerar un 5%." },
+      { id: "g_wl_chaos_bolt", name: "Glifo de Descarga de Caos", desc: "Reduce el tiempo de reutilización de Descarga de caos 2 s." },
+      { id: "g_wl_immolate", name: "Glifo de Inmolar", desc: "Aumenta el daño periódico de tu Inmolar un 10%." }
+    ],
+    minor: [
+      { id: "gm_wl_drain_soul", name: "Glifo de Drenar Alma", desc: "Tu facultad Drenar alma tiene probabilidad de crear un fragmento de alma adicional." },
+      { id: "gm_wl_unending", name: "Glifo de Aliento Inagotable", desc: "Aumenta la velocidad de nado de los objetivos afectados por Aliento inagotable un 20%." },
+      { id: "gm_wl_kilrogg", name: "Glifo de Ojo de Kilrogg", desc: "Aumenta la velocidad de movimiento de tu Ojo de Kilrogg un 50% y le permite volar donde esté permitido." },
+      { id: "gm_wl_enslave", name: "Glifo de Esclavizar Demonio", desc: "Reduce el tiempo de lanzamiento de tu hechizo Esclavizar demonio un 50%." }
+    ]
+  },
+
+  druid: {
+    major: [
+      { id: "g_d_starfire", name: "Glifo de Fuego Estelar", desc: "Tu Fuego estelar aumenta la duración de tu Fuego lunar en el objetivo 3 s, hasta un máximo de 9 s." },
+      { id: "g_d_moonfire", name: "Glifo de Fuego Lunar", desc: "Aumenta el daño periódico de Fuego lunar un 75%, pero reduce el daño inicial un 90%." },
+      { id: "g_d_starfall", name: "Glifo de Lluvia de Estrellas", desc: "Reduce el tiempo de reutilización de Lluvia de estrellas 30 s." },
+      { id: "g_d_shred", name: "Glifo de Triturar", desc: "Cada vez que usas Triturar, la duración de tu Destripar en el objetivo aumenta 2 s, hasta un máximo de 6 s." },
+      { id: "g_d_rip", name: "Glifo de Destripar", desc: "Aumenta la duración de tu facultad Destripar 4 s." },
+      { id: "g_d_savage_roar", name: "Glifo de Rugido Salvaje", desc: "Tu facultad Rugido salvaje otorga un 3% adicional de daño infligido." },
+      { id: "g_d_maul", name: "Glifo de Magullar", desc: "Tu facultad Magullar ahora golpea a 1 objetivo adicional." },
+      { id: "g_d_wild_growth", name: "Glifo de Crecimiento Salvaje", desc: "Crecimiento salvaje puede afectar a 1 objetivo adicional." },
+      { id: "g_d_swiftmend", name: "Glifo de Alivio Presto", desc: "Tu facultad Alivio presto ya no consume un efecto de Rejuvenecimiento o Recrecimiento en el objetivo." }
+    ],
+    minor: [
+      { id: "gm_d_wild", name: "Glifo de lo Salvaje", desc: "Reduce el coste de maná de tus hechizos Marca de lo Salvaje y Don de lo Salvaje un 50%." },
+      { id: "gm_d_unburdened", name: "Glifo de Renacer Desahogado", desc: "Tu hechizo Renacer ya no requiere componente." },
+      { id: "gm_d_dash", name: "Glifo de Carrerilla", desc: "Reduce el tiempo de reutilización de tu facultad Carrerilla un 20%." },
+      { id: "gm_d_aquatic", name: "Glifo de Forma Acuática", desc: "Aumenta tu velocidad de nado un 50% mientras estás en Forma acuática." }
+    ]
   }
+
 };
 
 function renderClassSelector() {
