@@ -1339,7 +1339,7 @@ function render() {
     if (tree.bgIcon) {
       const host = "https://wow" + ".zamimg.com";
       const iconBase = host + "/images/wow/icons/large/";
-      treeDiv.style.backgroundImage = "linear-gradient(rgba(18, 18, 22, 0.84), rgba(18, 18, 22, 0.90)), url('" + iconBase + tree.bgIcon + ".jpg')";
+      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 20, 0.65), rgba(15, 15, 20, 0.78)), url('" + iconBase + tree.bgIcon + ".jpg')center / cover no-repeat";
       treeDiv.style.borderColor = currentClass.color;
     }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
