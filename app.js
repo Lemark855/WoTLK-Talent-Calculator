@@ -119,7 +119,7 @@ const CLASSES = {
     trees: [
             {
         name: "Sagrado",
-        bg: "spell_holy_holybolt",
+        bgIcon: "spell_holy_holybolt",
         points: 0,
         talents: [
           { id: "h_spir_focus", name: "Foco Espiritual", icon: "spell_arcane_blink", row: 0, col: 1, max: 5, current: 0, desc: "Otorga un 14/28/42/56/70% de probabilidad de evitar la pérdida de tiempo de lanzamiento al recibir daño mientras lanzas Destello de Luz o Luz Sagrada." },
@@ -152,7 +152,7 @@ const CLASSES = {
       },
            {
         name: "Protección",
-        bg: "ability_paladin_shieldofthetemplar",
+        bgIcon: "ability_paladin_shieldofthetemplar",
         points: 0,
         talents: [
           { id: "p_divinity", name: "Divinidad", icon: "spell_holy_blindingheal", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta toda la sanación realizada por ti y toda la sanación recibida un 1/2/3/4/5%." },
@@ -185,7 +185,7 @@ const CLASSES = {
       },
             {
         name: "Reprensión",
-        bg: "spell_holy_auraoflight",
+        bgIcon: "spell_holy_auraoflight",
         points: 0,
         talents: [
           { id: "r_deflection", name: "Desvío", icon: "ability_parry", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3/4/5%." },
