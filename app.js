@@ -119,7 +119,7 @@ const CLASSES = {
     trees: [
             {
         name: "Sagrado",
-        bg: "PaladinHoly",
+        bg: "spell_holy_holybolt",
         points: 0,
         talents: [
           { id: "h_spir_focus", name: "Foco Espiritual", icon: "spell_arcane_blink", row: 0, col: 1, max: 5, current: 0, desc: "Otorga un 14/28/42/56/70% de probabilidad de evitar la pérdida de tiempo de lanzamiento al recibir daño mientras lanzas Destello de Luz o Luz Sagrada." },
@@ -152,7 +152,7 @@ const CLASSES = {
       },
            {
         name: "Protección",
-        bg: "PaladinProtection",
+        bg: "ability_paladin_shieldofthetemplar",
         points: 0,
         talents: [
           { id: "p_divinity", name: "Divinidad", icon: "spell_holy_blindingheal", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta toda la sanación realizada por ti y toda la sanación recibida un 1/2/3/4/5%." },
@@ -185,7 +185,7 @@ const CLASSES = {
       },
             {
         name: "Reprensión",
-        bg: "PaladinCombat",
+        bg: "spell_holy_auraoflight",
         points: 0,
         talents: [
           { id: "r_deflection", name: "Desvío", icon: "ability_parry", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3/4/5%." },
@@ -1334,12 +1334,13 @@ function render() {
   document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 : pointsSpentTotal + 9;
 
   currentClass.trees.forEach(function(tree) {
-        const treeDiv = document.createElement("div");
+       const treeDiv = document.createElement("div");
     treeDiv.className = "talent-tree";
-    if (tree.bg) {
+    if (tree.bgIcon) {
       const host = "https://wow" + ".zamimg.com";
-      const bgBase = host + "/images/wow/talents/backgrounds/wrath/backgrounds/";
-      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.55), rgba(15, 15, 18, 0.70)), url('" + bgBase + tree.bg + ".jpg')";
+      const iconBase = host + "/images/wow/icons/large/";
+      treeDiv.style.backgroundImage = "linear-gradient(rgba(18, 18, 22, 0.84), rgba(18, 18, 22, 0.90)), url('" + iconBase + tree.bgIcon + ".jpg')";
+      treeDiv.style.borderColor = currentClass.color;
     }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
 
