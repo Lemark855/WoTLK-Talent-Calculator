@@ -1334,15 +1334,16 @@ function render() {
   document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 : pointsSpentTotal + 9;
 
   currentClass.trees.forEach(function(tree) {
-           const treeDiv = document.createElement("div");
+               const treeDiv = document.createElement("div");
     treeDiv.className = "talent-tree";
     if (tree.bgIcon) {
       const host = "https://wow" + ".zamimg.com";
       const iconBase = host + "/images/wow/icons/large/";
-      treeDiv.style.backgroundColor = "#1a1a1a";
-      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 20, 0.55), rgba(15, 15, 20, 0.72)), url('" + iconBase + tree.bgIcon + ".jpg')";
-      treeDiv.style.backgroundSize = "cover";
-      treeDiv.style.backgroundPosition = "center";
+      treeDiv.style.backgroundColor = "#16161a";
+      treeDiv.style.backgroundImage = "radial-gradient(circle at center, rgba(22, 22, 28, 0.55) 0%, rgba(15, 15, 18, 0.94) 65%), url('" + iconBase + tree.bgIcon + ".jpg')";
+      treeDiv.style.backgroundSize = "150px 150px";
+      treeDiv.style.backgroundPosition = "center 45%";
+      treeDiv.style.backgroundRepeat = "no-repeat";
       treeDiv.style.borderColor = currentClass.color;
     }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
