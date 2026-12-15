@@ -1338,7 +1338,7 @@ function render() {
     treeDiv.className = "talent-tree";
     if (tree.bg) {
       const host = "https://wow" + ".zamimg.com";
-      const bgBase = host + "/images/wow/talents/backgrounds/wrath/";
+      const bgBase = host + "/images/wow/talents/backgrounds/wrath/backgrounds/";
       treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 18, 0.55), rgba(15, 15, 18, 0.70)), url('" + bgBase + tree.bg + ".jpg')";
     }
     treeDiv.innerHTML = '<h3 style="color: ' + currentClass.color + '">' + tree.name + ' (' + tree.points + ')</h3>';
