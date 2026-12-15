@@ -119,7 +119,7 @@ const CLASSES = {
     trees: [
             {
         name: "Sagrado",
-        bgIcon: "spell_holy_holybolt",
+        bgImage: "spell_holy_holybolt",
         points: 0,
         talents: [
           { id: "h_spir_focus", name: "Foco Espiritual", icon: "spell_arcane_blink", row: 0, col: 1, max: 5, current: 0, desc: "Otorga un 14/28/42/56/70% de probabilidad de evitar la pérdida de tiempo de lanzamiento al recibir daño mientras lanzas Destello de Luz o Luz Sagrada." },
@@ -152,7 +152,7 @@ const CLASSES = {
       },
            {
         name: "Protección",
-        bgIcon: "ability_paladin_shieldofthetemplar",
+        bgImage: "ability_paladin_shieldofthetemplar",
         points: 0,
         talents: [
           { id: "p_divinity", name: "Divinidad", icon: "spell_holy_blindingheal", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta toda la sanación realizada por ti y toda la sanación recibida un 1/2/3/4/5%." },
@@ -185,7 +185,7 @@ const CLASSES = {
       },
             {
         name: "Reprensión",
-        bgIcon: "spell_holy_auraoflight",
+        bgImage: "spell_holy_auraoflight",
         points: 0,
         talents: [
           { id: "r_deflection", name: "Desvío", icon: "ability_parry", row: 0, col: 1, max: 5, current: 0, desc: "Aumenta tu probabilidad de parar un 1/2/3/4/5%." },
@@ -1334,15 +1334,13 @@ function render() {
   document.getElementById("req-level").textContent = pointsSpentTotal === 0 ? 10 : pointsSpentTotal + 9;
 
   currentClass.trees.forEach(function(tree) {
-               const treeDiv = document.createElement("div");
+                   const treeDiv = document.createElement("div");
     treeDiv.className = "talent-tree";
-    if (tree.bgIcon) {
-      const host = "https://wow" + ".zamimg.com";
-      const iconBase = host + "/images/wow/icons/large/";
+    if (tree.bgImage) {
       treeDiv.style.backgroundColor = "#16161a";
-      treeDiv.style.backgroundImage = "radial-gradient(circle at center, rgba(22, 22, 28, 0.55) 0%, rgba(15, 15, 18, 0.94) 65%), url('" + iconBase + tree.bgIcon + ".jpg')";
-      treeDiv.style.backgroundSize = "150px 150px";
-      treeDiv.style.backgroundPosition = "center 45%";
+      treeDiv.style.backgroundImage = "linear-gradient(rgba(15, 15, 20, 0.50), rgba(15, 15, 20, 0.68)), url('" + tree.bgImage + "')";
+      treeDiv.style.backgroundSize = "cover";
+      treeDiv.style.backgroundPosition = "center top";
       treeDiv.style.backgroundRepeat = "no-repeat";
       treeDiv.style.borderColor = currentClass.color;
     }
