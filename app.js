@@ -481,7 +481,7 @@ const CLASSES = {
       {
         name: "Sagrado",
         bgImage: "Sacerholy.jpg",
-        points: 0,
+        points: 0,                                            
         talents: [
           { id: "hl_healing_focus", name: "Foco de Sanación", icon: "spell_holy_healingfocus", row: 0, col: 0, max: 2, current: 0, desc: "Reduce el retroceso sufrido al recibir ataques dañinos mientras lanzas cualquier hechizo de sanación un 35/70%." },
           { id: "hl_imp_renew", name: "Renovar Mejorado", icon: "spell_holy_renew", row: 0, col: 1, max: 3, current: 0, desc: "Aumenta la cantidad sanada por tu hechizo Renovar un 5/10/15%." },
